@@ -68,3 +68,35 @@ Se reemplazarán por datos provenientes de fuentes verificadas o estados vacíos
 ## Criterio de aceptación
 
 La integración no se considera terminada porque compile o porque la página cargue. Debe conservarse el diseño y verificarse cada flujo funcional real. No desplegar ni afirmar que funciona un flujo sin una prueba reproducible de extremo a extremo.
+
+
+## Implementación inicial en rama — 2026-11-28
+
+### Assets y diseño
+- `public/index.html`, `public/styles.css`, `public/app.js` sirven el nuevo frontend.
+- El HTML conserva el shell del repositorio fuente; la hoja CSS original se mantiene y solo recibe reglas adicionales para estados vacíos y mapa sin cartografía.
+- Se retiraron las referencias a Google Fonts. Se usan las pilas locales de respaldo ya declaradas por el CSS.
+- `frontend/reference/` permanece como copia intacta para comparar regresiones visuales.
+
+### Contratos de la UI implementados
+- Inicio: no muestra paradas, líneas ni llegadas hasta que el catálogo esté publicado.
+- Búsqueda: consulta `GET /api/stops?q=...`; ante catálogo ausente muestra estado no disponible.
+- Ubicación: solo solicita permiso tras toque explícito; valida precisión; no transmite ni persiste coordenadas; calcula distancia local únicamente si recibe paradas con coordenadas válidas.
+- Beneficios: vacío hasta campañas reales aprobadas.
+- Actividad: no inventa puntos, viajes ni ranking.
+- Cuenta: no ofrece botones que simulen Google/OTP; explica que autenticación no está habilitada.
+- Apariencia: modo claro/oscuro guardado localmente en el dispositivo.
+
+### Worker / privacidad
+- Wrangler Static Assets configurado con `public/`, binding `ASSETS` y prioridad Worker para `/api/*` y `/health`.
+- `GET /api/stops` devuelve 503 con un mensaje claro hasta publicar catálogo verificado. No se conecta a Supabase porque no hay datos y no se ha definido una lectura pública de catálogo que permita afirmar disponibilidad.
+- Headers CSP restringen scripts/estilos/fuentes al mismo origen; geolocalización se permite solo en el propio origen. Cámara y micrófono siguen bloqueados.
+- No se añadieron claves, secretos, analítica ni llamadas de terceros.
+
+### Validación realizada en esta sesión
+- Sintaxis JavaScript de `public/app.js`: comprobada con compilación de función JS.
+- Sintaxis JavaScript del Worker: comprobada con compilación de función JS.
+- Referencias HTML a CSS/JS: comprobadas.
+- No se encontraron referencias a Google Fonts/URLs externas en HTML/CSS.
+- No se encontraron datos de muestra de transporte, temporizadores de ETA, datos de login ficticio ni coordenadas enviadas en el JS integrado.
+- No se ejecutó `wrangler dev`, no se hizo prueba real de navegador/dispositivo ni despliegue. La aceptación visual y end-to-end sigue pendiente.

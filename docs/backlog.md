@@ -341,3 +341,18 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - El HTML carga Google Fonts desde terceros; se debe resolver autoalojamiento/pila local antes de habilitar solicitudes externas, respetando la decisión de privacidad.
 - El inventario de paradas/GTFS sigue vacío y Supabase Auth no tiene un flujo externo probado. Por eso las funciones de llegada, parada cercana, sponsors y cuentas continúan bloqueadas por datos/configuración; no se simulan.
 - Contratos, riesgos y secuencia de integración documentados en `docs/frontend-integration.md`. La importación de referencia no equivale todavía a integración funcional ni despliegue.
+
+
+## Avance de integración del frontend nuevo — 2026-11-28
+
+**Estado: integración técnica inicial en rama aislada; no desplegada.**
+
+- Se conservaron los archivos de referencia originales en `frontend/reference/`.
+- Se integró el nuevo frontend como assets estáticos en `public/`, conservando el HTML base y la hoja de estilos original. Se retiraron las llamadas a Google Fonts para no abrir solicitudes de terceros; la tipografía usa los fallbacks locales del CSS.
+- El JavaScript fue reemplazado por adaptadores de interfaz: Inicio, Beneficios, Actividad y Cuenta mantienen la navegación/estética y ahora muestran estados vacíos honestos, sin líneas, ETAs, comercios, cupones, puntos o sesiones ficticias.
+- Se habilitó geolocalización solo tras acción explícita. Las coordenadas quedan en memoria local; no se envían al Worker. El cálculo de cercanía usa Haversine contra coordenadas del catálogo si existen paradas verificadas publicadas.
+- `GET /api/stops` responde explícitamente `503 catalog_not_published` hasta que exista inventario verificado. Otros endpoints no implementados responden 503.
+- Cloudflare Worker sirve `public/` mediante Static Assets; API y health pasan primero por el Worker. Se aplican CSP y Permissions-Policy coherentes con geolocalización bajo acción del usuario.
+- Se agrega verificación estática reproducible con `npm run check:frontend`.
+
+**No se considera terminado:** no hay inventario/GTFS vigente, GPS, beneficios activos, sistema de puntos/reportes ni autenticación configurada y probada. Tampoco se realizó prueba visual real en navegador ni despliegue. La rama `main` y la versión estable no se modificaron.
