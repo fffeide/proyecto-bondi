@@ -24,5 +24,7 @@ assert.doesNotMatch(app, /POLO10|ROSA2X1|DEMO10|Helados Polo|Doña Rosa/);
 assert.doesNotMatch(app, /Lucía M\.|Tomás R\.|Continuar con Google|Código verificado/);
 assert.doesNotMatch(app, /setInterval|Math\.random/);
 assert.match(worker, /catalog_not_published/);
+assert.match(worker, /geolocation=\\(\\)/);
+assert.doesNotMatch(worker, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/);
 
 console.log("Bondi frontend checks passed: no mock transport, offers, ranking, auth, timers or third-party fonts.");
