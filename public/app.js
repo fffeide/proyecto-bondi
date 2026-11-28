@@ -96,7 +96,7 @@
         renderStops();
         return;
       }
-      state.stops = Array.isArray(payload.stops) ? payload.stops : [];
+      state.stops = Array.isArray(payload.stops) ? payload.stops.filter(function (item) { return item && typeof item === 'object'; }) : [];
       state.message = payload.message || '';
       renderStops();
     } catch (_) {
