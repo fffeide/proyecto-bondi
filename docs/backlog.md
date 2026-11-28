@@ -39,7 +39,7 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
 | Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
-| Cloudflare | Bloqueado por falta de frontend | Worker `proyecto-bondi` sigue en “Hello world”; `workers.dev` está desactivado para ese Worker y no existe configuración Workers Builds. El repo no tiene app, `package.json` ni salida estática. No exponer el placeholder. |
+| Cloudflare | Preview desplegada | Worker `proyecto-bondi` sirve la primera web responsive desde `src/index.js`; URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`. No es producción ni muestra datos de transporte operativos. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
 
@@ -108,8 +108,8 @@ No se desplegó ni publicó nada, no se insertaron paradas de prueba y no se mod
 | Plataforma | Diseñar y probar políticas RLS por rol (admin, municipio, sponsor) | P0 | M | 4 | **Pendiente.** Cada entidad ve solo sus recursos; tests anon/auth/sponsor/municipio/admin antes de paneles. |
 | Plataforma | Crear función de ingesta de escaneos y reportes con límites de abuso | P0 | M | 4 | **Pendiente.** Endpoint de servidor con validación, rate limit y secretos fuera del cliente. |
 | Plataforma | Crear entorno de desarrollo/preview y pipeline de pruebas | P0 | M | 4 | **Pendiente.** Separar desarrollo/preview/producción; tests automáticos previos a despliegue. |
-| Cloudflare | Integrar el frontend exportado y configurar Workers Static Assets / Workers Builds | P0 | M | 2 | **Bloqueado por código fuente.** La integración GitHub→Cloudflare no aparece configurada para el Worker `proyecto-bondi` en la API. El repo no tiene frontend ni `package.json`. El usuario pidió ver un deploy; usar el código exportado de MotionSites, sin sustituir silenciosamente la herramienta. |
-| Cloudflare | Activar URL de preview y desplegar primera versión visible | P0 | S | 2 | **Pendiente.** El usuario autorizó avanzar con el deploy. Habilitar `workers.dev` y publicar solo cuando exista frontend real, build validado y revisión del destino; no subir el placeholder. |
+| Cloudflare | Configurar auto-deploy GitHub→Cloudflare y separar preview/producción | P0 | M | 2 | **Pendiente.** La primera preview se subió por API y está activa; Workers Builds no aparece configurado para este Worker. No afirmar que cada push despliega automáticamente. |
+| Cloudflare | Primera preview en `workers.dev` | P0 | S | 2 | **Hecho.** Versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf` activa al 100%; URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Falta revisión visual y prueba HTTP desde navegador externo. |
 | Seguridad | Pruebas automatizadas de RLS, grants y separación de datos por rol | P0 | M | 5 | **Pendiente.** Incluir casos positivos y negativos por rol y regresión tras migraciones. |
 | Seguridad | Revisión de privacidad, retención, hash rotativo y minimización | P0 | M | 5 | **Pendiente.** Especificación implementada y comprobable en código; sin IP/ubicación continua. |
 | Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / requiere decisión de adulto responsable.** No se inventan identidad, domicilio, CUIT ni contacto legal. |
@@ -161,11 +161,11 @@ La cadena SQL original de las dos primeras migraciones aún no fue recuperada al
 ## Infraestructura y despliegue
 
 - Repositorio: `fffeide/proyecto-bondi`, rama principal `main`.
-- El repo actualmente contiene documentación, esquema Supabase y tipos; no contiene frontend, `package.json`, build output ni configuración Wrangler.
+- El repo contiene documentación, esquema Supabase, tipos y una primera web en `src/index.js`, con `package.json` y `wrangler.jsonc`.
 - El HTML que aportó el usuario es especificación funcional, no código fuente de la web.
 - El último intento de `npx wrangler deploy` falló porque Wrangler no encontró una carpeta de assets estáticos.
-- El Worker `proyecto-bondi` observado en Cloudflare devuelve “Hello world”; `workers.dev` está desactivado para ese Worker y no hay configuración Workers Builds asociada. La autorización del usuario para avanzar con el deploy está dada, pero falta el frontend real. No exponer ni sobreescribir el placeholder.
-- MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no está disponible como herramienta invocable en esta sesión. No afirmar que se usó ni sustituirlo silenciosamente por otro constructor.
+- El Worker `proyecto-bondi` ya sirve la primera web de preview; `workers.dev` y Preview URLs están habilitados. Deploy API confirmado, versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf` al 100%. No hay configuración Workers Builds asociada: el deploy actual fue manual por API y el auto-deploy de GitHub no está demostrado.
+- MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no estuvo disponible; por instrucción del usuario se construyó una primera versión propia sin afirmar que se usó MotionSites.
 - Próximo paso técnico: resolver el flujo de creación/exportación del frontend y luego integrarlo al repo; mantener preview y producción separados.
 
 ## Auditoría web (20 requisitos)
@@ -238,3 +238,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: revalidada la infraestructura Cloudflare: Worker `proyecto-bondi` con código placeholder, sin bindings, `workers.dev` desactivado y sin configuración Workers Builds asociada. El usuario pidió ver el deploy; queda autorizado avanzar cuando se integre el frontend real exportado, sin publicar el placeholder.
+
+
+- 2026-11-28: primera preview real de Proyecto Bondi desplegada en Cloudflare Workers (`https://proyecto-bondi.fedeeeloiss.workers.dev/`). Worker `proyecto-bondi`, versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf`, 100% del tráfico. Se añadió web responsive sin horarios/ETA falsos. Falta configurar y probar auto-deploy GitHub→Cloudflare.
