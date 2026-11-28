@@ -1,33 +1,47 @@
-[object Object]
+# Relevamiento de paradas — Laprida, Villa Martelli
 
-## Hallazgo municipal incorporado — cierre Sprint 1 (2026-11-28)
+Estado: investigación documental; no apto todavía para instalar carteles ni crear registros definitivos.
 
-Se encontró el dataset oficial municipal **PARADAS DE COLECTIVOS — Paradas Lineas Vicente Lopez**:
-https://vicentelopez.opendata.junar.com/datasets/181098/paradas-de-colectivos/
+## Alcance
+El piloto comprende toda la calle Francisco Narciso de Laprida dentro de Villa Martelli, Vicente López. No incluye Olivos ni Av. Mitre como zonas piloto independientes. La unidad de inventario es la parada física. Los sentidos opuestos y puntos distintos deben conservar IDs separados. La cantidad de carteles depende del relevamiento.
 
-La ficha declara que cubre Vicente López y enlaza datos por línea, incluyendo las líneas 67 y 161. Sin embargo, el conjunto se publicó por última vez el 18-12-2019, el archivo fuente se llama `Paradas Vicente Lopez lat long v1.xlsx`, y las vistas individuales de líneas 67/161 muestran última publicación 23-08-2018. Por lo tanto:
+## Fuentes oficiales
+- Padrón municipal histórico: https://vicentelopez.opendata.junar.com/datasets/181098/paradas-de-colectivos/ — declara cobertura Vicente López y licencia Open Data Commons Attribution; última actualización 23-08-2018.
+- Vista agregada: https://vicentelopez.opendata.junar.com/dataviews/247620/paradas-de-colectivos/ — última publicación 18-12-2019; archivo de origen `Paradas Vicente Lopez lat long v1.xlsx`.
+- Vista línea 67: https://vicentelopez.opendata.junar.com/dataviews/247526/paradas-de-colectivos-linea-67/ — publicación visible 23-08-2018.
+- Vista línea 161: https://vicentelopez.opendata.junar.com/dataviews/247536/PARAD-DE-COLEC-27819/ — publicación visible 23-08-2018; archivo fuente `PARADAS LINEAS DE COLECTIVOS V1.xlsx`.
+- Portal municipal: https://vicentelopez.opendata.junar.com/home — contacto publicado: datos.abiertos@vicentelopez.gov.ar.
+- Recorridos AMBA nacional: https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba — KML, licencia CC-BY 4.0, actualización publicada 12-04-2023; no certifica paradas u horarios vigentes.
+- SIGO: Resolución 42/2026 https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto — sistema oficial con datos GTFS; acceso restringido a categorías habilitadas o usuarios autorizados.
 
-- Se confirma que **el municipio publicó históricamente un padrón georreferenciado de paradas** para el partido.
-- No se confirma que el padrón siga vigente ni que las ubicaciones de 2018/2019 coincidan con las paradas actuales.
-- La exportación/API Junar no pudo recuperarse como datos legibles durante esta sesión; la API documentada requiere `auth_key`.
-- No se extraen coordenadas ni se crean paradas definitivas a partir de la ficha descriptiva.
-- Solicitar al municipio el archivo original actualizado y confirmar si el padrón incluye ID de parada, líneas, ramales, sentidos y fecha de relevamiento.
-
-Fuentes municipales:
-- Dataset general: https://vicentelopez.opendata.junar.com/datasets/181098/paradas-de-colectivos/
-- Vista agregada: https://vicentelopez.opendata.junar.com/dataviews/247620/paradas-de-colectivos/
-- Vista línea 161: https://vicentelopez.opendata.junar.com/dataviews/247536/PARAD-DE-COLEC-27819/
-
-## Resultado de validación de datos Sprint 1
-
-| Componente | Resultado | Decisión para el piloto |
+## Candidatos documentales — no confirmados
+| Sector / cruce | Líneas observadas en fuentes previas | Estado |
 |---|---|---|
-| Línea 67 | Evidencia histórica oficial de recorrido por Laprida + padrón municipal antiguo de paradas por línea; sin feed actual verificado | Candidata; no publicar horarios/GPS ni IDs de paradas aún |
-| Línea 161 | Evidencia histórica de recorrido por Laprida + padrón municipal antiguo de paradas por línea; sin feed actual verificado | Candidata; validar ramal y paradas actuales |
-| Línea 110 | Fuentes secundarias la asocian a algunos puntos cercanos; no queda confirmada como parada física sobre Laprida con fuente oficial actual | No incluir como confirmada |
-| GTFS Frequency | Recurso GCBA orientado a CABA; contenido del ZIP no inspeccionado | No asumir cobertura de Villa Martelli |
-| GTFS tradicional | Ficha GCBA mantiene aviso de suspensión | No usar |
-| GPS/VehiclePositions | Swagger documenta endpoints CABA; sin credencial/respuesta y sin cobertura comprobada para 67/161 | Estado “En vivo” deshabilitado |
-| Paradas/coordenadas | Padrón municipal histórico 2018/2019 hallado; no actualizado/descargado | Solicitar padrón vigente; no crear registros productivos |
+| Laprida y Estados Unidos | 67, 161 | Candidato; validar ubicación física, sentido y vigencia |
+| Laprida y Vieytes | 67, 161 | Candidato; validar |
+| French / Laprida y Laprida / French | 67 en un punto; 110/161 en punto cercano según fuentes secundarias | Mantener puntos separados; no fusionar |
+| Laprida y Perú | 67, 161 | Candidato; validar |
+| Laprida y Berutti | 161, 110 según fuentes secundarias | No confirmar 110 sin padrón vigente |
+| Laprida y Colombia | Asociación no concluyente | Pendiente |
+| Laprida y Ameghino | 67, 161 | Candidato; validar |
+| Laprida y Franklin | 67, 161 | Candidato; validar |
+| Laprida y Paraguay | 67, 161 | Candidato; validar |
 
-El KML nacional AMBA (última actualización del dataset 12-04-2023) no pudo descargarse/inspeccionarse. Aunque se recupere, servirá para contrastar recorridos, no para confirmar paradas ni horarios.
+Las líneas 67 y 161 son candidatas históricas, no confirmación de servicio vigente ni de parada actual en cada cruce. La línea 110 no se incorpora como confirmada.
+
+## Qué falta
+1. Padrón municipal actualizado con ID, coordenadas, ubicación, línea, ramal, sentido, fecha de relevamiento y licencia.
+2. Confirmación oficial de vigencia de recorridos y paradas de 67/161.
+3. Feed GTFS vigente y calendario aplicable, o confirmación formal de que no está disponible.
+4. Cobertura y frescura de posiciones GPS por línea; “En vivo” deshabilitado hasta comprobarla.
+5. Cruce de paradas contra geometría completa de Laprida.
+6. Relevamiento presencial de poste/refugio, lado de calle, sentido, accesibilidad y señalética.
+7. Permisos antes de instalar.
+
+## Reglas
+- No crear filas definitivas `stop` ni `sign` desde fuentes secundarias o padrones 2018/2019 sin validación.
+- No publicar horarios programados sin feed vigente y calendario válido.
+- No mostrar “En vivo” sin posición reciente y cobertura probada.
+- GTFS-Frequency representa intervalos; no convertirlo en minutos exactos de llegada.
+- Un QR por parada física; su página puede listar varias líneas y sentidos.
+- No se envió ninguna solicitud institucional desde esta sesión.
