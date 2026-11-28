@@ -2,79 +2,127 @@ const PAGE = String.raw`<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1a26">
-<meta name="description" content="Ya Viene: información clara de tu parada. Preview de diseño, todavía sin datos operativos.">
-<title>Ya Viene · Preview de parada</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ya Viene: encontrá paradas y consultá información de transporte. Vista de diseño con datos ilustrativos.">
+<title>Ya Viene · Encontrá tu parada</title>
 <style>
-:root{color-scheme:light dark;--yellow:#ffc21a;--ink:#0e1a26;--blue:#2f6bff;--green:#1fa86b;--bg:#f2f5fb;--card:#fff;--soft:#e8edf5;--line:#d5deea;--mute:#536174;--txt:#0e1a26;--darkcard:#172533;--darkline:#344454;--darkmute:#b5c2cf;--ease:cubic-bezier(.22,1,.36,1);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt)}body{font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#app{width:min(100%,520px);min-height:100dvh;margin:0 auto;padding-bottom:100px;background:var(--bg);overflow:hidden;position:relative}.topbar{height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg)}.brand{display:flex;align-items:baseline;gap:0;font:700 25px/1 Georgia,serif;letter-spacing:-1.5px}.brand em{font-weight:400}.brand small{font:700 9px/1 ui-sans-serif,system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-left:10px}.preview{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#765400;background:#fff1bf;border:1px solid #f0d36c;border-radius:99px;padding:6px 9px}
-main{padding:0 16px}.stophead{margin:0 -16px;padding:20px 20px 18px;background:var(--ink);color:#fff;border-bottom:5px solid var(--yellow)}.stop-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}.stop-id{display:inline-flex;align-items:center;gap:7px;color:var(--ink);background:var(--yellow);padding:6px 9px;border-radius:7px;font-size:11px;font-weight:900;letter-spacing:.07em}.stop-status{font-size:10px;color:#c7d1dc;letter-spacing:.08em;text-transform:uppercase}.stophead h1{font-size:clamp(29px,8vw,39px);line-height:1.02;letter-spacing:-.045em;margin:17px 0 7px;font-weight:850}.stop-sub{color:#c3cfda;font-size:13px}.direction{display:flex;gap:8px;align-items:center;margin-top:12px;color:#fff;font-size:12px}.direction strong{color:var(--yellow)}.section-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 2px 10px;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.section-label span:last-child{font-size:10px;letter-spacing:0;font-weight:600;text-transform:none}.dest-empty{padding:15px 16px;background:var(--card);border:1px dashed #b9c5d5;border-radius:15px;color:var(--mute);font-size:12px}.dest-empty strong{display:block;color:var(--txt);font-size:13px;margin-bottom:3px}.arrival{margin-top:19px;background:var(--ink);color:#fff;border:2px solid var(--yellow);border-radius:19px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.arrival-kicker{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}.arrival-title{font-size:18px;font-weight:800;margin-top:8px;letter-spacing:-.02em}.arrival-copy{font-size:12px;color:#c2ced9;margin-top:4px;max-width:250px}.arrival-time{font-size:25px;line-height:1.05;font-weight:900;text-align:right;color:var(--yellow);max-width:116px}.arrival-time small{display:block;font-size:10px;line-height:1.35;color:#fff;margin-top:7px;font-weight:650}.arrival-mark{width:58px;height:58px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;color:var(--ink);font-weight:950;font-size:22px;margin-bottom:7px}.arrival-right{display:flex;flex-direction:column;align-items:flex-end}.routes{margin-top:10px;border-radius:17px;background:var(--card);border:1px solid var(--line);overflow:hidden}.route{display:grid;grid-template-columns:49px minmax(0,1fr) auto;align-items:center;gap:11px;padding:13px 13px;border-top:1px solid var(--line);min-height:76px}.route:first-child{border-top:0}.route-no{height:43px;border-radius:11px;background:var(--yellow);display:grid;place-items:center;color:var(--ink);font-weight:950;font-size:20px;letter-spacing:-.04em}.route-name{font-weight:800;font-size:14px;line-height:1.2}.route-branch{font-size:11px;color:var(--mute);margin-top:4px}.route-arrival{text-align:right;font-size:11px;color:#7a5600;font-weight:750;max-width:102px}.route-arrival strong{display:block;font-size:12px;color:var(--txt);font-weight:850}.map-card{margin-top:19px;border-radius:19px;overflow:hidden;background:#142333;border:1px solid #34495c;color:#fff}.map-head{display:flex;justify-content:space-between;align-items:center;padding:14px 15px 10px}.map-head strong{font-size:14px}.map-head span{font-size:10px;color:#d5e0eb}.map-art{display:block;width:100%;height:auto;background:#182b3b}.map-caption{padding:10px 14px 13px;font-size:10px;color:#c8d5e1;border-top:1px solid #ffffff20}.map-caption b{color:var(--yellow)}.notice{display:flex;gap:10px;margin-top:18px;padding:13px 14px;background:#fff7df;border:1px solid #f0d88d;border-radius:14px;color:#493b16;font-size:11px}.notice-mark{width:20px;height:20px;flex:none;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:950}.notice strong{display:block;font-size:12px;margin-bottom:2px}.foot{margin:20px 3px 0;color:var(--mute);font-size:10px;text-align:center}.tabs{position:fixed;z-index:10;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:6px;border:1px solid #d3dce7;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 8px 30px #0e1a2620;backdrop-filter:blur(16px);width:min(360px,calc(100% - 40px))}.tabs button{flex:1;min-height:47px;border:0;border-radius:99px;background:transparent;color:#536174;font-size:11px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px}.tabs button[aria-selected=true]{background:var(--ink);color:#fff}.tabs svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.panel{display:none}.panel.active{display:block;animation:enter .42s var(--ease) both}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}.map-panel{padding-top:18px}.map-panel .map-card{margin-top:0}.map-panel h2,.info-panel h2{font-size:26px;letter-spacing:-.04em;margin:10px 0}.info-panel{padding-top:22px}.info-box{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:13px}.info-box h3{font-size:14px;margin:0 0 6px}.info-box p{font-size:12px;color:var(--mute);margin:0;line-height:1.6}
-@media(min-width:700px){body{padding:24px 0}#app{border-radius:24px;min-height:calc(100dvh - 48px);box-shadow:0 20px 70px #0e1a2618}.tabs{bottom:26px}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f141a;--card:#18212a;--soft:#202c37;--line:#33404c;--mute:#aab7c4;--txt:#f2f5f8}.topbar{background:var(--bg)}.preview{background:#453810;color:#ffe18a;border-color:#725d1c}.dest-empty{background:var(--card);border-color:#506070}.dest-empty strong{color:var(--txt)}.routes{background:var(--card)}.route-arrival{color:#ffe18a}.route-arrival strong{color:var(--txt)}.notice{background:#332b16;color:#f6e8bd;border-color:#75602a}.tabs{background:rgba(24,33,42,.95);border-color:#3b4855}.tabs button{color:#b7c2ce}.tabs button[aria-selected=true]{background:var(--yellow);color:var(--ink)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+:root{font-family:Arial,Helvetica,sans-serif;color:#161616;background:#f4f4f2;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#111;--muted:#777;--line:#e7e7e4;--paper:#fff;--yellow:#ffd21f;--map:#eeeee9;--road:#fff;--roadline:#d9d9d3}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{min-height:100dvh;background:#f4f4f2}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #d0a900;outline-offset:2px}
+#app{position:relative;max-width:560px;height:100dvh;min-height:620px;margin:0 auto;background:var(--map);overflow:hidden}
+.map{position:absolute;inset:0;background:var(--map);overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 13px) 16px 0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand{font-size:24px;letter-spacing:-1.5px;font-weight:850;color:#111;background:#fff;border-radius:13px;padding:10px 13px;box-shadow:0 2px 12px #00000012;pointer-events:auto}.brand span{font-weight:400}
+.account{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 2px 12px #00000012;display:grid;place-items:center;pointer-events:auto}
+.account svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.searchbox{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 78px);left:14px;right:14px;background:#fff;border-radius:18px;padding:15px 16px 13px;box-shadow:0 5px 24px #00000016}
+.search-title{font-size:20px;letter-spacing:-.6px;font-weight:800;margin:0 0 12px}
+.search-input{height:51px;background:#f4f4f2;border:1px solid #efefec;border-radius:12px;display:flex;align-items:center;gap:11px;padding:0 13px}
+.search-input svg{width:20px;height:20px;stroke:#555;fill:none;stroke-width:2;flex:none}
+.search-input input{border:0;outline:0;background:transparent;width:100%;font-size:15px;color:#111}
+.search-input input::placeholder{color:#777}
+.shortcuts{display:flex;gap:8px;margin-top:11px}
+.shortcut{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:#333}
+.shortcut:active{background:#f5f5f2}
+.map-label{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);background:#111;color:#fff;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:750;box-shadow:0 3px 12px #0002;white-space:nowrap}
+.map-label:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #111}
+.map-dot{position:absolute;z-index:1;left:50%;top:51%;width:19px;height:19px;border:5px solid #fff;background:#111;border-radius:50%;box-shadow:0 2px 8px #0003}
+.map-note{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 143px);right:18px;background:#fff;border-radius:9px;padding:7px 9px;font-size:10px;color:#555;box-shadow:0 2px 10px #00000012}
+.sheet{position:absolute;z-index:5;left:0;right:0;bottom:0;height:min(47%,430px);min-height:300px;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -5px 30px #00000012;display:flex;flex-direction:column;padding-bottom:calc(75px + env(safe-area-inset-bottom));transition:height .25s ease}
+.sheet.expanded{height:min(76%,690px)}
+.handle-area{height:28px;flex:none;display:grid;place-items:center;cursor:pointer}.handle{width:38px;height:4px;background:#d7d7d4;border-radius:99px}
+.sheet-head{padding:0 20px 13px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sheet-head h1{font-size:23px;line-height:1.05;letter-spacing:-.8px;margin:0;font-weight:850}
+.sheet-head p{font-size:12px;color:#777;margin:5px 0 0}
+.expand{border:0;background:#f3f3f1;width:35px;height:35px;border-radius:50%;font-size:17px;color:#222}
+.content{overflow:auto;padding:0 16px 12px;overscroll-behavior:contain}
+.demo-banner{display:flex;align-items:center;gap:8px;background:#fff8d9;border:1px solid #f1df91;color:#594800;border-radius:10px;padding:8px 10px;font-size:10px;font-weight:700;margin:0 2px 10px}
+.demo-dot{width:7px;height:7px;background:#d3a900;border-radius:50%;flex:none}
+.stop-row{display:flex;align-items:center;gap:12px;padding:13px 5px;border-top:1px solid var(--line);min-height:73px}
+.stop-icon{width:42px;height:42px;flex:none;border-radius:13px;background:#f2f2ef;display:grid;place-items:center}
+.stop-icon svg{width:21px;height:21px;stroke:#222;fill:none;stroke-width:1.8}
+.stop-info{flex:1;min-width:0}
+.stop-name{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stop-detail{font-size:11px;color:#777;margin-top:4px}
+.stop-right{font-size:11px;font-weight:800;color:#555;text-align:right}
+.line-chip{display:inline-block;margin-left:4px;background:#f1f1ee;border-radius:5px;padding:4px 6px;color:#222;font-size:10px}
+.nav{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));height:58px;background:#fff;border:1px solid #ededeb;border-radius:18px;display:flex;box-shadow:0 5px 25px #00000016;padding:5px}
+.nav button{border:0;background:transparent;flex:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#777;font-size:10px;font-weight:700}
+.nav button[aria-current=page]{background:#f5f5f2;color:#111}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.screen{display:none;position:absolute;inset:0;background:#f4f4f2;z-index:10;padding:calc(env(safe-area-inset-top) + 18px) 18px 95px;overflow:auto}
+.screen.active{display:block}
+.screen-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.screen h2{font-size:29px;letter-spacing:-1px;margin:0 0 7px}
+.screen .lead{font-size:13px;color:#777;margin:0 0 22px;line-height:1.5}
+.back{border:0;background:#fff;border-radius:50%;width:42px;height:42px;font-size:20px}
+.empty-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin-top:14px}
+.empty-card strong{font-size:14px;display:block;margin-bottom:5px}
+.empty-card p{font-size:12px;line-height:1.5;color:#777;margin:0}
+.account-card{background:#fff;border-radius:18px;padding:20px;margin-top:14px}
+.account-card label{font-size:12px;font-weight:700;display:block;margin:16px 0 7px}
+.account-card input{width:100%;height:48px;border:1px solid #ddd;border-radius:10px;padding:0 12px;background:#fafaf8}
+.primary{width:100%;height:49px;border:0;border-radius:11px;background:#111;color:#fff;font-weight:800;margin-top:12px}
+.account-note{font-size:11px;color:#777;line-height:1.5;margin-top:12px}
+.search-results{position:absolute;z-index:9;top:calc(env(safe-area-inset-top) + 78px);left:14px;right:14px;max-height:45%;overflow:auto;background:#fff;border-radius:17px;box-shadow:0 5px 25px #0002;padding:12px;display:none}
+.search-results.open{display:block}
+.search-result{padding:12px 5px;border-top:1px solid var(--line);font-size:13px;font-weight:700}
+.search-result small{display:block;color:#777;font-weight:400;margin-top:4px}
+@media(min-width:700px){body{padding:24px 0}#app{height:min(900px,calc(100dvh - 48px));min-height:620px;border-radius:25px;box-shadow:0 15px 60px #0002}.sheet{border-radius:24px 24px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand">ya<em>viene</em><small>tu parada, más clara</small></div><span class="preview">Preview · no operativo</span></header>
-<main>
-<section class="panel active" id="panel-stop" aria-labelledby="stop-title">
-<header class="stophead">
-<div class="stop-meta"><span class="stop-id">PARADA VM-0001</span><span class="stop-status">Punto candidato · por validar</span></div>
-<h1 id="stop-title">Av. Mitre y Laprida</h1>
-<div class="stop-sub">Villa Martelli · Vicente López</div>
-<div class="direction"><span aria-hidden="true">↗</span><span>Sentido: <strong>todavía no verificado</strong></span></div>
-</header>
-<div class="section-label"><span>Destinos de esta parada</span><span>Sin ranking disponible</span></div>
-<div class="dest-empty"><strong>Estamos validando los recorridos.</strong> Todavía no hay destinos confirmados ni datos de uso para mostrar los más consultados. No vamos a inventar un ranking.</div>
-<section class="arrival" aria-label="Próxima llegada">
-<div><div class="arrival-kicker">Próxima llegada</div><div class="arrival-title">Sin datos en tiempo real</div><div class="arrival-copy">Todavía no hay una fuente de horarios o GPS validada para este punto.</div></div>
-<div class="arrival-right"><div class="arrival-mark">—</div><div class="arrival-time">—<small>Sin ETA verificada</small></div></div>
-</section>
-<div class="section-label"><span>Líneas en investigación</span><span>Sin tiempos inventados</span></div>
-<div class="routes" role="list" aria-label="Líneas candidatas">
-<div class="route" role="listitem"><div class="route-no">67</div><div><div class="route-name">Línea 67</div><div class="route-branch">Parada y sentido pendientes de confirmar</div></div><div class="route-arrival"><strong>Sin datos</strong>No hay ETA</div></div>
-<div class="route" role="listitem"><div class="route-no">161</div><div><div class="route-name">Línea 161</div><div class="route-branch">Parada y sentido pendientes de confirmar</div></div><div class="route-arrival"><strong>Sin datos</strong>No hay ETA</div></div>
-</div>
-<div class="map-card">
-<div class="map-head"><strong>Ubicación de referencia</strong><span>Esquema ilustrativo</span></div>
-<svg class="map-art" viewBox="0 0 360 188" role="img" aria-label="Esquema ilustrativo de calles, sin escala ni navegación">
-<rect width="360" height="188" fill="#182b3b"/>
-<g fill="#223b4c"><rect x="12" y="12" width="84" height="44" rx="7"/><rect x="112" y="12" width="91" height="44" rx="7"/><rect x="220" y="12" width="126" height="44" rx="7"/><rect x="12" y="130" width="84" height="44" rx="7"/><rect x="112" y="130" width="91" height="44" rx="7"/><rect x="220" y="130" width="126" height="44" rx="7"/></g>
-<g stroke="#40576a" stroke-width="17" fill="none"><path d="M0 92H360"/><path d="M105 0V188"/></g><g stroke="#60788a" stroke-width="1.5" stroke-dasharray="5 5"><path d="M0 92H360"/><path d="M105 0V188"/></g>
-<path d="M105 92H220" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="92" r="14" fill="#ffc21a" opacity=".2"/><circle cx="105" cy="92" r="7" fill="#ffc21a" stroke="#fff" stroke-width="2.5"/>
-<g fill="#e5edf4" font-family="system-ui,sans-serif" font-size="10" font-weight="700"><text x="14" y="82">AV. MITRE</text><text x="116" y="20">LAPRIDA</text><text x="120" y="112" fill="#ffc21a">PUNTO CANDIDATO</text></g>
+<div class="map" aria-label="Mapa ilustrativo">
+<svg viewBox="0 0 560 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Calles ilustrativas sin ubicación geográfica real">
+<rect width="560" height="900" fill="#eeeee9"/>
+<g fill="#e4e4de"><rect x="22" y="30" width="112" height="116" rx="8"/><rect x="160" y="30" width="115" height="116" rx="8"/><rect x="303" y="30" width="105" height="116" rx="8"/><rect x="438" y="30" width="100" height="116" rx="8"/><rect x="22" y="205" width="112" height="130" rx="8"/><rect x="160" y="205" width="115" height="130" rx="8"/><rect x="303" y="205" width="105" height="130" rx="8"/><rect x="438" y="205" width="100" height="130" rx="8"/><rect x="22" y="500" width="112" height="130" rx="8"/><rect x="160" y="500" width="115" height="130" rx="8"/><rect x="303" y="500" width="105" height="130" rx="8"/><rect x="438" y="500" width="100" height="130" rx="8"/><rect x="22" y="690" width="112" height="160" rx="8"/><rect x="160" y="690" width="115" height="160" rx="8"/><rect x="303" y="690" width="105" height="160" rx="8"/><rect x="438" y="690" width="100" height="160" rx="8"/></g>
+<g stroke="#fff" stroke-width="23" fill="none"><path d="M0 174H560M0 365H560M0 665H560M145 0V900M290 0V900M423 0V900"/></g>
+<g stroke="#d9d9d3" stroke-width="1.2" fill="none"><path d="M0 174H560M0 365H560M0 665H560M145 0V900M290 0V900M423 0V900"/></g>
+<g fill="#aaa99f" font-family="Arial,sans-serif" font-size="11" font-weight="700"><text x="22" y="165">CALLE DE EJEMPLO</text><text x="306" y="355">AVENIDA DE MUESTRA</text><text x="165" y="190" transform="rotate(90 165 190)">CALLE</text></g>
+<path d="M280 420 C280 465 280 500 280 535" stroke="#d4ad00" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<circle cx="280" cy="420" r="12" fill="#ffd21f" stroke="#fff" stroke-width="5"/>
 </svg>
-<div class="map-caption"><b>Importante:</b> no es un mapa cartográfico ni confirma la ubicación exacta de una parada.</div>
 </div>
-<div class="notice"><span class="notice-mark">!</span><div><strong>Información en validación</strong>Esta preview sirve para revisar el diseño. No la uses para planificar un viaje ni como información oficial.</div></div>
-<p class="foot">Ya Viene · by Tábora · Datos operativos desactivados hasta su verificación.</p>
+<header class="top"><div class="brand">ya<span>viene</span></div><button class="account" id="accountQuick" aria-label="Cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg></button></header>
+<div class="searchbox" id="searchbox">
+<h1 class="search-title">¿A dónde vas?</h1>
+<div class="search-input"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Buscá un destino, parada o línea" autocomplete="off"></div>
+<div class="shortcuts"><button class="shortcut" data-query="parada">⌖ Buscar parada</button><button class="shortcut" data-query="línea">↗ Buscar línea</button></div>
+</div>
+<div class="map-label">Parada de muestra</div><div class="map-dot"></div><div class="map-note">Mapa ilustrativo · sin GPS</div>
+<div class="search-results" id="searchResults"></div>
+<section class="sheet" id="sheet">
+<div class="handle-area" id="handle"><div class="handle"></div></div>
+<div class="sheet-head"><div><h1 id="sheetTitle">Cerca de vos</h1><p id="sheetSub">Explorá paradas y líneas</p></div><button class="expand" id="expand" aria-label="Expandir panel">⌃</button></div>
+<div class="content" id="sheetContent">
+<div class="demo-banner"><span class="demo-dot"></span>DATOS DE MUESTRA · NO SON SERVICIOS REALES</div>
+<div class="stop-row"><div class="stop-icon"><svg viewBox="0 0 24 24"><path d="M5 18h14M6 18V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V18M8 18v2m8-2v2M7 9h10M8 14h.01M16 14h.01"/></svg></div><div class="stop-info"><div class="stop-name">Parada de ejemplo · Esquina A</div><div class="stop-detail">Línea 00 <span class="line-chip">Ramal ilustrativo</span></div></div><div class="stop-right">Ver parada&nbsp; ›</div></div>
+<div class="stop-row"><div class="stop-icon"><svg viewBox="0 0 24 24"><path d="M5 18h14M6 18V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V18M8 18v2m8-2v2M7 9h10M8 14h.01M16 14h.01"/></svg></div><div class="stop-info"><div class="stop-name">Parada de ejemplo · Esquina B</div><div class="stop-detail">Línea 00 <span class="line-chip">Ramal ilustrativo</span></div></div><div class="stop-right">Ver parada&nbsp; ›</div></div>
+<div class="stop-row"><div class="stop-icon"><svg viewBox="0 0 24 24"><path d="M5 18h14M6 18V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V18M8 18v2m8-2v2M7 9h10M8 14h.01M16 14h.01"/></svg></div><div class="stop-info"><div class="stop-name">Línea de muestra · Ramal B</div><div class="stop-detail">Ejemplo de resultado de búsqueda</div></div><div class="stop-right">Explorar&nbsp; ›</div></div>
+</div>
 </section>
-<section class="panel map-panel" id="panel-map" aria-labelledby="map-title">
-<h2 id="map-title">Mapa de referencia</h2><div class="map-card"><div class="map-head"><strong>Av. Mitre y Laprida</strong><span>Sin escala</span></div><svg class="map-art" viewBox="0 0 360 230" role="img" aria-label="Esquema de referencia de calles, no es un mapa real"><rect width="360" height="230" fill="#182b3b"/><g fill="#223b4c"><rect x="12" y="12" width="80" height="56" rx="8"/><rect x="120" y="12" width="95" height="56" rx="8"/><rect x="235" y="12" width="112" height="56" rx="8"/><rect x="12" y="160" width="80" height="56" rx="8"/><rect x="120" y="160" width="95" height="56" rx="8"/><rect x="235" y="160" width="112" height="56" rx="8"/></g><g stroke="#40576a" stroke-width="18" fill="none"><path d="M0 112H360M105 0V230"/></g><path d="M105 112H255" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="112" r="15" fill="#ffc21a" opacity=".2"/><circle cx="105" cy="112" r="7" fill="#ffc21a" stroke="#fff" stroke-width="2.5"/><g fill="#e5edf4" font-family="system-ui,sans-serif" font-size="10" font-weight="700"><text x="14" y="100">AV. MITRE</text><text x="116" y="22">LAPRIDA</text><text x="118" y="132" fill="#ffc21a">PUNTO CANDIDATO</text></g></svg><div class="map-caption">Esquema visual creado para esta preview. No consulta Google Maps ni ningún servicio externo.</div></div><div class="info-box"><h3>¿Por qué no ves un mapa real?</h3><p>Primero tenemos que validar coordenadas y paradas físicas. Cuando exista una fuente confiable, podremos incorporar cartografía sin enviar la IP del visitante a proveedores externos.</p></div>
-</section>
-<section class="panel info-panel" id="panel-info" aria-labelledby="info-title">
-<h2 id="info-title">Sobre esta parada</h2>
-<div class="info-box"><h3>Qué significa cada estado</h3><p><b>En vivo:</b> posición GPS reciente y validada.<br><b>Por horario:</b> horario programado de una fuente vigente.<br><b>Reportado:</b> aviso de un pasajero, identificado como tal.<br><b>Sin datos:</b> no hay información suficiente para estimar una llegada.</p></div>
-<div class="info-box"><h3>¿Por qué faltan datos?</h3><p>La ubicación, las líneas, los sentidos y los horarios de cada parada deben verificarse antes de publicarse. Preferimos mostrar un estado honesto antes que una hora inventada.</p></div>
-<div class="info-box"><h3>Privacidad</h3><p>Esta preview no solicita ubicación, no usa cookies de analítica, no carga Google Maps ni Google Fonts y no envía datos a APIs de terceros.</p></div>
-</section>
-</main>
-<nav class="tabs" aria-label="Navegación principal"><button type="button" data-tab="stop" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Parada</button><button type="button" data-tab="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Mapa</button><button type="button" data-tab="info" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Info</button></nav>
+<section class="screen" id="savedScreen"><div class="screen-top"><div class="brand">ya<span>viene</span></div><button class="back" data-home>×</button></div><h2>Guardados</h2><p class="lead">Tus paradas y recorridos favoritos, siempre a mano.</p><div class="empty-card"><strong>Todavía no guardaste nada</strong><p>Cuando encuentres una parada que uses seguido, vas a poder guardarla acá.</p></div></section>
+<section class="screen" id="accountScreen"><div class="screen-top"><div class="brand">ya<span>viene</span></div><button class="back" data-home>×</button></div><h2>Tu cuenta</h2><p class="lead">Iniciá sesión para sincronizar tus paradas favoritas y preferencias.</p><div class="account-card"><strong>Iniciar sesión</strong><label for="email">Correo electrónico</label><input id="email" type="email" placeholder="nombre@correo.com" autocomplete="email"><button class="primary" id="loginButton">Continuar</button><p class="account-note" id="loginNote">La pantalla de acceso está diseñada, pero la autenticación todavía no está conectada al servidor. No vamos a simular un inicio de sesión.</p></div></section>
+<nav class="nav" aria-label="Navegación principal"><button aria-current="page" data-screen="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button data-screen="saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Guardados</button><button data-screen="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg>Cuenta</button></nav>
 </div>
 <script>
 (function(){
-  var buttons=[].slice.call(document.querySelectorAll('[data-tab]'));
-  var panels={stop:document.getElementById('panel-stop'),map:document.getElementById('panel-map'),info:document.getElementById('panel-info')};
-  buttons.forEach(function(button){
-    button.addEventListener('click',function(){
-      var target=button.getAttribute('data-tab');
-      buttons.forEach(function(item){item.setAttribute('aria-selected',String(item===button))});
-      Object.keys(panels).forEach(function(key){panels[key].classList.toggle('active',key===target)});
-      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    });
-  });
+const app=document.getElementById('app'),sheet=document.getElementById('sheet'),expand=document.getElementById('expand'),handle=document.getElementById('handle'),search=document.getElementById('searchInput'),results=document.getElementById('searchResults');
+const screens={home:null,saved:document.getElementById('savedScreen'),account:document.getElementById('accountScreen')};
+function show(name){Object.values(screens).forEach(s=>s&&s.classList.remove('active'));if(name!=='home')screens[name].classList.add('active');document.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.screen===name)));document.getElementById('searchbox').style.display=name==='home'?'':'none';document.querySelector('.map').style.display=name==='home'?'':'none';document.querySelector('.map-label').style.display=name==='home'?'':'none';document.querySelector('.map-dot').style.display=name==='home'?'':'none';document.querySelector('.map-note').style.display=name==='home'?'':'none';sheet.style.display=name==='home'?'':'none';results.classList.remove('open');}
+document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('home')));
+document.getElementById('accountQuick').addEventListener('click',()=>show('account'));
+function toggleSheet(){sheet.classList.toggle('expanded');expand.textContent=sheet.classList.contains('expanded')?'⌄':'⌃';}
+expand.addEventListener('click',toggleSheet);handle.addEventListener('click',toggleSheet);
+const sample=[['Parada de ejemplo · Esquina A','Parada · líneas ilustrativas'],['Parada de ejemplo · Esquina B','Parada · líneas ilustrativas'],['Línea de muestra · Ramal B','Línea · recorrido ficticio']];
+function doSearch(value){const q=value.trim().toLowerCase();if(!q){results.classList.remove('open');results.innerHTML='';return;}const found=sample.filter(x=>x.join(' ').toLowerCase().includes(q)||q.includes('parada')||q.includes('línea'));results.innerHTML=found.length?found.map(x=>'<div class="search-result">'+x[0]+'<small>'+x[1]+' · dato de muestra</small></div>').join(''):'<div class="search-result">No encontramos coincidencias en los datos de muestra.</div>';results.classList.add('open');}
+search.addEventListener('input',()=>doSearch(search.value));document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.query;search.focus();doSearch(search.value);}));
+document.addEventListener('click',e=>{if(!e.target.closest('#searchbox')&&!e.target.closest('#searchResults')&&!e.target.closest('[data-query]'))results.classList.remove('open')});
+document.getElementById('loginButton').addEventListener('click',()=>{document.getElementById('loginNote').textContent='Todavía no está conectado el proveedor de autenticación. No se envió ningún correo ni se creó una sesión.';});
 })();
 </script>
 </body>
@@ -82,26 +130,8 @@ main{padding:0 16px}.stophead{margin:0 -16px;padding:20px 20px 18px;background:v
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === "/health") {
-      return Response.json({ ok: true, app: "ya-viene-preview", environment: "preview", data_status: "not_operational", third_party_apis: false }, {
-        headers: { "Cache-Control": "no-store" }
-      });
-    }
-    if (url.pathname !== "/" && url.pathname !== "/index.html") {
-      return new Response("No encontramos esa página.", {
-        status: 404,
-        headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" }
-      });
-    }
-    return new Response(PAGE, {
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=60",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-        "Content-Security-Policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-      }
-    });
+    if (url.pathname === "/health") return Response.json({ ok: true, app: "ya-viene-preview", environment: "preview", data_status: "illustrative_only", authentication: "not_configured", third_party_apis: false }, { headers: { "Cache-Control": "no-store" } });
+    if (url.pathname !== "/" && url.pathname !== "/index.html") return new Response("No encontramos esa página.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
+    return new Response(PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Content-Security-Policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
   }
 };
