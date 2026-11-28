@@ -164,7 +164,7 @@ La cadena SQL original de las dos primeras migraciones aún no fue recuperada al
 - El repo contiene documentación, esquema Supabase, tipos y una primera web en `src/index.js`, con `package.json` y `wrangler.jsonc`.
 - El HTML que aportó el usuario es especificación funcional, no código fuente de la web.
 - El último intento de `npx wrangler deploy` falló porque Wrangler no encontró una carpeta de assets estáticos.
-- El Worker `proyecto-bondi` ya sirve la primera web de preview; `workers.dev` y Preview URLs están habilitados. Deploy API confirmado, versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf` al 100%. No hay configuración Workers Builds asociada: el deploy actual fue manual por API y el auto-deploy de GitHub no está demostrado.
+- El Worker `proyecto-bondi` ya sirve la primera web de preview; `workers.dev` y Preview URLs están habilitados. Deploy API confirmado, versión `0899e123-bba0-46fe-b727-f8f18b7b8bd3` al 100%. No hay configuración Workers Builds asociada: el deploy actual fue manual por API y el auto-deploy de GitHub no está demostrado.
 - MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no estuvo disponible; por instrucción del usuario se construyó una primera versión propia sin afirmar que se usó MotionSites.
 - Próximo paso técnico: resolver el flujo de creación/exportación del frontend y luego integrarlo al repo; mantener preview y producción separados.
 
