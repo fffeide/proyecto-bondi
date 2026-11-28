@@ -68,7 +68,8 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 |---|---|---|
 | Laprida y Estados Unidos | 67 y 161 | Moovit ofrece una página específica de la parada con horarios de ambas líneas; última actualización visible 14-11-2026. Es el indicio más concreto de esta pasada. |
 | Laprida y Vieytes | 67 y 161 | Moovit la identifica como parada cercana al destino Laprida / Florencio Varela y enumera ambas líneas. Confirmar ubicación exacta del poste y sentido. |
-| Laprida y French | 67 y 161 | Moovit la asocia a paradas cercanas en ambos nombres de esquina; corroborar que son puntos de ascenso separados por sentido. |
+| French y Laprida (parada sobre la esquina, sentido por confirmar) | 67 | Cualbondi tiene una ficha específica para “French y Laprida” con línea 67. |
+| Laprida y French (parada del lado opuesto / punto cercano, sentido por confirmar) | 110 y 161 | En la ficha de “French y Laprida”, Cualbondi identifica a 40–80 m puntos “Laprida y French” con servicios 110 y 161. Moovit también lista ambas denominaciones como paradas distintas. No fusionar los puntos ni asignar líneas a ambos sentidos sin inspección. |
 | Laprida y Perú | 67 y 161 | Moovit lista esta intersección como parada y asocia las dos líneas al punto. Falta verificación de calle. |
 | Laprida y Berutti | 161 y 110 | Moovit publica horarios de sábado para ambas líneas en esta parada. Es una pista nueva: no descartar la 110 sin comprobar físicamente si el punto de ascenso está sobre Laprida y dentro del corredor. |
 | Laprida y Colombia | Sin línea asignada con suficiente precisión en el resultado consultado | Moovit la lista como parada próxima a Villa Martelli; falta obtener ficha individual y líneas asociadas. |
@@ -95,7 +96,9 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 9. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602 (horarios de 67 y 161; última actualización visible 10-11-2026).
 10. **Cualbondi — Laprida y Franklin:** https://cualbondi.com/ar/parada/2000782/ (asocia 67 y 161 a la parada; aclara que 110 pasa cerca pero no se detiene allí).
 11. **Cualbondi — Laprida y Perú:** https://cualbondi.com/ar/parada/2000790/ (asocia 67 y 161; además identifica Laprida y Paraguay a unos 200 m como otra parada).
-12. **Cualbondi — Laprida y Estados Unidos:** https://cualbondi.com/ar/parada/2000792/ (asocia 67 y 161; muestra Colombia como parada próxima).
+12. **Cualbondi — French y Laprida:** https://cualbondi.com/ar/parada/2002389/ (ficha individual con línea 67 y referencias cercanas a puntos Laprida y French con líneas 110 y 161; refuerza que deben tratarse como puntos diferenciados por sentido).
+13. **Cualbondi — Laprida y Estados Unidos:** https://cualbondi.com/ar/parada/2000792/ (asocia 67 y 161; muestra Colombia como parada próxima).
+
 
 ## Registro de estado
 
@@ -108,6 +111,6 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 - [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López.
 - [ ] Validar GTFS vigente y calendario de servicios.
 - [ ] Confirmar en calle y con fuente maestra cada punto candidato, línea y sentido del corredor.
-- [x] Ampliar candidatos de escritorio con Laprida y Franklin y Laprida y Paraguay (Cualbondi; evidencia secundaria, pendiente de verificación).
+- [x] Ampliar candidatos de escritorio con Laprida y Franklin, Laprida y Paraguay y los dos puntos de French/Laprida (Cualbondi; evidencia secundaria, pendiente de verificación).
 - [ ] Inspección de calle y permisos.
 - [ ] Definir lote inicial de carteles.
