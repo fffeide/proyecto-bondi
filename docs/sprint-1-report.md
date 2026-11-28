@@ -82,3 +82,12 @@ El usuario confirma que ya completó la solicitud de acceso a API Transporte, pe
 Una vez recibido el token, la prueba debe comprobar como mínimo: respuesta válida de endpoints, timestamp/frescura, cobertura geográfica de Villa Martelli y presencia de las líneas candidatas 67/161. La documentación GCBA describe colectivos de CABA y advierte posibles datos desactualizados; por eso el token no equivale a cobertura confirmada. No activar datos «En vivo» hasta superar esa prueba.
 
 Referencia separada: la resolución AAIP de 01-10-2025 registra que Nación Servicios declaró no contar con una API pública de consumo general para posiciones de colectivos AMBA. No confundir esa API nacional con API Transporte GCBA.
+
+
+## Decisión adicional — controles de calidad ante inconsistencias de API Transporte (2026-11-28)
+
+La API Transporte GCBA no se toma como fuente de verdad. Su documentación oficial advierte posibles imprecisiones/desactualización y una discusión técnica de agosto de 2026 reportó discrepancias entre posiciones `vehiclePositionsSimple` y viajes GTFS asociados. Se adopta arquitectura desacoplada: paradas físicas propias verificadas; GTFS versionado para recorridos/horarios; GPS como observaciones temporales sometidas a quality gate y cuarentena.
+
+Criterios mínimos para GPS: timestamp fresco, coordenadas dentro del corredor, validación cruzada route/trip contra GTFS, distancia al shape, sentido/progresión, velocidad y continuidad plausibles, deduplicación y medición de cobertura por línea/ramal. El trip_id por sí solo no prueba correspondencia. Para paradas: no fusionar puntos por proximidad sin verificar sentido y soporte físico; nunca crear/mover paradas desde posiciones GPS.
+
+Esto es una decisión de arquitectura/documentación; **los validadores todavía no están implementados**. Hasta entonces, no publicar ETA ni etiqueta “En vivo” con datos de esa API.
