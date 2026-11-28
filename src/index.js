@@ -164,8 +164,8 @@ export default {
       if(request.method==="POST"&&url.pathname==="/api/auth/logout")return out({ok:true},200,{"Set-Cookie":"yv_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0"});
       return out({error:"Método o ruta no permitidos."},405)
     }
-    if (url.pathname === "/health") return Response.json({ ok: true, app: "ya-viene-preview", environment: "preview", data_status: "illustrative_only", authentication: "not_configured", third_party_apis: false }, { headers: { "Cache-Control": "no-store" } });
+    if (url.pathname === "/health") return Response.json({ ok: true, app: "ya-viene-preview", environment: "preview", data_status: "illustrative_only", authentication: "supabase_email_otp_proxy", third_party_apis: false }, { headers: { "Cache-Control": "no-store" } });
     if (url.pathname !== "/" && url.pathname !== "/index.html") return new Response("No encontramos esa página.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
-    return new Response(PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Content-Security-Policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://etuvrowgxkdgwqunerlk.supabase.co; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
+    return new Response(PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)", "Content-Security-Policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
   }
 };
