@@ -34,6 +34,7 @@
 - `docs/data-requests.md`: borradores de solicitudes al municipio y a Nación; no enviados.
 - `docs/data-sources.md`: fuentes oficiales y estado de validación.
 - `docs/gtfs-importer.md`: contrato del importador.
+- `docs/cloudflare-deployment.md`: estado real de Cloudflare y criterios para publicar la primera preview.
 
 ## Seguridad y privacidad
 
@@ -45,4 +46,4 @@
 
 ## Estado
 
-Base inicial creada. Todavía no es un sistema listo para producción: faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS, pruebas automatizadas y la app web. El primer trabajo operativo es cerrar el inventario de paradas de Laprida y validar las fuentes reales de recorridos, horarios y posiciones.
+Base inicial creada. Todavía no es un sistema listo para producción: faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS, pruebas automatizadas y la app web. El Worker de Cloudflare es por ahora un placeholder; la primera preview queda pendiente de integrar el frontend real. El primer trabajo operativo es cerrar el inventario de paradas de Laprida y validar las fuentes reales de recorridos, horarios y posiciones.
