@@ -344,3 +344,18 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - Supabase y sus migraciones no se modificaron durante esta corrección.
 
 **Siguiente secuencia:** ejecutar `npm run check:frontend` en Node; levantar `wrangler dev` con la configuración de esta rama; revisar visualmente la interfaz original en móvil/desktop; verificar que no reaparezcan mocks y que los estados 503 sean claros; recién después preparar PR hacia `main`. No fusionar ni desplegar sin autorización explícita.
+
+
+## Verificación técnica Bondi — 2026-11-28 (continuación)
+
+- Se clonó la rama `integration/bondi-frontend-v1` en el PC Windows del usuario y se ejecutó `npm install` seguido de `npm run check:frontend`: salida correcta, código 0.
+- Se corrigió overflow horizontal del buscador móvil (390 px) con reglas flex/min-width; añadido al checker.
+- Se generó y añadió `package-lock.json` para que `npm ci` sea posible; se añadieron permisos explícitos para scripts de build de esbuild/workerd.
+- Se levantó Wrangler local en `http://127.0.0.1:8787`. Smoke test: `/` 200, `/health` 200, `/api/stops` 503 antes de conectar el catálogo. Se generó captura headless a 390×844; detectó desbordamiento horizontal que ya fue corregido en la rama. Falta regenerar captura tras la corrección.
+- Fuente oficial de paradas CABA fue descartada para el piloto de Villa Martelli: su metadata declara cobertura de Ciudad de Buenos Aires.
+- Se inspeccionó OpenStreetMap para el eje de Francisco Narciso de Laprida en Villa Martelli: 21 nodos de parada llamados «Laprida y ...» a menos de 12 m del eje; se identificaron patrones de relaciones OSM para líneas 67, 110 ramal 2 y 161 ramal M.
+- Importación creada en Supabase Proyecto Bondi `etuvrowgxkdgwqunerlk`: `659b38b1-7ba0-4473-85f6-82bc2314de5b`, estado `draft`, 21 paradas, 3 rutas, 6 patrones y 39 asociaciones parada-patrón. RLS mantiene los borradores ocultos al público; prueba con publishable key devuelve `[]`. No se alteraron políticas ni se publicó.
+- Worker de la rama ya consulta únicamente filas publicadas de Supabase mediante `GET /api/stops`; el binding usa la publishable key (no se expone secret/service role). La importación OSM no se considera GTFS oficial ni contiene horarios o GPS en vivo.
+- Documentación completa en `docs/frontend-integration.md` dentro de la rama de integración.
+
+**Pendiente:** terminar una instalación limpia `npm ci` sobre la rama más reciente y repetir `npm run check:frontend`; validar el endpoint del Worker contra Supabase con la importación en draft (espera 200 + lista vacía o mensaje de borrador); regenerar screenshot; corregir/validar el responsive; verificar físicamente las paradas y los recorridos con fuente oficial/municipio/operadores antes de cambiar el estado de importación a `published`. No desplegar ni fusionar todavía.
