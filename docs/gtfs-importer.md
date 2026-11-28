@@ -11,7 +11,8 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 - BA Data publica un recurso **Colectivos: GTFS Frequency** en ZIP, con licencia CC-BY-2.5-AR. Es un GTFS estático simplificado por frecuencias: describe intervalos entre viajes, no necesariamente horarios exactos por parada. La ficha indica actualización cada dos años y última actualización/revisión técnica 25-11-2026.
 - La ficha **Colectivos: GTFS** tradicional conserva una advertencia de que los datasets GTFS/API están suspendidos para revisión. Su ficha declara actualización 01-07-2026.
 - El corredor piloto es exclusivamente **toda Francisco Narciso de Laprida, Villa Martelli (Vicente López)**. No ejecutar filtros de cobertura para Olivos ni Av. Mitre.
-- BA Data también publica **Colectivos: paradas**, que referencia paradas de colectivos del AMBA. Evaluar este recurso como catálogo geográfico de paradas; no confundirlo con horarios o predicciones.
+- BA Data también publica **Colectivos: paradas**, pero la vista previa del recurso CSV muestra campos de comuna/barrio de CABA y registros de CABA. Aunque la ficha general diga AMBA, no asumir que este recurso cubre Villa Martelli.
+- Nación publica un KML de recorridos de colectivos AMBA, actualizado en su ficha el 12-04-2023. Puede ayudar a contrastar geometrías, pero no reemplaza un catálogo de paradas ni un horario vigente.
 - La API Transporte documenta endpoints GTFS y vehicle positions, pero la documentación de endpoints no demuestra disponibilidad operativa ni cobertura para cada línea.
 - El primer relevamiento encontró evidencia de recorridos de las líneas 67 y 161 sobre Francisco Narciso de Laprida. La 67 tiene un itinerario oficial publicado que la hace circular por Laprida entre Av. Bartolomé Mitre y Talcahuano, y en sentido de regreso desde Domingo French por Laprida hacia Av. Mitre. La 161 también figura en fuentes de recorrido y en paradas cercanas a Laprida y Ameghino. Es una identificación preliminar, no un inventario final de paradas ni una garantía de servicio vigente. Ver [pilot-laprida.md](./pilot-laprida.md).
 
@@ -61,4 +62,4 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 
 ## Criterio para pasar a implementación
 
-Antes de escribir el parser definitivo: descargar los ZIP oficiales de GTFS Frequency y paradas AMBA, revisar sus archivos/encabezados, validar licencia, extraer el inventario de paradas de Laprida y decidir si el piloto usa frecuencias, horarios exactos o solo catálogo de paradas más reportes.
+Antes de escribir el parser definitivo: obtener un catálogo de paradas que incluya efectivamente Vicente López, descargar y revisar el KML nacional de recorridos AMBA, comprobar la cobertura de GTFS Frequency en Villa Martelli y decidir si el piloto usa frecuencias, horarios exactos o solo catálogo de paradas más reportes.
