@@ -21,7 +21,7 @@ const PAGE = String.raw`<!doctype html>
   </style>
 </head>
 <body>
-<header class="wrap top">
+<header class="wrap top" id="top">
   <a class="brand" href="#" aria-label="Proyecto Bondi, inicio"><span class="mark">↗</span><span>proyecto bondi<small>movilidad más clara · by tábora</small></span></a>
   <nav class="nav" aria-label="Navegación"><a href="#como-funciona">Cómo funciona</a><a href="#piloto">El piloto</a><a href="#datos">Datos</a></nav>
   <span class="preview">Preview · no operativo</span>
