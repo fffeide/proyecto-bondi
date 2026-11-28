@@ -15,6 +15,8 @@ assert.match(html, /href="styles.css"/);
 assert.match(html, /src="app.js"/);
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 assert.match(css, /--yellow:#FFC21A/);
+assert.match(css, /\.search\{width:100%;min-width:0\}/);
+assert.match(css, /\.search input\{width:0;min-width:0\}/);
 assert.match(app, /bondi/);
 assert.match(app, /\/api\/stops/);
 assert.match(app, /Todavía no hay beneficios activos/);
