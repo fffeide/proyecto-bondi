@@ -4,11 +4,11 @@ Fecha de verificación: 2026-11-28
 
 ## Primera preview publicada
 
-<badge>Preview desplegada</badge>
+**Estado: preview desplegada**
 
 - URL: https://proyecto-bondi.fedeeeloiss.workers.dev/
 - Worker: `proyecto-bondi`.
-- Deploy de Cloudflare confirmado por API: versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf`, 100% del tráfico asignado.
+- Deploy de Cloudflare confirmado por API: versión `0899e123-bba0-46fe-b727-f8f18b7b8bd3`, 100% del tráfico asignado.
 - `workers.dev` y Preview URLs: habilitados.
 - Ruta de salud incluida: `/health` devuelve estado de preview y `data_status: not_operational`.
 - El código está versionado en `src/index.js`; configuración local en `wrangler.jsonc`.
@@ -61,4 +61,4 @@ El usuario pidió expresamente que el asistente construya la web y publique el d
 
 ## Registro de cambios
 
-- 2026-11-28: primera web responsive propia integrada en `src/index.js`; Worker actualizado y deploy confirmado por API. Preview `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Se habilitaron `workers.dev` y Preview URLs. Auto-deploy desde GitHub aún no configurado ni verificado.
+- 2026-11-28: primera web responsive propia integrada en `src/index.js`; Worker actualizado y deploy confirmado por API. Preview `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Versión vigente `0899e123-bba0-46fe-b727-f8f18b7b8bd3`, 100% del tráfico. Se habilitaron `workers.dev` y Preview URLs. Auto-deploy desde GitHub aún no configurado ni verificado.
