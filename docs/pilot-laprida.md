@@ -60,6 +60,36 @@ Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada
 6. Hacer inspección de calle: señal existente, poste/refugio, sentido, accesibilidad, coordenadas y permiso necesario.
 7. Recién entonces asignar IDs internos, generar un QR por parada física y decidir qué 20 (si el presupuesto limita el primer lote) se instalan primero. El número de carteles no recorta el alcance del relevamiento.
 
+## Segunda pasada de relevamiento — paradas candidatas (2026-11-27)
+
+Esta pasada agrega referencias más concretas por intersección. Son **candidatas de escritorio**, no coordenadas listas para instalar carteles. Moovit es una fuente secundaria y sus páginas pueden variar por fecha, sentido y plataforma; antes de crear registros definitivos hay que verificar físicamente cada parada y cotejarla con una fuente oficial.
+
+| Punto candidato sobre Laprida | Líneas que la fuente asocia | Evidencia y cautela |
+|---|---|---|
+| Laprida y Estados Unidos | 67 y 161 | Moovit ofrece una página específica de la parada con horarios de ambas líneas; última actualización visible 14-11-2026. Es el indicio más concreto de esta pasada. |
+| Laprida y Vieytes | 67 y 161 | Moovit la identifica como parada cercana al destino Laprida / Florencio Varela y enumera ambas líneas. Confirmar ubicación exacta del poste y sentido. |
+| Laprida y French | 67 y 161 | Moovit la asocia a paradas cercanas en ambos nombres de esquina; corroborar que son puntos de ascenso separados por sentido. |
+| Laprida y Perú | 67 y 161 | Moovit lista esta intersección como parada y asocia las dos líneas al punto. Falta verificación de calle. |
+| Laprida y Berutti | 161 y 110 | Moovit publica horarios de sábado para ambas líneas en esta parada. Es una pista nueva: no descartar la 110 sin comprobar físicamente si el punto de ascenso está sobre Laprida y dentro del corredor. |
+| Laprida y Colombia | Sin línea asignada con suficiente precisión en el resultado consultado | Moovit la lista como parada próxima a Villa Martelli; falta obtener ficha individual y líneas asociadas. |
+
+### Líneas: actualización de confianza
+
+- **67:** varias páginas de paradas de Moovit la asocian a intersecciones de Laprida; Bondis-AR describe el recorrido por Laprida en ambos sentidos. La ficha de Bondis-AR dice que no dispone de GPS en vivo en su plataforma, pero eso no prueba la ausencia de feed GPS en todas las fuentes.
+- **161:** Moovit la asocia a paradas en Laprida y una tarifa oficial CNRT/Argentina.gob.ar de 2023 identifica el punto F. N. Laprida y Mitre para el recorrido B por Villa Martelli. Es evidencia de recorrido/servicio, no inventario completo de paradas actuales.
+- **110:** Moovit muestra horarios para la parada Laprida y Berutti. Mantener como candidata sujeta a verificación, no excluirla solo porque otras paradas de la línea estén en calles cercanas.
+
+### Fuentes nuevas consultadas
+
+1. **Moovit — Laprida y Estados Unidos:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Estados_Unidos-Buenos_Aires-site_212559723-1602 (página de parada con horarios 67/161; última actualización visible 14-11-2026).
+2. **Moovit — Laprida y Berutti:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Berutti-Buenos_Aires-stop_20118801-1602 (horarios publicados para 161 y 110).
+3. **Moovit — Laprida / Florencio Varela:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Francisco_Narciso_de_Laprida_Florencio_Varela-Buenos_Aires-site_27232266-1602 (identifica Laprida y Vieytes y asocia 67/161 al punto).
+4. **Moovit — Villa Martelli, paradas:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Villa_Martelli-Buenos_Aires-site_25684200-1602 (lista Laprida y Colombia, Laprida y Estados Unidos y líneas de la zona; no todas las líneas listadas pasan por Laprida).
+5. **Argentina.gob.ar / CNRT — cuadro tarifario línea 161:** https://www.argentina.gob.ar/sites/default/files/cnrt/L161.pdf (documento de 2023; Recorrido B por Villa Martelli, con referencia a F. N. Laprida y Mitre).
+6. **Ministerio de Transporte — KML de recorridos AMBA:** https://datos.transporte.gob.ar/dataset/d67bd5a0-bd6e-4b02-a7ba-a9dd329b0d5e/resource/434c8107-b3ae-46cc-919e-a98b603c1ced/download/lineas_jn_rmba_cnrt.kml. El portal confirma formato KML y fecha de último cambio del recurso 15-06-2022; el dataset registra actualización 12-04-2023. La descarga directa no pudo procesarse en esta sesión, así que el KML todavía no fue inspeccionado.
+7. **Ministerio de Transporte — ficha del recurso KML:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba/archivo/434c8107-b3ae-46cc-919e-a98b603c1ced (confirma formato y metadatos).
+8. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas. La descripción general dice AMBA, pero las descripciones de los recursos dicen Ciudad de Buenos Aires. No asumir cobertura de Villa Martelli hasta descargar y comprobar coordenadas.
+
 ## Registro de estado
 
 - [x] Corredor confirmado: toda Francisco Narciso de Laprida, Villa Martelli.
@@ -67,9 +97,9 @@ Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada
 - [x] Línea 67 identificada en fuente oficial de recorrido.
 - [x] Línea 161 identificada en itinerario reproducido como CNRT y fuentes secundarias.
 - [x] Detectada limitación de cobertura del catálogo de paradas de BA Data (no asumir que incluye Villa Martelli).
-- [ ] Descargar y revisar el KML nacional de recorridos AMBA.
+- [ ] Descargar y revisar localmente el KML nacional de recorridos AMBA (el portal confirma el recurso, pero la descarga no se pudo inspeccionar en esta sesión).
 - [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López.
 - [ ] Validar GTFS vigente y calendario de servicios.
-- [ ] Confirmar cada punto de parada, línea y sentido en el corredor.
+- [ ] Confirmar en calle y con fuente maestra cada punto candidato, línea y sentido del corredor.
 - [ ] Inspección de calle y permisos.
 - [ ] Definir lote inicial de carteles.
