@@ -1,4 +1,4 @@
-const PAGE = String.raw\`<!doctype html>
+const PAGE = String.raw`<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
@@ -78,7 +78,7 @@ main{padding:0 16px}.stophead{margin:0 -16px;padding:20px 20px 18px;background:v
 })();
 </script>
 </body>
-</html>\`;
+</html>`;
 export default {
   async fetch(request) {
     const url = new URL(request.url);
