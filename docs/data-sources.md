@@ -1,6 +1,6 @@
 # Fuentes de datos de transporte
 
-Estado de investigación: 2026-11-27/28. No conectar una fuente a producción hasta descargarla y validar cobertura, actualización, licencia y autenticación.
+Estado de investigación: 2026-11-28. No conectar una fuente a producción hasta descargarla y validar cobertura, actualización, licencia y autenticación.
 
 ## Corredor piloto
 
@@ -16,27 +16,32 @@ El único ámbito del piloto es **toda Francisco Narciso de Laprida, en Villa Ma
 - Colectivos: GTFS Frequency: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs-frequency
 - Colectivos: GTFS: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs
 
-La documentación enumera feeds GTFS y endpoints de posiciones de colectivos (`/colectivos/feed-gtfs`, `/colectivos/vehiclePositions`, `/colectivos/vehiclePositionsSimple`, entre otros). Sin embargo, la página institucional advierte que la versión disponible puede contener datos desactualizados y que se trabaja en una API 2.0. El registro histórico del catálogo también informa que los recursos API/GTFS estuvieron suspendidos para revisión. Por eso, que un endpoint figure en Swagger no demuestra que hoy entregue datos utilizables ni que cubra las líneas que pasan por Laprida, Villa Martelli.
+La documentación enumera feeds GTFS y endpoints de posiciones de colectivos (`/colectivos/feed-gtfs`, `/colectivos/vehiclePositions`, `/colectivos/vehiclePositionsSimple`, entre otros). Sin embargo, la página institucional advierte que la versión disponible puede contener datos desactualizados y que se trabaja en una API 2.0. El registro histórico del catálogo también informa que los recursos API/GTFS estuvieron suspendidos para revisión. Que un endpoint figure en Swagger no demuestra que hoy entregue datos utilizables ni que cubra las líneas que pasan por Laprida, Villa Martelli.
+
+### Advertencia sobre el catálogo «Colectivos: paradas»
+
+Aunque la ficha general lo describe como referencia geográfica de paradas de colectivos del AMBA, el recurso CSV que se puede previsualizar identifica sus campos como comuna y barrio de la Ciudad Autónoma de Buenos Aires y muestra registros dentro de CABA. **No asumir que contiene Villa Martelli ni usarlo como fuente maestra para este piloto sin comprobar cobertura.** Recurso CSV: https://data.buenosaires.gob.ar/es_AR/dataset/colectivos-paradas/resource/d0e599d2-3e78-4fb2-9255-30a2be0525f8. La licencia declarada es CC-BY-2.5-AR.
 
 El catálogo institucional de Transporte y Obras Públicas muestra recursos recientes de GTFS de colectivos y GTFS Frequency, con actualización del catálogo al 25-11-2026. Hay que descargar y probar esos recursos concretos antes de elegir el feed.
 
-## AMBA / Nación
+## Nación / AMBA
 
-- Portal oficial de recorridos AMBA: https://servicios.transporte.gob.ar/gobierno_abierto/seccion.php?t=recorridos
+- Dataset oficial «Recorridos de servicios de colectivos AMBA»: https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba
+- Recurso KML «Recorrido por línea»: https://datos.transporte.gob.ar/dataset/d67bd5a0-bd6e-4b02-a7ba-a9dd329b0d5e/resource/434c8107-b3ae-46cc-919e-a98b603c1ced/download/lineas_jn_rmba_cnrt.kml
 
-El portal publica recorridos por línea con fuente CNRT, pero indica última actualización 03/2020. Sirve como referencia histórica/geométrica, no como fuente de horarios actuales sin validación adicional.
+El dataset nacional cubre recorridos de servicios AMBA y declara licencia Creative Commons Attribution 4.0, pero su última actualización publicada es 12-04-2023 y su frecuencia es eventual. Es una fuente útil para contrastar geometrías y líneas, no para asegurar paradas u horarios vigentes. El recurso KML no equivale a un catálogo de paradas.
 
 ## Vicente López
 
 - Portal oficial de datos abiertos: https://vicentelopez.opendata.junar.com/home/
 
-El municipio mantiene un portal de datos abiertos y una categoría de Movilidad y Transporte. En esta revisión no quedó confirmado un feed GTFS público municipal ni una API de posiciones en vivo.
+El municipio mantiene un portal de datos abiertos y una categoría de Movilidad y Transporte. En esta revisión no quedó confirmado un feed GTFS público municipal, un catálogo geográfico descargable de paradas ni una API de posiciones en vivo.
 
 ## Precisión importante sobre GTFS (revisión 27-11-2026)
 
 La ficha oficial de **Colectivos: GTFS Frequency** publica un ZIP descargable y declara licencia CC-BY-2.5-AR. Es una versión simplificada por frecuencias (intervalos), no un horario exacto por parada; la ficha indica actualización cada dos años y última actualización/revisión técnica 25-11-2026. No tratar sus intervalos como predicciones minuto a minuto.
 
-La ficha de **Colectivos: GTFS** tradicional mantiene la advertencia de suspensión de datasets GTFS/API para revisión, aunque su página indica actualización 01-07-2026. La ficha de **Colectivos: paradas** describe paradas de colectivos del AMBA y puede servir como catálogo geográfico separado de los horarios.
+La ficha de **Colectivos: GTFS** tradicional mantiene la advertencia de suspensión de datasets GTFS/API para revisión, aunque su página indica actualización 01-07-2026. Ambos feeds de colectivos de GCBA se describen como información de CABA; no asumir que cubren Villa Martelli.
 
 La documentación de API Transporte enumera feeds y posiciones de vehículos, pero no garantiza que el servicio esté operativo o que cubra líneas de Vicente López. La documentación del importador y sus validaciones está en [gtfs-importer.md](./gtfs-importer.md).
 
@@ -46,12 +51,13 @@ La documentación de API Transporte enumera feeds y posiciones de vehículos, pe
 2. Tratar GTFS Realtime / posiciones de vehículos como una integración opcional por proveedor y por línea; no asumir cobertura completa.
 3. En el producto, etiquetar siempre la fuente como tiempo real o horario programado.
 4. Si no se consigue un feed vigente y utilizable para una línea, mostrar horarios de referencia y reportes comunitarios sin simular precisión.
-5. Antes de producción, registrar credenciales y términos de uso aplicables, descargar un feed real, validar `agency`, `routes`, `stops`, `trips`, `stop_times`, `calendar`/`calendar_dates` y comprobar que los servicios pasan por el corredor Laprida.
+5. Para el piloto, buscar un catálogo oficial AMBA de paradas que realmente incluya Vicente López y contrastarlo con el KML nacional de recorridos y con verificación de calle.
 
 ## Próxima prueba
 
-- Descargar el recurso actual de Colectivos: paradas y extraer los puntos ubicados sobre Francisco Narciso de Laprida, dentro de Villa Martelli.
-- Descargar el recurso actual de Colectivos: GTFS Frequency y revisar si incluye recorridos/servicios que cubran el corredor.
+- Identificar y descargar un catálogo oficial de paradas que cubra el partido de Vicente López; no asumir que el recurso de BA Data sirve por el título AMBA.
+- Descargar el KML nacional de recorridos AMBA y filtrar geometrías por Laprida, Villa Martelli.
+- Descargar el recurso actual de Colectivos: GTFS Frequency y comprobar si cubre Villa Martelli antes de diseñar la integración.
 - Intentar validar el GTFS tradicional y documentar cualquier suspensión o fallo de descarga.
 - Probar la API de posiciones de vehículos con las líneas identificadas, verificando frescura y cobertura real.
 - No ampliar el piloto a otras calles o localidades.
