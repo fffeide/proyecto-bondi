@@ -35,7 +35,7 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Supabase | Hecho — base inicial | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, estado saludable. Esquema inicial de 15 tablas y RLS habilitado. |
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
 | Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
-| Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019) y se identificó SIGO (Res. 42/2026) como vía institucional para datos GTFS; acceso restringido. 67/161 siguen como candidatas; GPS no verificado. |
+| Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario ya solicitó token de API Transporte pero el correo no llegó; recuperar/reclamar credencial y luego probar cobertura. 67/161 siguen como candidatas; GPS no verificado. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
 | Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
 | Cloudflare | Bloqueado para despliegue | Worker `proyecto-bondi` existe como placeholder “Hello world”; no hay configuración Workers Builds asociada detectada ni app desplegable en el repo. No modificar ni desplegar hasta resolverlo. |
@@ -215,7 +215,7 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 - URL pública/dominio del producto, si ya existe; el repo no permite inferirla.
 - Adulto/entidad legalmente responsable, datos publicables y canal de contacto legal.
-- Acceso/credenciales y condiciones de la API de Transporte, si requiere alta.
+- **API Transporte GCBA:** el alta ya fue solicitada según el usuario, pero el correo con token no llegó. Recuperar token o reclamar a `apitransporte@buenosaires.gob.ar`; después probar cobertura y frescura para 67/161. No confundir con la API nacional AMBA.
 - Catálogo oficial de paradas y GTFS que cubran realmente Villa Martelli.
 - Permisos municipales/propietarios para instalar señalética y condiciones de mantenimiento.
 - Logo y nombre público aprobados.
@@ -228,3 +228,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - 2026-11-27: consolidado alcance Laprida, inventario preliminar, fuentes y baseline de seguridad.
 - 2026-11-28: documentado el fallo de Wrangler y la ausencia de frontend/configuración de build en el repo; Worker placeholder no modificado.
 - 2026-11-27: reorganizado el backlog como plan acumulativo con prioridad P0/P1/P2, esfuerzo S/M/L, sprints de dos semanas y estados reales; se preservan decisiones, investigación, tareas y avances previos. El PRD inicial queda como referencia, no como reemplazo del estado actual.
+
+
+- 2026-11-28: aclarado que el alta de API Transporte GCBA ya fue solicitada por el usuario, pero el token no llegó por correo. Se registra como credencial pendiente de recepción/recuperación, no como fuente descartada; falta probar cobertura real de 67/161 en Villa Martelli.
