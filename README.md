@@ -6,7 +6,9 @@
 
 ## Alcance del piloto
 
-- 20 paradas en Villa Martelli, Olivos y Av. Mitre.
+- Corredor: **toda la calle Francisco Narciso de Laprida, en Villa Martelli (Vicente López)**. No incluye Olivos ni Av. Mitre como zonas piloto independientes.
+- Un QR único por **parada física**. Si varias líneas paran allí, una sola página reúne todas esas líneas y sentidos.
+- El número definitivo de carteles sale del relevamiento geográfico de paradas; no se fija de antemano en 20.
 - Web/PWA liviana, sin registro para consultar ni reportar.
 - Datos GTFS estáticos y tiempo real cuando la fuente lo permita.
 - Etiquetado explícito de datos en vivo frente a horarios programados.
@@ -26,6 +28,9 @@
 
 - `supabase/schema.sql`: snapshot del esquema inicial aplicado en el proyecto Supabase.
 - Próximo paso: convertir el snapshot en migraciones versionadas con Supabase CLI y configurar los entornos.
+- `docs/pilot-laprida.md`: delimitación geográfica y primer inventario de líneas/paradas, con nivel de evidencia.
+- `docs/data-sources.md`: fuentes oficiales y estado de validación.
+- `docs/gtfs-importer.md`: contrato del importador.
 
 ## Seguridad y privacidad
 
@@ -37,4 +42,4 @@
 
 ## Estado
 
-Base inicial creada. Todavía no es un sistema listo para producción: faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS, pruebas automatizadas y la app web.
+Base inicial creada. Todavía no es un sistema listo para producción: faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS, pruebas automatizadas y la app web. El primer trabajo operativo es cerrar el inventario de paradas de Laprida y validar las fuentes reales de recorridos, horarios y posiciones.
