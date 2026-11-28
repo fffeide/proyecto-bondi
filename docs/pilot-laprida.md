@@ -58,7 +58,7 @@ Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada
 4. Dibujar o delimitar la traza completa de Laprida dentro de Villa Martelli y filtrar puntos por proximidad a la calle, con tolerancia documentada. Revisar manualmente falsos positivos de calles paralelas o cruces.
 5. Agrupar servicios por parada física. Mantener separados sentidos opuestos cuando sean puntos de ascenso distintos, aunque tengan el mismo nombre de esquina.
 6. Hacer inspección de calle: señal existente, poste/refugio, sentido, accesibilidad, coordenadas y permiso necesario.
-7. Recién entonces asignar IDs internos, generar un QR por parada física y decidir qué 20 (si el presupuesto limita el primer lote) se instalan primero. El número de carteles no recorta el alcance del relevamiento.
+7. Recién entonces asignar IDs internos, generar un QR por parada física y decidir el lote inicial de instalación según presupuesto y permisos. El número de carteles no recorta el alcance del relevamiento.
 
 ## Segunda pasada de relevamiento — paradas candidatas (2026-11-27)
 
@@ -73,6 +73,8 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 | Laprida y Berutti | 161 y 110 | Moovit publica horarios de sábado para ambas líneas en esta parada. Es una pista nueva: no descartar la 110 sin comprobar físicamente si el punto de ascenso está sobre Laprida y dentro del corredor. |
 | Laprida y Colombia | Sin línea asignada con suficiente precisión en el resultado consultado | Moovit la lista como parada próxima a Villa Martelli; falta obtener ficha individual y líneas asociadas. |
 | Laprida y Ameghino | 67 y 161 | Moovit publica una ficha individual de la parada con horarios de ambas líneas; última actualización visible 10-11-2026. La 110 aparece solo entre líneas que pasan cerca, no como servicio listado en esa tabla de horarios. |
+| Laprida y Franklin | 67 y 161 | Cualbondi identifica una parada específica con ambas líneas y registra puntos cercanos en ambos sentidos. La 110 figura como recorrido cercano que no para allí; no sumarla. Fuente secundaria. |
+| Laprida y Paraguay | 67 y 161 | Cualbondi identifica la parada con ambas líneas y dos puntos próximos de ascenso por sentido. Fuente secundaria; verificar si son postes distintos y su ubicación exacta. |
 
 ### Líneas: actualización de confianza
 
@@ -91,6 +93,9 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 7. **Ministerio de Transporte — ficha del recurso KML:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba/archivo/434c8107-b3ae-46cc-919e-a98b603c1ced (confirma formato y metadatos).
 8. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas. La descripción general dice AMBA, pero las descripciones de los recursos dicen Ciudad de Buenos Aires. No asumir cobertura de Villa Martelli hasta descargar y comprobar coordenadas.
 9. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602 (horarios de 67 y 161; última actualización visible 10-11-2026).
+10. **Cualbondi — Laprida y Franklin:** https://cualbondi.com/ar/parada/2000782/ (asocia 67 y 161 a la parada; aclara que 110 pasa cerca pero no se detiene allí).
+11. **Cualbondi — Laprida y Perú:** https://cualbondi.com/ar/parada/2000790/ (asocia 67 y 161; además identifica Laprida y Paraguay a unos 200 m como otra parada).
+12. **Cualbondi — Laprida y Estados Unidos:** https://cualbondi.com/ar/parada/2000792/ (asocia 67 y 161; muestra Colombia como parada próxima).
 
 ## Registro de estado
 
@@ -103,5 +108,6 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 - [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López.
 - [ ] Validar GTFS vigente y calendario de servicios.
 - [ ] Confirmar en calle y con fuente maestra cada punto candidato, línea y sentido del corredor.
+- [x] Ampliar candidatos de escritorio con Laprida y Franklin y Laprida y Paraguay (Cualbondi; evidencia secundaria, pendiente de verificación).
 - [ ] Inspección de calle y permisos.
 - [ ] Definir lote inicial de carteles.
