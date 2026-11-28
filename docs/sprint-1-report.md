@@ -61,3 +61,15 @@ El Anexo I restringe usuarios del sistema: prestadoras habilitadas con equipamie
 Canal RAIP del Ministerio de Economía: https://www.argentina.gob.ar/economia/transparencia/pedirinformacion — TAD, correo ciudadano@mecon.gob.ar o presencial; plazo informado 15 días hábiles con posible prórroga de otros 15. Portal municipal: https://vicentelopez.opendata.junar.com/home — contacto datos.abiertos@vicentelopez.gov.ar.
 
 Se creó docs/data-requests.md con borradores de solicitudes al municipio y a Nación. **No se envió ninguna solicitud**; requieren revisión y presentación por un adulto responsable o entidad.
+
+
+## Revalidación de Supabase — 2026-11-28
+
+Consulta directa posterior a la investigación:
+
+- Se mantienen las tres migraciones remotas conocidas: `20261128000835_bondi_initial_schema`, `20261128000916_bondi_fk_indexes_and_membership_uniqueness` y `20261128005839_least_privilege_data_api_grants`.
+- Las 15 tablas públicas siguen con RLS habilitado.
+- Las 15 tablas muestran 0 filas: todavía no hay importaciones GTFS, paradas, rutas, carteles ni reportes cargados. Esto es coherente con la decisión de no sembrar datos inventados.
+- Security Advisor: 7 avisos INFO `rls_enabled_no_policy` en `coupon`, `municipality`, `observed_headway`, `report`, `scan_event`, `sponsor` y `sponsorship`. Se mantienen cerradas intencionalmente hasta diseñar las políticas por rol; no se deben abrir por resolver el aviso superficialmente.
+- Performance Advisor: 17 índices aparecen como no usados. Como el esquema todavía no tiene datos ni carga real, no se eliminan: la falta de uso en esta etapa no demuestra que sobren.
+- No se ejecutó DDL, no se alteraron grants ni políticas.
