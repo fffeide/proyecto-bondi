@@ -133,3 +133,37 @@ El usuario informa que ya solicitó el acceso mediante el formulario de registro
 **Alcance:** esta API GCBA no debe confundirse con una API nacional de GPS AMBA. La documentación institucional describe el servicio de colectivos para CABA y advierte que la versión disponible puede contener datos desactualizados. Conseguir el token no demuestra cobertura de Villa Martelli: después hay que consultar GTFS/vehiclePositions y medir si aparecen 67/161, con timestamps y frescura. El catálogo BA Data también conserva un aviso de suspensión/revisión de recursos API/GTFS. No habilitar «En vivo» hasta validar cobertura y actualidad.
 
 Como antecedente separado, la AAIP publicó en 2025 una resolución sobre una solicitud de acceso a una API nacional de posiciones AMBA: Nación Servicios manifestó que no disponía de una API pública de consumo general para esas posiciones. Esto no invalida la API GCBA ni equivale a una respuesta a nuestra solicitud.
+
+
+## Política de calidad de datos: no confiar ciegamente en API Transporte (2026-11-28)
+
+**Decisión de arquitectura:** API Transporte GCBA queda clasificada como fuente experimental/auxiliar. No será fuente maestra de paradas, recorridos ni posición de vehículos hasta superar validaciones independientes. La propia página oficial advierte que esta versión puede estar desactualizada o contener imprecisiones y que se trabaja en API 2.0: https://buenosaires.gob.ar/movilidad-e-infraestructura/movilidad/api-transporte.
+
+Como señal de riesgo adicional, una discusión técnica de agosto de 2026 documenta discrepancias entre `vehiclePositionsSimple` y el GTFS estático: el identificador de viaje asociado a una unidad no correspondía con su ubicación/recorrido observado. Es evidencia comunitaria, no una auditoría oficial, pero justifica controles estrictos: https://www.reddit.com/r/devsarg/comments/1vxghu6/api_transporte_buenos_aires_colectivos_c%C3%B3mo/.
+
+### Separación de fuentes
+
+1. **Paradas físicas (registro maestro propio):** construir desde padrón municipal actualizado, información oficial del operador/autoridad y verificación de campo. Ningún endpoint de posiciones puede crear, mover o eliminar una parada.
+2. **Rutas, ramales y horarios:** importar GTFS de proveedor identificado y versionado; validar cobertura geográfica, vigencia, IDs, calendarios, shapes, stops y coherencia entre trips/stop_times. Mantener proveedor, fecha de descarga, checksum y período de validez.
+3. **Posiciones en vivo:** almacenar como observaciones temporales separadas, nunca como verdad. Conservar timestamp de origen y recepción, proveedor, vehicle_id, route_id, trip_id y coordenadas; no mostrar si la observación no pasa controles.
+
+### Quality gate obligatorio para cualquier feed GPS
+
+- Timestamp presente, parseable y reciente; rechazar posiciones vencidas o del futuro fuera de tolerancia.
+- Coordenadas dentro de un corredor geográfico plausible para el piloto; posiciones fuera del área no se muestran como unidades del piloto.
+- Coincidencia de `route_id`/línea y `trip_id` contra la versión GTFS vigente cuando esos campos existan. No confiar en el ID por sí solo: comprobar que el punto esté cerca del shape del viaje y que el sentido/progresión sea plausible.
+- Distancia máxima configurable al recorrido, velocidad y salto entre observaciones dentro de límites plausibles; marcar anomalías en cuarentena, no corregirlas silenciosamente.
+- Deduplicar observaciones repetidas y detectar vehículos con posiciones simultáneas imposibles.
+- Medir cobertura por línea/ramal y porcentaje de observaciones aceptadas durante varios períodos; no inferir cobertura por una muestra aislada.
+- Etiqueta “En vivo” solo si la fuente supera umbral de frescura y consistencia; si no, ocultar la unidad y explicar que no hay datos confiables.
+
+### Quality gate para paradas y duplicados
+
+- Normalizar nombres solo como ayuda de búsqueda; identidad por ID oficial más ubicación física y sentido/plataforma.
+- No fusionar paradas solo por proximidad: dos postes enfrentados o de sentidos opuestos pueden ser paradas distintas. Agrupar únicamente tras comprobar mismo punto físico/plataforma y líneas/sentidos compatibles.
+- Revisar duplicados con distancia geográfica, nombre, rutas, sentido y evidencia de campo; toda fusión debe ser reversible y auditable.
+- No inventar coordenadas ni importar registros secundarios como definitivos.
+
+### Decisión de producto
+
+El sistema debe funcionar aunque no exista GPS confiable: mostrar paradas verificadas y horarios programados de un feed válido, con fuente y fecha. Si no hay feed válido, no inventar ETA. Reportes comunitarios se muestran como tales, nunca mezclados con GPS oficial.
