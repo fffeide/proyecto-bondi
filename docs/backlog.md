@@ -368,3 +368,40 @@ La sección anterior «Avance de integración del frontend nuevo» sobrestimó l
 **Validación:** parseo sintáctico de `public/app.js` correcto y comprobaciones estáticas de ausencia de mocks correctas. El comando Node completo y la prueba de navegador siguen pendientes. No se desplegó esta rama.
 
 **Cloudflare verificado por API:** el Worker `proyecto-bondi` tiene como despliegue activo la versión 33 (`7ebd135a-1b92-4cd6-9887-e3bcb307a665`, 100%). Su source map corresponde a la página anterior Ya Viene; el Worker activo no contiene los assets estáticos de la nueva rama. Por lo tanto, el frontend Bondi nuevo no está publicado. La rama `main` permanece separada y no se modificó con esta corrección.
+
+
+## Requisitos recuperados de Sticky Notes — 2026-11-28
+
+Se localizó una nota de Sticky Notes vinculada a **Bondi**. Se transcribieron sus pedidos al backlog; no se modificó la interfaz ni se implementaron todavía. Los puntos se ordenan por dependencias y se aclaran los aspectos que necesitan definición.
+
+### Producto y experiencia de pasajero
+
+- [ ] **P0 — Mejorar la visibilidad de colectivos próximos:** resaltar visualmente la sección que muestra los colectivos que están llegando. Definir jerarquía visual y estados reales de actualización; no inventar ETAs.
+- [ ] **P1 — Corregir el timeline de colectivos:** revisar orden cronológico, progreso, estados y correspondencia con datos reales del servicio. Depende de contar con horarios/posiciones confiables; no animar vehículos ficticios.
+- [ ] **P1 — Búsqueda de destinos desde la navegación:** incorporar acceso visible a destinos y un buscador preciso y rápido. Debe resolver origen/destino, líneas, ramales y combinaciones con datos de recorridos validados; no prometer resultados si falta cobertura.
+- [ ] **P1 — Acceso sin escanear una parada:** al entrar a la web, mostrar información de llegada para paradas frecuentes. Definir cómo se seleccionan las paradas frecuentes y evitar presentar estimaciones como tiempo real si no hay fuente de posiciones vigente.
+- [ ] **P1 — Detección de parada por ubicación:** ofrecer geolocalización solo después de pedir permiso; detectar una parada candidata y solicitar al pasajero que confirme cuál es antes de mostrar información. No guardar ni transmitir ubicación precisa sin necesidad, consentimiento y política de privacidad actualizada.
+- [ ] **P2 — Reemplazar el botón «Avisos» por el acceso a puntos del usuario:** definir etiqueta, saldo, historial y estados vacíos. Depende de autenticación y sistema de puntos reales; no mostrar puntos simulados.
+- [ ] **P2 — Mejorar el CTA «¿Tenés un comercio cerca?»:** revisar redacción, jerarquía y destino del botón para que lleve a una explicación/alta comercial clara. Mantener pendiente la aprobación de copy y flujo final.
+
+### Plataforma y operación
+
+- [ ] **P1 — Crear landing pública:** definir propuesta de valor, funcionamiento, cobertura real, preguntas frecuentes y contacto. No anunciar servicios, cobertura ni tiempos que todavía no estén verificados.
+- [ ] **P1 — Crear panel de negocios:** definir alta, gestión de perfil, sucursales/paradas asociadas si corresponde, permisos, métricas y límites. Requiere modelo de negocio, autenticación y políticas RLS revisadas.
+- [ ] **P1 — Crear panel de administración:** definir roles, moderación, gestión de fuentes/paradas, auditoría de cambios y publicación controlada. Separar permisos administrativos de los de comercios y pasajeros.
+- [ ] **P1 — Integrar Google Maps:** definir qué funciones concretas necesita el producto (mapa, geocodificación, rutas o lugares), revisar costos/cuotas, restricciones de API keys y privacidad. No exponer claves en frontend ni incorporar el mapa hasta validar el proveedor y su configuración.
+
+### Monetización y puntos
+
+- [ ] **P1 — Definir Bondi+:** la nota propone un precio de **$1.999**. Confirmar periodicidad, moneda, beneficios, límites y condiciones antes de publicarlo o cobrarlo. No asumir que es mensual.
+- [ ] **P1 — Definir reglas antifraude de puntos:** establecer un máximo diario. La propuesta de la nota es acreditar puntos al escanear QR, con un máximo de **4 acreditaciones por día** y sin acreditar escaneos consecutivos de la misma parada/cartel. Definir zona horaria, reinicio diario, identificador estable de parada, tratamiento de carteles duplicados, intentos repetidos y controles del servidor.
+- [ ] **P2 — Implementar acreditación de puntos solo por QR válido:** validar el QR y la parada en backend; impedir que repetir el mismo cartel genere puntos adicionales. La regla de máximo 4/día y la de no repetir la última parada deben aplicarse en servidor, con pruebas de concurrencia y auditoría. No confiar en contadores del navegador.
+
+### Dependencias y restricciones
+
+- Estos requisitos son ideas recuperadas de la nota, no especificaciones cerradas. Antes de implementarlos hay que definir criterios de aceptación y resolver dependencias.
+- La información de llegadas, el timeline y la búsqueda de destinos dependen de datos operativos/GTFS y cobertura de Laprida verificados. La API de paradas continúa vacía y el import OSM sigue en estado draft.
+- La geolocalización requiere consentimiento y confirmación explícita de parada. El mapa requiere revisión de costos, seguridad y privacidad.
+- Paneles, cuenta y puntos requieren autenticación, roles, RLS y controles antifraude revisados.
+- El precio de Bondi+ queda como propuesta pendiente de confirmar; no crear checkout ni publicar una tarifa todavía.
+- **Restricción visual vigente:** no modificar ningún píxel del frontend fiel al ZIP de Claude (HTML/CSS, textos, fuentes, colores, íconos, espaciados, secciones ni layout) hasta que el usuario levante expresamente esa restricción o apruebe una nueva versión de diseño. Estos pedidos quedan registrados para una etapa posterior; no autorizan cambios inmediatos en la UI.
