@@ -80,3 +80,6 @@ El usuario pidió expresamente que el asistente construya la web y publique el d
 
 
 - 2026-11-28: iteración de demo desplegada. Versión 28 0d01b0c8-b607-4621-8862-061a84d21cbb, deployment d658f83a-f9eb-4f28-b76d-e1a9e951aee0, 100%. Incluye tarjeta animada de colectivo de prueba con estados de llegada, parada/distancia de demo, beneficio ficticio DEMO10 y geolocalización real solo bajo permiso. Se corrigieron errores JS y validación OTP; la sesión Supabase ahora tiene refresh token en cookie HttpOnly. No se pudo verificar HTTP/visual desde las herramientas; revisar en navegador. OTP SMTP y datos reales siguen sin validar.
+
+
+- 2026-11-28: rollback solicitado por el usuario. Worker restaurado a versión 20 (a80b2776-668e-4250-8467-23ddd085178c), deployment ccbdbc58-76e3-4163-b95b-f0e69eef3c14, 100%. src/index.js restaurado en main desde commit 5d6b07557c9648951c0e1d6658209c6b4f58fd5e mediante commit 2bb59c87af93d2db17b40bf066f41973042006a9. La iteración 28 queda rechazada; no reutilizar su demo de ubicación, ETA, cupón ni auth.
