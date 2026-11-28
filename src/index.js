@@ -2,7 +2,7 @@ const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
 };
 function json(data, status=200) {
   return new Response(JSON.stringify(data), {status, headers: {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
@@ -10,7 +10,7 @@ function json(data, status=200) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/health") return json({ok:true,app:"ya-viene",environment:"preview",frontend:"new-bondi-frontend",data_status:"catalog_not_published",authentication:"not_configured",gps:"not_configured"});
+    if (url.pathname === "/health") return json({ok:true,app:"bondi",environment:"preview",frontend:"new-bondi-frontend",data_status:"catalog_not_published",authentication:"not_configured",gps:"not_configured"});
     if (url.pathname.startsWith("/api/")) {
       if (request.method !== "GET") return json({ok:false,message:"Método no permitido."},405);
       if (url.pathname === "/api/stops") return json({ok:false,stops:[],available:false,message:"El catálogo de paradas verificadas todavía no está publicado."},503);
