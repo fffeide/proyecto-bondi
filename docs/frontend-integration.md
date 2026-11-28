@@ -102,3 +102,19 @@ La integración no se considera terminada porque compile o porque la página car
 
 
 **CI remoto:** se intentó ejecutar GitHub Actions, pero el job terminó antes de asignar runner (sin pasos ejecutados; `runner_id=0`). No se considera una prueba fallida del código ni una validación aprobada. Se retira el workflow automático para no dejar checks rojos engañosos; el comando `npm run check:frontend` queda disponible para ejecutarlo en un entorno Node. La ejecución real de ese comando todavía está pendiente.
+
+
+## Corrección de auditoría — 2026-11-28
+
+La nota de implementación inicial de esta rama contenía afirmaciones que no coincidían con los archivos realmente integrados. La auditoría del contenido de GitHub detectó que `public/app.js` era idéntico a `frontend/reference/app.js`, por lo que todavía incluía líneas, ETAs, comercios, cupones, ranking, login ficticio y un temporizador. `public/index.html` también conservaba los enlaces a Google Fonts.
+
+Se corrigió en esta rama:
+- Se reemplazó `public/app.js` por una capa de interfaz sin datos de transporte, promociones, puntos, ranking ni autenticación simulados.
+- La búsqueda consulta `GET /api/stops?q=...`; mientras el Worker responda 503 por falta de catálogo, la UI informa que no hay paradas verificadas.
+- Beneficios y Actividad muestran estados vacíos; Cuenta informa que el acceso no está habilitado.
+- El mapa se presenta como no disponible; no dibuja calles, paradas ni recorridos inventados.
+- No se solicita geolocalización ni se envía ubicación.
+- Se retiraron Google Fonts del HTML servido. La copia original en `frontend/reference/` se conserva intacta para comparación.
+- Se reforzó `scripts/check-frontend.mjs` para fallar si reaparecen datos falsos, temporizadores o solicitudes a Google Fonts.
+
+Validación realizada: el JavaScript nuevo pasó compilación sintáctica; se comprobaron estáticamente las ausencias de simulaciones y fuentes externas. El smoke-check de Node aún debe ejecutarse con `npm run check:frontend`; no hubo prueba real de navegador ni despliegue. Esta corrección sigue aislada en `integration/bondi-frontend-v1`.
