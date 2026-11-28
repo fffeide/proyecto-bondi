@@ -109,3 +109,11 @@ El acceso a SIGO no es público irrestricto: el Anexo I contempla prestadoras ha
 ## Contacto del portal municipal
 
 El portal municipal de datos abiertos publica `datos.abiertos@vicentelopez.gov.ar` como contacto general: https://vicentelopez.opendata.junar.com/home. Priorizarlo para pedir el XLSX actualizado y la metadata del padrón histórico.
+
+
+### Revisión del catálogo municipal completo (2026-11-28)
+
+Se revisó también el tablero municipal **Movilidad y Transporte**:
+https://vicentelopez.opendata.junar.com/dashboards/20407/movilidad-y-transporte/
+
+El tablero figura actualizado el 03-06-2025, pero los recursos de paradas de colectivos que enumera siguen mostrando publicación del 23-08-2018 (líneas 67, 161 y otras) o 18-12-2019 (vista agregada). En ese tablero aparecen también datasets de semáforos actualizados en 2024 y paradas de taxis de 2020, pero no se identificó un padrón de paradas de colectivos más reciente. Esto refuerza la necesidad de pedir el archivo actualizado al municipio en lugar de asumir que el tablero actualizado implica que sus datasets de colectivos también lo estén.
