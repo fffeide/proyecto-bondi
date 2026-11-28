@@ -105,11 +105,3 @@ h1.big{font-size:42px;letter-spacing:-.035em;margin:26px 0 22px;line-height:1}
 .seg{display:flex;background:var(--card);border-radius:99px;padding:4px;margin:16px 0}.seg button{flex:1;text-align:center;padding:9px;border-radius:99px;font-weight:500;color:var(--mute)}.seg button.on{background:var(--soft);color:var(--txt);font-weight:700}
 
 .ac .pl{display:grid;color:var(--txt)}
-
-/* Integración funcional: estados reales sin inventar datos */
-.mapw{position:relative;min-height:170px;display:grid;place-items:center;overflow:hidden}
-.mapw .map-empty{padding:22px;text-align:center;color:var(--mute);font-size:13px;max-width:280px}
-.mapw .chip{position:absolute;top:12px;left:12px}
-.state-note{padding:18px 14px;text-align:center;color:var(--mute);font-size:13px;line-height:1.5}
-.state-note strong{display:block;color:var(--txt);font-size:15px;margin-bottom:5px}
-.loc[aria-busy="true"]{opacity:.7;pointer-events:none}
