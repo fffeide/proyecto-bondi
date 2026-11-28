@@ -2,142 +2,202 @@
 
 Última actualización: 2026-11-27
 
-Este backlog consolida el alcance funcional del proyecto, el trabajo de datos y arquitectura ya iniciado, y la auditoría de calidad/legal/SEO solicitada. Es un plan de trabajo, no una certificación de cumplimiento.
+Este documento es el backlog vivo del proyecto. Consolida el PRD original, las decisiones posteriores, el trabajo ya aplicado en GitHub/Supabase, el relevamiento de Laprida y los bloqueos reales de infraestructura. El PRD inicial es referencia de alcance y formato; no reemplaza ni revierte decisiones posteriores.
 
-## Reglas de ejecución
+## Convenciones
 
-- No inventar datos personales, fiscales, domicilio, titularidad, teléfonos, horarios ni datos comerciales.
-- No cambiar el diseño visual existente como parte de la auditoría salvo pedido expreso.
-- No publicar ni desplegar cambios de la web sin autorización expresa del usuario.
-- Separar lo verificado, lo pendiente de inspección y lo bloqueado por información del titular.
-- No habilitar analítica, píxeles ni cookies no esenciales antes del consentimiento.
-- No habilitar escrituras públicas directas en tablas sensibles; usar endpoints/funciones controladas y límites de abuso.
-- La revisión legal final debe hacerla un abogado o gestoría antes de publicar.
+- **Prioridad:** **P0** imprescindible para el MVP/seguridad; **P1** importante; **P2** después del piloto.
+- **Esfuerzo:** S = 1–2 días; M = 3–5 días; L = 1–2 semanas.
+- **Sprint:** ciclos de 2 semanas. Las tareas bloqueadas pueden moverse sin cambiar su prioridad.
+- **Estado:** Hecho = verificado/aplicado; En curso = trabajo iniciado con salida parcial; Pendiente = no implementado; Bloqueado = depende de datos, acceso, tercero o decisión externa.
+- No se considera implementado algo por estar documentado. No publicar ni desplegar sin autorización expresa.
 
-## P0 — Identidad legal, privacidad y seguridad de la web (auditoría 1–4)
+## Decisiones vigentes (no reabrir salvo nueva instrucción)
 
-> Estado inicial: pendiente de inspección de la web concreta. El dominio/URL todavía no fue proporcionado en esta conversación. No redactar avisos definitivos ni tocar producción hasta identificar el sitio y obtener los datos reales.
+- Nombre interno: **Proyecto Bondi**. “Parada Viva” fue provisional; el nombre público sigue pendiente.
+- Es el único producto que llevará públicamente la firma **by Tábora**.
+- Piloto: toda la calle **Francisco Narciso de Laprida dentro de Villa Martelli, Vicente López**. No incluir Olivos ni Av. Mitre como zonas piloto independientes.
+- Unidad de instalación: un QR único por **parada física**. Una página reúne las líneas y sentidos que realmente paran en ese punto; sentidos opuestos pueden ser paradas físicas distintas.
+- El número final de carteles se decide tras el relevamiento; no asumir que serán 20.
+- Web/PWA liviana; consultar y reportar sin registro. No app nativa, SUBE ni NFC en el MVP.
+- Datos con procedencia explícita: **En vivo** solo con posición vehicular reciente; **Horario programado** para horarios GTFS; **Frecuencia estimada** para GTFS-Frequency; **Reporte de pasajeros** para aportes comunitarios.
+- No simular precisión cuando falte GPS/GTFS vigente. Mantener visible la hora/frescura de los datos.
+- No almacenar IP ni ubicación continua. Hash de dispositivo rotativo/salado con retención limitada. Reportes de seguridad con opciones cerradas, sin texto libre.
+- No habilitar escrituras públicas directas en tablas sensibles. Ingesta mediante funciones/servicios de servidor con validación y rate limit.
+- No instalar carteles sin permiso del municipio o responsable del soporte.
+- No publicar/desplegar sin autorización explícita.
 
-| ID | Tarea | Criterio de aceptación | Bloqueo / dependencia | Estado |
-|---|---|---|---|---|
-| WEB-01 | Identificar URL, dominio y páginas reales del sitio | URL de producción y entorno de pruebas identificados; inventario de rutas | Usuario debe proporcionar la URL | Bloqueado |
-| WEB-02 | Aviso legal con datos reales del titular | Titular, identificación fiscal si corresponde, domicilio y contacto verificados; texto coherente con jurisdicción y actividad | Datos aportados/confirmados por titular; revisión profesional | Bloqueado |
-| WEB-03 | Política de privacidad fiel al tratamiento real | Inventario de datos, finalidades, base jurídica, destinatarios/proveedores, retención, derechos y contacto; coincide con código y servicios activos | Inspección técnica + datos del responsable; revisión profesional | Pendiente |
-| WEB-04 | HTTPS y dirección canónica única | Certificado válido; HTTP redirige a HTTPS; host canónico único (www o apex) y redirecciones sin bucles; recursos sin mixed content | URL y control del dominio/hosting | Pendiente |
-| WEB-05 | Consentimiento de cookies/tecnologías | Antes del consentimiento no se cargan analítica, píxeles ni tecnologías no esenciales; rechazo tan accesible como aceptación; retirar/cambiar consentimiento | Inventario de scripts, tags y almacenamiento del sitio | Pendiente |
+## Estado ejecutivo
 
-### Datos que hay que pedir antes de redactar el aviso legal
-- Nombre/razón social del titular legal (sin inferirlo del nombre de marca).
-- Identificación fiscal aplicable, solo si corresponde y el titular decide aportarla.
-- Domicilio legal o profesional que deba publicarse según asesoramiento.
-- Email u otro canal de contacto legal.
-- País/jurisdicción y, si corresponde, datos registrales.
-- Confirmación de quién será el titular si el responsable del proyecto es menor de edad: debe intervenir el adulto/entidad que legalmente corresponda.
+| Área | Estado real | Qué significa |
+|---|---|---|
+| Repositorio GitHub | Hecho | Existe `fffeide/proyecto-bondi`; contiene documentación, esquema y tipos, pero todavía no una aplicación web. |
+| Supabase | Hecho — base inicial | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, estado saludable. Esquema inicial de 15 tablas y RLS habilitado. |
+| Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
+| Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
+| Datos de transporte Laprida | En curso | Corredor delimitado y candidatos documentados; faltan fuentes actuales verificadas, coordenadas y relevamiento de calle. |
+| Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
+| Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
+| Cloudflare | Bloqueado para despliegue | Worker `proyecto-bondi` existe como placeholder “Hello world”; no hay configuración Workers Builds asociada detectada ni app desplegable en el repo. No modificar ni desplegar hasta resolverlo. |
+| Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
-No copiar datos de perfiles, repositorios, cuentas o conversaciones como si fueran datos legales confirmados.
+## Backlog priorizado
 
-## P1 — SEO técnico, identidad y presencia pública (auditoría 5–9)
+| Épica | Historia / tarea | Prioridad | Esfuerzo | Sprint | Estado / criterio de aceptación |
+|---|---|---:|:---:|:---:|---|
+| Fundación | Crear repositorio privado y estructura documental del proyecto | P0 | S | 0 | **Hecho.** Repo `fffeide/proyecto-bondi` con README y documentación base. |
+| Fundación | Crear proyecto Supabase en región São Paulo | P0 | S | 0 | **Hecho.** Proyecto `etuvrowgxkdgwqunerlk`, estado ACTIVE_HEALTHY. |
+| Fundación | Crear esquema inicial de datos y relaciones | P0 | M | 0 | **Hecho.** 15 tablas, enums, claves y relaciones iniciales; snapshot en `supabase/schema.sql`. |
+| Fundación | Habilitar RLS en todas las tablas | P0 | S | 0 | **Hecho.** 15/15 tablas con RLS habilitado. |
+| Seguridad | Aplicar grants de mínimo privilegio a anon/authenticated | P0 | S | 0 | **Hecho.** Migración `20261128005839_least_privilege_data_api_grants`; verificación sin grants de escritura pública indebidos. |
+| Seguridad | Mantener tablas sensibles sin acceso público hasta tener políticas | P0 | S | 0 | **Hecho como baseline.** `report`, `scan_event`, `sponsor`, `sponsorship`, `municipality`, `coupon` y `observed_headway` no tienen políticas públicas permisivas ni grants. |
+| Documentación | Documentar fuentes, alcance Laprida, contrato GTFS y baseline de seguridad | P0 | M | 0 | **Hecho.** `docs/data-sources.md`, `docs/pilot-laprida.md`, `docs/gtfs-importer.md`, `docs/security-baseline.md`. |
+| Fundación | Recuperar SQL original de las dos primeras migraciones y reconciliar historial local/remoto | P0 | M | 1 | **Pendiente.** Requiere Supabase CLI + Docker; no reconstruir migraciones por suposición. |
+| Datos | Registrarse en API Transporte GCBA y probar credenciales/endpoints disponibles | P0 | S | 1 | **Pendiente.** Confirmar alta, autenticación, respuestas reales y límites; la documentación por sí sola no prueba disponibilidad. |
+| Datos | Descargar GTFS-Frequency vigente y verificar cobertura de Villa Martelli | P0 | M | 1 | **Pendiente.** Validar ZIP, licencia, fecha, rutas y cobertura espacial; no convertir frecuencias en horarios exactos. |
+| Datos | Obtener GTFS tradicional vigente y validar calendario de servicios | P0 | M | 1 | **Pendiente.** Comprobar disponibilidad real, `calendar`, `calendar_dates`, `frequencies` y fechas de vigencia. |
+| Datos | Revisar KML nacional AMBA y cruzar geometrías con Laprida | P1 | M | 1 | **En curso.** Recurso y licencia identificados; descarga/inspección local todavía pendiente. |
+| Datos | Conseguir catálogo oficial de paradas que incluya Vicente López | P0 | M | 1 | **Pendiente.** BA Data “Colectivos: paradas” no está validado para Villa Martelli; pedir datos a autoridad competente si no aparece feed. |
+| Datos | Verificar qué líneas tienen GPS en vivo y medir frescura | P0 | M | 1 | **Pendiente.** Probar por línea, sentido y ventana temporal; 67/161 son candidatas de recorrido, no cobertura GPS confirmada. |
+| Datos | Delimitar geometría completa de Laprida y filtrar paradas candidatas | P0 | M | 1 | **En curso.** Hay candidatos de escritorio; falta cruce reproducible con catálogo/GTFS geográfico válido. |
+| Datos | Verificar físicamente cada parada, coordenadas, poste/refugio, sentido y líneas | P0 | L | 2 | **Pendiente.** Inventario documental no equivale a inventario de instalación. Mantener separados puntos opuestos y paradas cercanas. |
+| Datos | Solicitar al municipio/autoridad el padrón oficial de paradas y condiciones de señalética | P0 | M | 2 | **Pendiente / externo.** No instalar sin permiso. |
+| Plataforma | Completar modelo GTFS: calendario, excepciones, frecuencias, shapes y metadatos | P0 | M | 2 | **Pendiente.** El esquema actual no representa todavía todas esas entidades; definir migración antes de importar feed real. |
+| Plataforma | Implementar importador GTFS server-side, seguro y versionado | P0 | L | 3 | **Pendiente.** ZIP seguro, checksum, validación estructural/espacial, staging y publicación transaccional sin romper versión vigente. |
+| Plataforma | Implementar lectura pública solo de datos GTFS publicados | P0 | M | 3 | **Pendiente.** Rutas/consultas por parada; ninguna credencial service role en navegador. |
+| Frontend | Definir e implementar frontend PWA desde el PRD vigente | P0 | L | 2 | **Bloqueado por herramienta/flujo de frontend.** El HTML de especificación no es frontend. MotionSites MCP no está conectado a esta sesión; no sustituir herramienta sin indicación. |
+| Frontend | Página pública de parada con líneas, sentidos y próximas salidas | P0 | L | 3 | **Pendiente.** Carga rápida en 4G, sin login, accesible desde QR y con estados vacíos/error claros. |
+| Frontend | Mostrar procedencia y frescura junto a cada dato | P0 | S | 3 | **Pendiente.** “En vivo”, “Horario programado”, “Frecuencia estimada” y “Reporte de pasajeros” sin mezclar fuentes. |
+| Frontend | Mapa/recorrido por línea en la página de parada | P1 | M | 4 | **Pendiente.** Depende de shapes o geometría validada; no dibujar recorridos inferidos como oficiales. |
+| Carteles | Diseñar plantilla de cartel con marca del proyecto y municipio opcional | P0 | S | 3 | **Pendiente.** Marca pública aún no definida; no usar “Parada Viva” como marca aprobada. |
+| Carteles | Crear IDs estables y generador de QR por parada física | P0 | M | 3 | **Pendiente.** QR HTTPS canónico, probado y ligado a un único stop/sign; una página puede listar varias líneas. |
+| Carteles | Probar QR en distintos teléfonos, cámaras y condiciones de señal | P0 | S | 3 | **Pendiente.** Cumplir objetivo de apertura rápida; página liviana y caché de información estática. |
+| Reportes | Crear endpoint seguro “pasó el X” y ocupación (vacío/normal/lleno) | P0 | M | 4 | **Pendiente.** Sin registro ni escritura directa; validar stop/route, ventana temporal y valores permitidos. |
+| Reportes | Implementar rate limit por dispositivo y línea (máx. 1 cada 2 min) | P0 | M | 4 | **Pendiente.** Hash rotativo/salado, deduplicación y controles del lado servidor; no confiar en cliente. |
+| Reportes | Moderación, confianza y caducidad de reportes | P1 | M | 5 | **Pendiente.** Estados pending/ok/hidden/flagged; mostrar solo reportes que superen reglas configuradas. |
+| Analytics | Registrar escaneos por parada sin IP ni ubicación continua | P0 | M | 4 | **Pendiente.** Retención limitada, hash rotativo/salado y minimización; registrar solo campos necesarios. |
+| Analytics | Panel interno simple de escaneos y actividad | P1 | M | 5 | **Pendiente.** Agregados, acceso privado y sin exponer datos individuales innecesarios. |
+| Plataforma | Diseñar y probar políticas RLS por rol (admin, municipio, sponsor) | P0 | M | 4 | **Pendiente.** Cada entidad ve solo sus recursos; tests anon/auth/sponsor/municipio/admin antes de paneles. |
+| Plataforma | Crear función de ingesta de escaneos y reportes con límites de abuso | P0 | M | 4 | **Pendiente.** Endpoint de servidor con validación, rate limit y secretos fuera del cliente. |
+| Plataforma | Crear entorno de desarrollo/preview y pipeline de pruebas | P0 | M | 4 | **Pendiente.** Separar desarrollo/preview/producción; tests automáticos previos a despliegue. |
+| Cloudflare | Resolver configuración de Workers Builds / Pages y destino del deploy | P0 | M | 2 | **Bloqueado.** Repo actual no contiene frontend, package.json ni Wrangler config; Worker `proyecto-bondi` observado como placeholder y sin build config asociada. No ejecutar deploy. |
+| Cloudflare | Configurar build reproducible y validar con dry-run | P0 | M | 4 | **Pendiente.** Solo después de que exista app y se confirme el destino correcto; sin publicar producción. |
+| Seguridad | Pruebas automatizadas de RLS, grants y separación de datos por rol | P0 | M | 5 | **Pendiente.** Incluir casos positivos y negativos por rol y regresión tras migraciones. |
+| Seguridad | Revisión de privacidad, retención, hash rotativo y minimización | P0 | M | 5 | **Pendiente.** Especificación implementada y comprobable en código; sin IP/ubicación continua. |
+| Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / externo.** No inventar datos; al ser el responsable del proyecto menor, debe intervenir el adulto/entidad legalmente correspondiente. |
+| Legal | Revisar términos, privacidad, aviso de reportes y tratamiento de datos con profesional | P0 | M | 5 | **Pendiente / externo.** Redactar según comportamiento real de la app y revisar con abogado/gestoría antes de publicar. |
+| Legal | Obtener autorización/convenio para señalética y definir responsabilidades | P0 | M | 2 | **Pendiente / externo.** Acordar quién instala, mantiene, retira y responde por daños. |
+| Sponsors | Validar disposición de pago con 5–6 comercios cercanos | P1 | S | 2 | **Pendiente.** Validar precio/beneficio real antes de fijar tarifas; precios del PRD son hipótesis. |
+| Sponsors | Implementar un slot discreto de sponsor por parada | P1 | M | 5 | **Pendiente.** Nunca tapar llegadas, fuente de datos ni controles de reporte. |
+| Sponsors | Panel de sponsor con sus paradas y métricas agregadas | P1 | L | 6 | **Pendiente.** RLS por sponsor verificado; no exponer otras cuentas. |
+| Sponsors | Reporte mensual de escaneos para comercios | P1 | M | 6 | **Pendiente.** Solo métricas agregadas y metodología clara. |
+| Sponsors | Cupones con código y conteo de canjes | P2 | M | 7 | **Pendiente.** Requiere autenticación/flujo de canje y controles antiabuso. |
+| Carteles | Flujo para reportar cartel roto/robado/desaparecido | P1 | S | 5 | **Pendiente.** Sin texto libre; asociar a sign_id y moderación. |
+| Carteles | Activación del cartel por instalador mediante escaneo | P1 | M | 5 | **Pendiente.** Flujo autenticado y registro de quién activó qué cartel. |
+| Seguridad | Reporte de problemas de parada mediante opciones cerradas | P1 | M | 6 | **Pendiente.** Sin mapa de calor público ni texto libre en MVP; umbral y caducidad antes de mostrar. |
+| Municipio | Panel de paradas, estado de carteles y reportes agregados | P2 | L | 8 | **Pendiente.** Datos limitados al municipio correspondiente y con auditoría de acciones. |
+| Plataforma | Panel admin separado, acceso restringido y 2FA | P1 | L | 6 | **Pendiente.** Cloudflare Access/Tailscale a evaluar; registro de auditoría obligatorio. |
+| Plataforma | Login Google/email para funciones que sí requieran cuenta | P2 | M | 7 | **Pendiente.** No exigir cuenta para consultar ni reportar; solo para funciones futuras de cuenta. |
+| Plataforma | NFC en carteles | P2 | M | 9 | **Fuera del MVP.** Evaluar después de validar QR y costos. |
+| Plataforma | App nativa, alertas y rutas guardadas | P2 | L | 10+ | **Fuera del MVP.** Solo si el uso real justifica la inversión. |
 
-| ID | Tarea | Criterio de aceptación | Estado |
-|---|---|---|---|
-| WEB-06 | Title y meta description por página | Cada ruta indexable tiene título y descripción únicos, útiles y no duplicados | Sin verificar |
-| WEB-07 | Datos estructurados schema.org | Tipo correcto para la entidad real; solo datos verificables. No declarar un negocio local ficticio si el sitio es un servicio/plataforma | Pendiente de definir entidad |
-| WEB-08 | sitemap.xml y robots.txt | Sitemap enumera solo URLs canónicas indexables; robots no bloquea recursos necesarios ni páginas que deban indexarse | Sin verificar |
-| WEB-09 | Consistencia NAP y horarios con Google Business Profile | Nombre, dirección, teléfono y horarios coinciden exactamente con la ficha vigente; si no existe ficha o el servicio no tiene local abierto al público, documentar “no aplica” | Requiere URL y ficha Google |
-| WEB-10 | Favicon derivado del logo | Favicon legible en tamaños habituales, formatos adecuados y metadatos correctos; respetar logo oficial | Requiere logo fuente |
+## Relevamiento Laprida: estado y evidencias
 
-## P2 — Accesibilidad, medios y rendimiento (auditoría 10–14)
+- Corredor confirmado: toda Francisco Narciso de Laprida en Villa Martelli.
+- Línea 67: itinerario oficial publicado por Argentina.gob.ar describe circulación por Laprida en ambos sentidos, pero el documento es antiguo; validar vigencia y paradas actuales.
+- Línea 161: antecedentes de recorrido por Laprida y evidencia secundaria en puntos del corredor; validar vigencia y paradas actuales.
+- Línea 110: aparece asociada a algunas paradas candidatas (por ejemplo, Laprida y Berutti / puntos cercanos a French); no descartarla ni incorporarla definitivamente sin confirmar el punto físico exacto.
+- Candidatos de escritorio documentados: Laprida y Estados Unidos, Vieytes, French/Laprida (dos puntos diferenciados), Perú, Berutti, Colombia, Ameghino, Franklin y Paraguay.
+- Los candidatos no son coordenadas de instalación ni registros definitivos. No crear `stop` definitivos desde fuentes secundarias solamente.
+- El catálogo BA Data “Colectivos: paradas” no está probado para Villa Martelli; la vista previa consultada muestra campos/filas de CABA.
+- KML nacional AMBA identificado (CC BY 4.0; actualización publicada 2023), pero la descarga no se pudo inspeccionar en la sesión anterior.
+- GCBA documenta endpoints GTFS y posiciones, pero no garantiza cobertura operativa de Vicente López. GTFS-Frequency son intervalos, no predicciones exactas.
+- Fuentes, enlaces y detalle por candidato: [docs/pilot-laprida.md](./pilot-laprida.md) y [docs/data-sources.md](./data-sources.md).
 
-| ID | Tarea | Criterio de aceptación | Estado |
-|---|---|---|---|
-| WEB-11 | Texto alternativo de imágenes | Todas las imágenes informativas tienen alt descriptivo; decorativas usan alt vacío; evitar alt redundante | Sin verificar |
-| WEB-12 | Optimización de imágenes | Formato moderno (WebP/AVIF cuando proceda), dimensiones adaptativas y objetivo <200 KB por imagen sin degradación perceptible; excepciones documentadas | Sin verificar |
-| WEB-13 | Rendimiento móvil | Lighthouse/PageSpeed móvil >90 como objetivo, con medición reproducible; priorizar Core Web Vitals y no falsear resultados | Sin medir |
-| WEB-14 | Contraste y accesibilidad | Contraste WCAG AA para texto normal y componentes; foco visible, estados y controles perceptibles | Sin auditar |
-| WEB-15 | Diseño responsive a 375 px | Sin scroll horizontal accidental, textos legibles, controles utilizables y contenido sin solapamientos en viewport de 375 px | Sin probar |
+## Base de datos y seguridad: estado aplicado
 
-## P3 — Robustez, formularios y conversión (auditoría 15–20)
+Proyecto Supabase: `etuvrowgxkdgwqunerlk`, región `sa-east-1`, PostgreSQL 17.
 
-| ID | Tarea | Criterio de aceptación | Estado |
-|---|---|---|---|
-| WEB-16 | Página 404 propia | Respuesta HTTP 404 real, identidad visual existente y navegación útil de regreso | Sin verificar |
-| WEB-17 | Enlaces rotos | Rastreo interno y externo; corregir enlaces 4xx/5xx y redirecciones innecesarias; documentar excepciones externas | Sin verificar |
-| WEB-18 | Protección antispam sin CAPTCHA | Honeypot/validación temporal/rate limit y controles de servidor; Turnstile solo si se acepta un desafío no interactivo y se valida en servidor; no confiar en controles cliente | Sin verificar |
-| WEB-19 | Botón de WhatsApp visible | CTA visible y funcional, con enlace al número oficial confirmado; no inventar teléfono | Requiere número confirmado y validar pertinencia |
-| WEB-20 | Analítica respetuosa con consentimiento | No inicializar analítica hasta consentimiento; respetar rechazo y revocación; minimizar datos y retención | Depende de WEB-05 y proveedor elegido |
-| WEB-21 | Un botón principal por página | Una acción primaria visual por página; acciones secundarias con jerarquía menor; validar contra objetivo de cada ruta | Sin auditar |
+Tablas iniciales:
+`gtfs_import`, `route`, `stop`, `stop_time`, `trip`, `sign`, `scan_event`, `report`, `observed_headway`, `municipality`, `sponsor`, `sponsorship`, `coupon`, `profile`, `membership`.
 
-## P4 — Producto y datos del piloto Laprida (trabajo previo)
+Migraciones remotas registradas:
+- `20261128000835_bondi_initial_schema`
+- `20261128000916_bondi_fk_indexes_and_membership_uniqueness`
+- `20261128005839_least_privilege_data_api_grants`
 
-### Alcance confirmado
-- Corredor: toda Francisco Narciso de Laprida dentro de Villa Martelli, partido de Vicente López.
-- No ampliar el piloto a Olivos ni a Av. Mitre como zonas independientes.
-- Un QR por parada física. Una sola página de parada reúne todas las líneas y sentidos que efectivamente paran allí.
-- No confundir una línea que cruza Laprida con una parada ubicada sobre Laprida.
-- El número de carteles se decide después del relevamiento; no limitar el inventario de estudio a 20.
-- Web/PWA liviana, consulta y reporte sin registro, GTFS y tiempo real solo cuando las fuentes lo permitan.
-- Etiquetar claramente “En vivo”, “Horario programado”, “Frecuencia estimada” y “Reporte de pasajeros” según el origen real.
-- No app nativa, integración SUBE ni NFC en el primer alcance.
-- El nombre público del producto sigue pendiente; “Parada Viva” fue provisional y no es marca aprobada.
+La tercera migración revocó privilegios amplios de tablas/secuencias/funciones para `anon` y `authenticated`, y concedió solo lectura pública de datos GTFS/carteles publicados, además de acceso limitado de usuario autenticado a su perfil/membership. Verificación: 15/15 tablas con RLS; sin grants inseguros de escritura para anon/authenticated. Siete tablas sensibles sin políticas siguen cerradas intencionalmente; no “arreglar” los avisos INFO agregando políticas permisivas.
 
-### Backlog de datos y operación
+La cadena SQL original de las dos primeras migraciones aún no fue recuperada al repo. `supabase/schema.sql` es snapshot, no sustituto del historial.
 
-| ID | Tarea | Criterio de aceptación | Estado |
-|---|---|---|---|
-| DATA-01 | Descargar y revisar KML nacional de recorridos AMBA | Guardar fuente, fecha, licencia y checksum; identificar geometrías que recorren Laprida sin tratarlas como paradas | En curso: recurso identificado; descarga/inspección pendiente |
-| DATA-02 | Conseguir catálogo geográfico de paradas con cobertura comprobada de Vicente López | Verificar cobertura geográfica real; no usar BA Data “Colectivos: paradas” como fuente maestra hasta demostrar cobertura de Villa Martelli | Pendiente |
-| DATA-03 | Obtener GTFS vigente y comprobar calendario | Validar cobertura, fecha de actualización, rutas, trips, stop_times, calendar/calendar_dates y frequencies | Pendiente |
-| DATA-04 | Delimitar traza completa de Laprida y filtrar candidatos | Método espacial y tolerancia documentados; revisar falsos positivos manualmente | Pendiente |
-| DATA-05 | Inventariar paradas físicas y sentidos | Cada punto confirmado en calle, coordenadas, líneas/ramales y sentido; sentidos opuestos separados si son puntos distintos | En curso: candidatos Laprida/Estados Unidos, Vieytes, French, Perú, Berutti y Colombia; falta verificación |
-| DATA-06 | Verificar cobertura de tiempo real por línea | Fuente y frescura comprobadas; no presentar como “En vivo” datos ausentes o antiguos | Pendiente |
-| DATA-07 | Inspección de calle y permisos | Estado de poste/refugio, accesibilidad, seguridad, permiso y responsable de instalación por parada | Pendiente |
-| DATA-08 | Definir lote inicial de carteles | Selección basada en evidencia, viabilidad y presupuesto; QR único por parada física | Pendiente |
-| DATA-09 | Generar identificadores y QR | IDs estables, QR probados, destino HTTPS canónico y página que agrupe todos los servicios de esa parada | Pendiente |
+## Infraestructura y despliegue
 
-### Fuentes de datos y limitaciones ya detectadas
-- GCBA documenta feeds GTFS, GTFS Frequency, posiciones de vehículos y alertas; la documentación no garantiza por sí sola disponibilidad operativa ni cobertura de Vicente López.
-- El recurso tradicional de Colectivos: GTFS mantiene advertencias de revisión/suspensión; no asumir que está actualizado.
-- Colectivos: GTFS Frequency ofrece intervalos, no horarios exactos por parada.
-- La vista previa de BA Data “Colectivos: paradas” observada muestra campos de CABA; no se ha probado que incluya Villa Martelli.
-- El KML nacional AMBA consultado es útil para geometrías, pero la actualización publicada es antigua y no sustituye un GTFS vigente ni un inventario de paradas.
-- Las líneas 67 y 161 son candidatas identificadas en evidencia histórica/secundaria; sus recorridos, paradas y operación actuales deben validarse antes de incorporarlas como definitivas.
-- La línea 110 no se incluye como servicio sobre Laprida hasta confirmar una parada física en el corredor.
+- Repositorio: `fffeide/proyecto-bondi`, rama principal `main`.
+- El repo actualmente contiene documentación, esquema Supabase y tipos; no contiene frontend, `package.json`, build output ni configuración Wrangler.
+- El HTML que aportó el usuario es especificación funcional, no código fuente de la web.
+- El último intento de `npx wrangler deploy` falló porque Wrangler no encontró una carpeta de assets estáticos.
+- El Worker `proyecto-bondi` observado en Cloudflare devuelve “Hello world”; la API de Cloudflare no encontró una configuración Workers Builds asociada al script. No se debe sobreescribir ni desplegar hasta resolver el destino correcto.
+- MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no está disponible como herramienta invocable en esta sesión. No afirmar que se usó ni sustituirlo silenciosamente por otro constructor.
+- Próximo paso técnico: resolver el flujo de creación/exportación del frontend y luego integrarlo al repo; mantener preview y producción separados.
 
-## P5 — Backend, seguridad y preparación técnica (trabajo previo)
+## Auditoría web (20 requisitos)
 
-| ID | Tarea | Criterio de aceptación | Estado |
-|---|---|---|---|
-| TECH-01 | Recuperar cadena de migraciones local | Supabase CLI/Docker disponibles; comparar migraciones locales con historial remoto; no reconstruir SQL perdido por suposición | Pendiente |
-| TECH-02 | Mantener grants de mínimo privilegio | Revalidar grants tras cada migración; anon/authenticated sin INSERT/DELETE/TRUNCATE/REFERENCES/TRIGGER; perfil con permisos mínimos | Baseline aplicado |
-| TECH-03 | Diseñar políticas RLS por rol | Políticas específicas para admin, municipio y sponsor; no abrir tablas sensibles para silenciar advisors | Pendiente |
-| TECH-04 | Crear ingesta controlada de reportes | Validación servidor, rate limit, deduplicación, moderación y límites por dispositivo; sin escritura anónima directa a tablas | Pendiente |
-| TECH-05 | Crear registro de escaneos con privacidad | Minimización, hash rotativo/salado, retención definida y sin IP ni ubicación continua | Pendiente |
-| TECH-06 | Implementar importador GTFS server-side | ZIP seguro, validación de esquema/relaciones/calendario, checksum, import versionado y publicación transaccional | Pendiente |
-| TECH-07 | Pruebas de seguridad y calidad | Tests de RLS, permisos, importador, reportes, abuso, privacidad y regresiones | Pendiente |
-| TECH-08 | Entornos y despliegue controlado | Separar desarrollo/preview/producción; secretos fuera del repo; despliegue solo tras autorización | Pendiente |
-| TECH-09 | Corregir destino y comando de despliegue Cloudflare | Confirmar repositorio de frontend/Worker; definir comando según el tipo real de proyecto (Pages, Worker o Worker con assets); build reproducible y dry-run satisfactorio | Bloqueado: el repo actual solo contiene documentación, esquema Supabase y tipos; no contiene app, package.json ni wrangler config |
+La auditoría web solicitada se conserva como línea de trabajo, pero no debe confundirse con una web ya existente. No se ha proporcionado URL pública del sitio y el repositorio no contiene frontend. Por eso estos puntos no están verificados ni implementados; no inventar resultados.
 
-## Orden de ejecución propuesto
+| Épica | Historia / tarea | Prioridad | Esfuerzo | Sprint | Estado / dependencia |
+|---|---|---:|:---:|:---:|---|
+| Legal web | Aviso legal con datos reales del titular | P0 | S | 1 | **Bloqueado.** Requiere adulto/entidad responsable, datos confirmados y revisión profesional. |
+| Legal web | Política de privacidad fiel al tratamiento real | P0 | M | 5 | **Pendiente.** Depende de inventario real de datos, proveedores, finalidades y retención. |
+| Web | HTTPS y host canónico único | P0 | S | 4 | **Pendiente.** Aplicar cuando exista dominio/hosting web real. |
+| Web | Consentimiento: bloquear analítica/píxeles no esenciales hasta aceptar | P0 | M | 5 | **Pendiente.** No añadir trackers por defecto; rechazo y revocación accesibles. |
+| SEO | Title y meta description únicos por ruta | P1 | S | 5 | **Pendiente.** Cuando existan rutas reales indexables. |
+| SEO | Schema.org coherente con la entidad real | P1 | S | 5 | **Pendiente.** No declarar un negocio local ficticio. |
+| SEO | sitemap.xml y robots.txt | P1 | S | 5 | **Pendiente.** Generar desde rutas públicas canónicas. |
+| SEO | Consistencia NAP y horarios con ficha Google | P2 | S | 6 | **No aplica por ahora / revisar.** Es una plataforma, no asumir local comercial propio. |
+| Marca | Favicon desde logo oficial | P1 | S | 4 | **Pendiente.** Requiere logo aprobado. |
+| Accesibilidad | Alt text correcto | P1 | S | 5 | **Pendiente.** Auditar cuando haya frontend e imágenes. |
+| Rendimiento | WebP/AVIF e imágenes optimizadas (<200 KB objetivo) | P1 | M | 5 | **Pendiente.** Medir y documentar excepciones. |
+| Rendimiento | Lighthouse móvil >90 como objetivo | P1 | M | 6 | **Pendiente.** No medido; optimizar con métricas reproducibles. |
+| Accesibilidad | Contraste WCAG AA y foco visible | P1 | M | 5 | **Pendiente.** Verificar componentes reales. |
+| Responsive | Prueba en viewport de 375 px | P0 | S | 4 | **Pendiente.** Sin overflow, solapamientos ni controles inaccesibles. |
+| Web | Página 404 propia con HTTP 404 real | P1 | S | 5 | **Pendiente.** |
+| Calidad | Rastreo de enlaces rotos | P1 | S | 5 | **Pendiente.** |
+| Seguridad | Antispam sin CAPTCHA invasivo | P0 | M | 4 | **Pendiente.** Honeypot/tiempo/rate limit y validación server-side; Turnstile solo si se decide. |
+| Conversión | WhatsApp visible y funcional | P2 | S | 6 | **No definido.** No inventar número ni agregar CTA irrelevante al producto. |
+| Privacidad | Analítica solo con consentimiento | P0 | M | 5 | **Pendiente.** Depende de consentimiento y proveedor elegido; priorizar analítica agregada mínima. |
+| UX | Una acción primaria por página | P1 | S | 5 | **Pendiente.** Evaluar por objetivo de cada ruta, no imponerlo mecánicamente. |
 
-1. Obtener URL del sitio y definir exactamente qué web/rutas entran en la auditoría.
-2. Recopilar datos reales del titular y mapear el tratamiento de datos y proveedores.
-3. Resolver WEB-02, WEB-03, WEB-04 y WEB-05 (legal, privacidad, HTTPS y consentimiento) sin publicar.
-4. Continuar con SEO, accesibilidad, rendimiento y robustez (WEB-06 a WEB-21).
-5. En paralelo, avanzar el inventario geográfico y la validación de datos de Laprida (DATA-01 a DATA-09).
-6. Completar seguridad, importador y pruebas antes de producción (TECH-01 a TECH-08).
+## Sprints propuestos
 
-## Tareas manuales del usuario / dependencias externas
+Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas prometidas. Se pueden solapar tareas documentales y de investigación.
 
-- Proporcionar la URL exacta del sitio que se auditará y confirmar si es la web pública de Proyecto Bondi.
-- Confirmar titular legal y facilitar solo los datos que deban publicarse, con participación del adulto/entidad legalmente responsable cuando corresponda.
-- Confirmar canal de contacto legal y datos comerciales públicos, si existen.
-- Facilitar URL o acceso a la ficha de Google Business Profile si realmente corresponde a un negocio con ubicación/horario.
-- Facilitar el logo original para favicon.
-- Gestionar permisos municipales/propietarios para instalar carteles.
-- Revisar textos legales con abogado o gestoría antes de publicarlos.
-- Dar autorización explícita antes de cualquier despliegue/publicación.
+| Sprint | Objetivo | Salida verificable |
+|---|---|---|
+| 0 — Fundación (hecho) | Repo, Supabase inicial, esquema, RLS y baseline de privilegios | Base segura inicial y documentación consolidada. |
+| 1 — Datos y desbloqueos | Recuperar migraciones; validar feeds; pedir catálogo oficial de paradas; definir titular legal y permisos; resolver herramienta/flujo frontend | Fuentes y bloqueos documentados con pruebas reproducibles; sin inventar paradas ni credenciales. |
+| 2 — Modelo y frontend base | Completar modelo GTFS; iniciar PWA desde PRD; definir arquitectura Cloudflare/preview | Aplicación ejecutable en preview, todavía sin despliegue público. |
+| 3 — Página de parada | Importador GTFS inicial; consulta pública por parada; procedencia/frescura; QR de prueba | Página funcional con datos de una fuente validada y QR de test. |
+| 4 — Reportes y telemetría | Ingesta segura de reportes y escaneos; límites; responsive; pipeline de preview | Flujo anónimo de reporte/escaneo probado sin escrituras directas. |
+| 5 — Seguridad y legal | RLS por rol, tests, privacidad, términos, consentimiento y moderación | Pruebas automatizadas y documentos revisados antes de cualquier piloto. |
+| 6 — Sponsors | Slot discreto, panel básico y métricas agregadas | Sponsor de prueba ve solo sus paradas y estadísticas. |
+| 7 — Validación operativa | Inspección física, permisos, pruebas de QR, validación con comercios | Lote piloto definido por evidencia y permisos. |
+| 8 — Municipio y expansión | Panel municipal, reportes agregados y propuesta institucional | Propuesta basada en datos reales del piloto. |
+| 9+ — Después | NFC, cupones avanzados, app nativa, alertas y rutas guardadas | Solo avanzar si métricas y adopción justifican el costo. |
 
-## Registro de cambios del backlog
+## Dependencias externas / decisiones pendientes
 
-- 2026-11-27: consolidado el alcance completo de Laprida, regla de QR único por parada física, investigación de líneas/fuentes, preparación de datos y seguridad, y los 20 requisitos de auditoría web (separados en WEB-01 a WEB-21 porque HTTPS, cookies, analítica y accesibilidad requieren tareas técnicas distinguibles).
-- 2026-11-28: agregado TECH-09 tras revisar el log de Cloudflare. El comando `npx wrangler deploy` falla porque no encuentra una carpeta de assets estáticos; la inspección del repo `fffeide/proyecto-bondi` confirma que la raíz solo contiene documentación, Supabase y tipos, sin frontend, `package.json` ni configuración Wrangler. No se modifica configuración ni se reintenta el deploy hasta identificar el repositorio/app y el tipo de proyecto Cloudflare.
+- URL pública/dominio del producto, si ya existe; el repo no permite inferirla.
+- Adulto/entidad legalmente responsable, datos publicables y canal de contacto legal.
+- Acceso/credenciales y condiciones de la API de Transporte, si requiere alta.
+- Catálogo oficial de paradas y GTFS que cubran realmente Villa Martelli.
+- Permisos municipales/propietarios para instalar señalética y condiciones de mantenimiento.
+- Logo y nombre público aprobados.
+- Acceso/flujo de MotionSites Studio MCP o entrega del código exportado; no se sustituye silenciosamente por otra herramienta.
+- Revisión legal profesional de privacidad, reportes, señalética y contratos.
+- Autorización expresa antes de cualquier despliegue o instalación.
+
+## Registro de cambios
+
+- 2026-11-27: consolidado alcance Laprida, inventario preliminar, fuentes y baseline de seguridad.
+- 2026-11-28: documentado el fallo de Wrangler y la ausencia de frontend/configuración de build en el repo; Worker placeholder no modificado.
+- 2026-11-27: reorganizado el backlog como plan acumulativo con prioridad P0/P1/P2, esfuerzo S/M/L, sprints de dos semanas y estados reales; se preservan decisiones, investigación, tareas y avances previos. El PRD inicial queda como referencia, no como reemplazo del estado actual.
