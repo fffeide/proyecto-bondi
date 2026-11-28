@@ -350,3 +350,21 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 **CI remoto:** se intentó ejecutar GitHub Actions, pero el job terminó antes de asignar runner (sin pasos ejecutados; `runner_id=0`). No se considera una prueba fallida del código ni una validación aprobada. Se retira el workflow automático para no dejar checks rojos engañosos; el comando `npm run check:frontend` queda disponible para ejecutarlo en un entorno Node. La ejecución real de ese comando todavía está pendiente.
+
+
+## Corrección de estado de integración — 2026-11-28
+
+La sección anterior «Avance de integración del frontend nuevo» sobrestimó lo que estaba implementado. Una comparación de hashes confirmó que `public/app.js` era una copia idéntica del prototipo de referencia y todavía ejecutaba datos falsos. También seguían cargándose Google Fonts desde `public/index.html`. La afirmación anterior de que la geolocalización y la cercanía ya estaban adaptadas no era correcta.
+
+**Corrección aplicada en `integration/bondi-frontend-v1`:**
+- Reemplazado `public/app.js`: se eliminaron líneas/ETAs ficticias, animación de colectivos, comercios, cupones, ranking, puntos y login simulado.
+- Búsqueda conectada al contrato `GET /api/stops?q=...`; el Worker sigue devolviendo 503 hasta disponer de catálogo verificado.
+- Beneficios, Actividad y Cuenta muestran estados vacíos honestos.
+- Mapa no disponible hasta contar con cartografía y paradas verificadas.
+- Esta versión no solicita ni transmite geolocalización.
+- Google Fonts retiradas del HTML servido; la referencia original permanece intacta.
+- `npm run check:frontend` ahora contiene aserciones para impedir que vuelvan las simulaciones.
+
+**Validación:** parseo sintáctico de `public/app.js` correcto y comprobaciones estáticas de ausencia de mocks correctas. El comando Node completo y la prueba de navegador siguen pendientes. No se desplegó esta rama.
+
+**Cloudflare verificado por API:** el Worker `proyecto-bondi` tiene como despliegue activo la versión 33 (`7ebd135a-1b92-4cd6-9887-e3bcb307a665`, 100%). Su source map corresponde a la página anterior Ya Viene; el Worker activo no contiene los assets estáticos de la nueva rama. Por lo tanto, el frontend Bondi nuevo no está publicado. La rama `main` permanece separada y no se modificó con esta corrección.
