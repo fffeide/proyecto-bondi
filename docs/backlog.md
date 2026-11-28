@@ -1,6 +1,6 @@
 # Backlog maestro — Proyecto Bondi
 
-Última actualización: 2026-11-27
+Última actualización: 2026-11-28
 
 Este documento es el backlog vivo del proyecto. Consolida el PRD original, las decisiones posteriores, el trabajo ya aplicado en GitHub/Supabase, el relevamiento de Laprida y los bloqueos reales de infraestructura. El PRD inicial es referencia de alcance y formato; no reemplaza ni revierte decisiones posteriores.
 
