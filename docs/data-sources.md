@@ -25,6 +25,14 @@ El portal publica recorridos por línea con fuente CNRT, pero indica última act
 
 El municipio mantiene un portal de datos abiertos y una categoría de Movilidad y Transporte. En esta revisión no quedó confirmado un feed GTFS público municipal ni una API de posiciones en vivo.
 
+## Precisión importante sobre GTFS (revisión 27-11-2026)
+
+La ficha oficial de **Colectivos: GTFS Frequency** sí publica un ZIP descargable y declara licencia CC-BY-2.5-AR. Pero es una versión simplificada por frecuencias (intervalos), no un horario exacto por parada; la ficha indica frecuencia de actualización cada dos años y última actualización/revisión técnica 25-11-2026. No tratar sus intervalos como predicciones minuto a minuto. Fuente: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs-frequency
+
+La ficha de **Colectivos: GTFS** tradicional mantiene la advertencia de suspensión de datasets GTFS/API para revisión, aunque su página indica actualización 01-07-2026. La ficha de **Colectivos: paradas** describe paradas de AMBA y puede servir como catálogo geográfico separado de los horarios. Fuente: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs y https://data.buenosaires.gob.ar/dataset/colectivos-paradas
+
+La documentación de API Transporte enumera feeds y posiciones de vehículos, pero no garantiza que el servicio esté operativo o que cubra líneas de Vicente López. La documentación del importador y sus validaciones está en [gtfs-importer.md](./gtfs-importer.md).
+
 ## Decisión técnica provisional
 
 1. Diseñar el importador para GTFS estático estándar y mantener cada importación versionada.
