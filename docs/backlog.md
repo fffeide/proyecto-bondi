@@ -38,8 +38,8 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario ya solicitó token de API Transporte pero el correo no llegó; recuperar/reclamar credencial y luego probar cobertura. 67/161 siguen como candidatas; GPS no verificado. |
 | Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
-| Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
-| Cloudflare | Preview desplegada | Worker `proyecto-bondi` sirve la primera web responsive desde `src/index.js`; URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`. No es producción ni muestra datos de transporte operativos. |
+| Frontend | Preview Ya Viene implementada | **Hecho — preview visual.** `src/index.js` contiene la interfaz mobile-first, tabs Parada/Mapa/Info y estados vacíos honestos. No es producto operativo ni consume datos reales. Falta revisión visual externa y conexión futura a fuentes verificadas. |
+| Cloudflare | Preview rediseñada desplegada | Worker `proyecto-bondi`, URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`, versión `2824febc-1326-4fa1-a181-39b78fb4809e` al 100%. No es producción ni muestra datos operativos. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
 
@@ -93,7 +93,7 @@ No se desplegó ni publicó nada, no se insertaron paradas de prueba y no se mod
 | Plataforma | Completar modelo GTFS: calendario, excepciones, frecuencias, shapes y metadatos | P0 | M | 2 | **Pendiente.** El esquema actual no representa todavía todas esas entidades; definir migración antes de importar feed real. |
 | Plataforma | Implementar importador GTFS server-side, seguro y versionado | P0 | L | 3 | **Pendiente.** ZIP seguro, checksum, validación estructural/espacial, staging y publicación transaccional sin romper versión vigente. |
 | Plataforma | Implementar lectura pública solo de datos GTFS publicados | P0 | M | 3 | **Pendiente.** Rutas/consultas por parada; ninguna credencial service role en navegador. |
-| Frontend | Definir e implementar frontend PWA desde el PRD vigente | P0 | L | 2 | **Bloqueado por herramienta/flujo de frontend.** El HTML de especificación no es frontend. MotionSites MCP no está conectado a esta sesión; no sustituir herramienta sin indicación. |
+| Frontend | Implementar preview Ya Viene mobile-first | P0 | L | 2 | **Hecho — preview visual.** Integrada en `src/index.js` y desplegada. Se eliminaron funciones demo engañosas y dependencias externas. Falta inspección visual desde navegador/dispositivo. |
 | Frontend | Página pública de parada con líneas, sentidos y próximas salidas | P0 | L | 3 | **Pendiente.** Carga rápida en 4G, sin login, accesible desde QR y con estados vacíos/error claros. |
 | Frontend | Mostrar procedencia y frescura junto a cada dato | P0 | S | 3 | **Pendiente.** “En vivo”, “Horario programado”, “Frecuencia estimada” y “Reporte de pasajeros” sin mezclar fuentes. |
 | Frontend | Mapa/recorrido por línea en la página de parada | P1 | M | 4 | **Pendiente.** Depende de shapes o geometría validada; no dibujar recorridos inferidos como oficiales. |
@@ -109,7 +109,7 @@ No se desplegó ni publicó nada, no se insertaron paradas de prueba y no se mod
 | Plataforma | Crear función de ingesta de escaneos y reportes con límites de abuso | P0 | M | 4 | **Pendiente.** Endpoint de servidor con validación, rate limit y secretos fuera del cliente. |
 | Plataforma | Crear entorno de desarrollo/preview y pipeline de pruebas | P0 | M | 4 | **Pendiente.** Separar desarrollo/preview/producción; tests automáticos previos a despliegue. |
 | Cloudflare | Configurar auto-deploy GitHub→Cloudflare y separar preview/producción | P0 | M | 2 | **Pendiente.** La primera preview se subió por API y está activa; Workers Builds no aparece configurado para este Worker. No afirmar que cada push despliega automáticamente. |
-| Cloudflare | Primera preview en `workers.dev` | P0 | S | 2 | **Hecho.** Versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf` activa al 100%; URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Falta revisión visual y prueba HTTP desde navegador externo. |
+| Cloudflare | Preview Ya Viene en `workers.dev` | P0 | S | 2 | **Hecho.** Versión `2824febc-1326-4fa1-a181-39b78fb4809e` activa al 100%; URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Falta revisión visual y prueba HTTP desde navegador externo. |
 | Seguridad | Pruebas automatizadas de RLS, grants y separación de datos por rol | P0 | M | 5 | **Pendiente.** Incluir casos positivos y negativos por rol y regresión tras migraciones. |
 | Seguridad | Revisión de privacidad, retención, hash rotativo y minimización | P0 | M | 5 | **Pendiente.** Especificación implementada y comprobable en código; sin IP/ubicación continua. |
 | Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / requiere decisión de adulto responsable.** No se inventan identidad, domicilio, CUIT ni contacto legal. |
@@ -161,12 +161,12 @@ La cadena SQL original de las dos primeras migraciones aún no fue recuperada al
 ## Infraestructura y despliegue
 
 - Repositorio: `fffeide/proyecto-bondi`, rama principal `main`.
-- El repo contiene documentación, esquema Supabase, tipos y una primera web en `src/index.js`, con `package.json` y `wrangler.jsonc`.
+- El repo contiene documentación, esquema Supabase, tipos y el frontend de preview Ya Viene en `src/index.js`, con `package.json` y `wrangler.jsonc`.
 - El HTML que aportó el usuario es especificación funcional, no código fuente de la web.
 - El último intento de `npx wrangler deploy` falló porque Wrangler no encontró una carpeta de assets estáticos.
 - El Worker `proyecto-bondi` ya sirve la primera web de preview; `workers.dev` y Preview URLs están habilitados. Deploy API confirmado, versión `0899e123-bba0-46fe-b727-f8f18b7b8bd3` al 100%. No hay configuración Workers Builds asociada: el deploy actual fue manual por API y el auto-deploy de GitHub no está demostrado.
 - MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no estuvo disponible; por instrucción del usuario se construyó una primera versión propia sin afirmar que se usó MotionSites.
-- Próximo paso técnico: resolver el flujo de creación/exportación del frontend y luego integrarlo al repo; mantener preview y producción separados.
+- Próximo paso técnico: revisión visual real en móvil/desktop; luego integrar datos verificados y mantener preview y producción separados.
 
 ## Auditoría web (20 requisitos)
 
@@ -241,3 +241,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: primera preview real de Proyecto Bondi desplegada en Cloudflare Workers (`https://proyecto-bondi.fedeeeloiss.workers.dev/`). Worker `proyecto-bondi`, versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf`, 100% del tráfico. Se añadió web responsive sin horarios/ETA falsos. Falta configurar y probar auto-deploy GitHub→Cloudflare.
+
+
+- 2026-11-28: integrado y desplegado el rediseño Ya Viene en `src/index.js`. Se quitaron las ETAs simuladas/decrementales, destinos y recorridos ficticios, sponsors/descuentos de ejemplo, login demo, acción «Ahora» sin función y solicitudes a servicios de Google. La preview no consulta APIs de terceros, no solicita ubicación, no usa analítica y no contiene datos operativos. 67/161 se presentan solo como líneas candidatas, pendientes de validar en cada parada.
