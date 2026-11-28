@@ -258,3 +258,33 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - Referencias técnicas verificadas: Supabase Passwordless Email OTP y SMTP docs (28-11-2026). No se modificó la configuración de Auth ni se enviaron correos.
 
 - 2026-11-28: búsqueda de muestra ahora abre una pantalla de detalle de parada; filas del panel también son activables por toque/teclado. La ficha muestra líneas ilustrativas y explica que no hay horarios/llegadas reales. Autenticación sigue pendiente de configuración de entrega de correo y arquitectura de sesión segura.
+
+
+## Iteración UX + cuentas — 2026-11-28
+
+### Implementado en la preview
+- **Identidad visual:** acentos cálidos y azul, estados de interacción y transiciones discretas; se mantiene el mapa ilustrativo claramente diferenciado de cartografía real.
+- **Modo oscuro:** alternancia manual desde la home, con adaptación de paneles, navegación, inputs y tarjetas. Respeta `prefers-reduced-motion`.
+- **Ubicación:** botón explícito que pide permiso solo al tocarlo. La coordenada se mantiene en el callback local; no se envía al Worker ni a Supabase. Aún no se puede calcular la parada más cercana porque no hay paradas verificadas cargadas.
+- **Llegadas:** la ficha explica que todavía no existe fuente de horarios/GPS validada. No se muestra ETA numérica hasta tener GTFS/GTFS-Frequency o posiciones confiables.
+- **Sponsors:** slot preparado, sin comercios inventados ni anuncios falsos. Solo debe mostrar sponsors con acuerdo activo y asignación real a parada.
+- **Supabase Auth:** proxy same-origin del Worker para solicitar y verificar OTP por email. Cookie de sesión HttpOnly, Secure y SameSite=Strict; el navegador no recibe ni guarda el access token. El Worker usa la publishable key, nunca service_role.
+- **Privacidad:** CSP permite conexiones solo al mismo origen; el navegador llama al Worker, que hace el intercambio con Supabase. La geolocalización queda fuera de cualquier request.
+
+### Pendientes / límites explícitos
+- **Correo OTP:** la integración de endpoints está desplegada, pero no se ha probado envío real. El proyecto necesita un proveedor SMTP apto para usuarios externos y plantillas/ajustes de Auth correctos. No afirmar que el login ya funciona hasta probar entrega, verificación, expiración y cierre de sesión.
+- **Sesión:** MVP actual usa cookie de access token con vencimiento máximo de una hora; falta refresh token rotativo, revocación y pruebas de sesión expirada.
+- **Cuentas y permisos:** faltan políticas RLS por rol (sponsor/municipio/admin), onboarding de comercios, invitaciones y pruebas de aislamiento. No conceder permisos públicos a tablas sensibles.
+- **Favoritos:** aún no se persisten ni sincronizan con Supabase; requiere tabla/políticas por usuario y endpoint seguro.
+- **Sponsors:** falta onboarding, validación del comercio, contratos, asignación de paradas, estado de campaña, panel y métricas agregadas. El slot no debe mostrar nada hasta tener una relación activa y aprobada.
+- **Paradas cercanas y tiempo aproximado:** falta importar GTFS actual y paradas verificadas del corredor Laprida, validar coordenadas/direcciones y medir cobertura/frescura de GPS. Sin eso, no calcular distancia, llegada ni minutos.
+- **Mapa:** sigue siendo una ilustración, no un mapa geográfico; falta elegir cartografía propia/open-data que respete la decisión de no enviar IP/ubicación a terceros.
+
+### Criterios de aceptación próximos
+1. Un usuario puede solicitar OTP, recibirlo, verificarlo, recuperar sesión, cerrar sesión y volver a iniciar; pruebas con correo externo real.
+2. Un sponsor solo ve su cuenta, campañas, paradas asignadas y métricas agregadas; las tablas privadas siguen cerradas a anon.
+3. La home muestra paradas cercanas solo desde inventario validado y ordenadas por distancia geográfica real.
+4. La estimación de llegada indica fuente, hora de actualización y calidad; si falta cobertura, muestra “sin datos”, nunca minutos inventados.
+5. La ubicación se solicita por acción del usuario y no se persiste ni se transmite salvo consentimiento y necesidad documentada.
+
+- 2026-11-28: preview actualizada con modo oscuro, acentos de color, animaciones reducidas/respetuosas, botón de ubicación bajo permiso explícito, slot de sponsors sin anuncios ficticios y proxy Supabase Email OTP con cookie HttpOnly. Login requiere configurar SMTP y probar envío real; paradas cercanas/ETA siguen bloqueadas por falta de datos GTFS/paradas verificados. Deploy Worker versión `e352d834-9f0c-48a2-bee7-c82445ce1e6f`, 100%.
