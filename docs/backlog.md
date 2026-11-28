@@ -36,6 +36,7 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
 | Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
 | Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario ya solicitó token de API Transporte pero el correo no llegó; recuperar/reclamar credencial y luego probar cobertura. 67/161 siguen como candidatas; GPS no verificado. |
+| Datos / calidad | Implementar validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
 | Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
 | Cloudflare | Bloqueado para despliegue | Worker `proyecto-bondi` existe como placeholder “Hello world”; no hay configuración Workers Builds asociada detectada ni app desplegable en el repo. No modificar ni desplegar hasta resolverlo. |
@@ -231,3 +232,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: aclarado que el alta de API Transporte GCBA ya fue solicitada por el usuario, pero el token no llegó por correo. Se registra como credencial pendiente de recepción/recuperación, no como fuente descartada; falta probar cobertura real de 67/161 en Villa Martelli.
+
+
+- 2026-11-28: decisión de calidad: API Transporte GCBA queda como fuente experimental, no maestra. Nueva tarea P0: implementar quality gates independientes para GTFS, paradas y posiciones GPS; rechazar/quarantinar datos inconsistentes y mantener el producto útil sin GPS.
