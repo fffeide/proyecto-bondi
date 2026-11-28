@@ -10,9 +10,10 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 
 - BA Data publica un recurso **Colectivos: GTFS Frequency** en ZIP, con licencia CC-BY-2.5-AR. Es un GTFS estático simplificado por frecuencias: describe intervalos entre viajes, no necesariamente horarios exactos por parada. La ficha indica actualización cada dos años y última actualización/revisión técnica 25-11-2026.
 - La ficha **Colectivos: GTFS** tradicional conserva una advertencia de que los datasets GTFS/API están suspendidos para revisión. Su ficha declara actualización 01-07-2026.
-- Ambos feeds de colectivos de GCBA describen transporte de CABA. No asumir que cubren Villa Martelli, Olivos ni todo Av. Mitre.
+- El corredor piloto es exclusivamente **toda Francisco Narciso de Laprida, Villa Martelli (Vicente López)**. No ejecutar filtros de cobertura para Olivos ni Av. Mitre.
 - BA Data también publica **Colectivos: paradas**, que referencia paradas de colectivos del AMBA. Evaluar este recurso como catálogo geográfico de paradas; no confundirlo con horarios o predicciones.
 - La API Transporte documenta endpoints GTFS y vehicle positions, pero la documentación de endpoints no demuestra disponibilidad operativa ni cobertura para cada línea.
+- El primer relevamiento encontró evidencia de recorridos de las líneas 67 y 161 sobre Francisco Narciso de Laprida. La 67 tiene un itinerario oficial publicado que la hace circular por Laprida entre Av. Bartolomé Mitre y Talcahuano, y en sentido de regreso desde Domingo French por Laprida hacia Av. Mitre. La 161 también figura en fuentes de recorrido y en paradas cercanas a Laprida y Ameghino. Es una identificación preliminar, no un inventario final de paradas ni una garantía de servicio vigente. Ver [pilot-laprida.md](./pilot-laprida.md).
 
 ## Pipeline propuesto
 
@@ -21,10 +22,11 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 3. Extraer en un directorio temporal aislado. Rechazar rutas ZIP que intenten escapar del directorio, archivos duplicados inesperados y tamaños descomprimidos excesivos.
 4. Validar archivos requeridos y encabezados GTFS. No confiar en el nombre del archivo ni en la fecha de descarga como versión de servicio.
 5. Validar relaciones: cada `trip.route_id` existe, cada `stop_time.trip_id` y `stop_id` existen, secuencias ordenadas, coordenadas dentro de rango y horarios válidos (GTFS permite horas posteriores a 24:00).
-6. Ejecutar pruebas de cobertura: contar rutas/paradas y filtrar por geometría/área de Villa Martelli, Olivos y corredor Av. Mitre. Guardar resultados por línea.
-7. Crear `gtfs_import` en estado `draft`, cargar lotes en tablas versionadas y comparar conteos/relaciones.
-8. Marcar `validated` solo si pasa validaciones estructurales y cobertura mínima configurada. Publicar en una transacción breve: retirar estado publicado anterior de esa fuente y marcar la nueva versión `published`.
-9. Si falla, marcar `failed`, guardar error resumido sin credenciales y conservar intacta la versión publicada anterior.
+6. Ejecutar pruebas de cobertura espacial sobre la geometría completa de Francisco Narciso de Laprida dentro de Villa Martelli. Asociar paradas con su ID, coordenadas, nombre normalizado, líneas y sentido. Guardar resultados por línea y por importación.
+7. Distinguir paradas físicas compartidas: un punto/ubicación de parada puede tener varias rutas y sentidos; el cartel QR se asigna a la parada física, no a cada línea. Resolver duplicados de origen mediante coordenadas, ubicación y sentido, sin fusionar automáticamente paradas opuestas.
+8. Crear `gtfs_import` en estado `draft`, cargar lotes en tablas versionadas y comparar conteos/relaciones.
+9. Marcar `validated` solo si pasa validaciones estructurales, vigencia y cobertura mínima configurada. Publicar en una transacción breve: retirar estado publicado anterior de esa fuente y marcar la nueva versión `published`.
+10. Si falla, marcar `failed`, guardar error resumido sin credenciales y conservar intacta la versión publicada anterior.
 
 ## Mapeo de tablas actual
 
@@ -47,6 +49,7 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 - Los reportes comunitarios se muestran separados de la fuente oficial.
 - No publicar un feed si la cobertura geográfica o la vigencia del servicio no están verificadas.
 - No usar el portal AMBA de recorridos histórico como calendario de horarios.
+- Una sola página por parada física lista todas las líneas y sentidos que efectivamente se detienen allí.
 
 ## Seguridad y operación
 
@@ -58,4 +61,4 @@ Ingerir archivos GTFS/GTFS-Frequency desde una fuente registrada, validar su con
 
 ## Criterio para pasar a implementación
 
-Antes de escribir el parser definitivo: descargar los ZIP oficiales de GTFS Frequency y paradas AMBA, revisar sus archivos/encabezados, validar licencia, probar cobertura en las tres zonas piloto y decidir si el piloto usa frecuencias, horarios exactos o solo catálogo de paradas más reportes.
+Antes de escribir el parser definitivo: descargar los ZIP oficiales de GTFS Frequency y paradas AMBA, revisar sus archivos/encabezados, validar licencia, extraer el inventario de paradas de Laprida y decidir si el piloto usa frecuencias, horarios exactos o solo catálogo de paradas más reportes.
