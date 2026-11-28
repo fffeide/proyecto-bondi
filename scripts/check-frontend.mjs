@@ -27,7 +27,7 @@ assert.doesNotMatch(app, /Lucía M\.|Tomás R\.|Continuar con Google|Código ver
 assert.doesNotMatch(app, /setInterval|Math\.random/);
 assert.match(worker, /published_catalog_only/);
 assert.match(worker, /SUPABASE_PUBLISHABLE_KEY/);
-assert.match(worker, /rest\\/v1\\/stop/);
+assert.ok(worker.includes("/rest/v1/stop"));
 assert.match(worker, /geolocation=\(\)/);
 assert.doesNotMatch(worker, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 
