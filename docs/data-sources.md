@@ -91,3 +91,21 @@ Se localizó una fuente oficial municipal que no estaba identificada en la prime
 3. El padrón municipal de 2018/2019 se conserva como pista oficial histórica, nunca como fuente de verdad actual.
 4. Próxima gestión externa concreta: solicitar a Vicente López el padrón georreferenciado actualizado de paradas, con ID, latitud/longitud, línea, ramal, sentido, fecha de relevamiento y permisos/licencia de reutilización.
 5. No crear filas `stop` ni `route` de producción con ubicaciones derivadas de páginas secundarias o padrones antiguos.
+
+
+## Sistema Integral de Gestión Operativa (SIGO) — hallazgo 2026-11-28
+
+La Resolución 42/2026 de la Secretaría de Transporte (publicada el 08-07-2026) aprueba SIGO como evolución del sistema de gestión de flota RMBA. La norma establece que los datos SIGO/SUBE son oficiales; la Secretaría y CNRT compilan/actualizan información operativa; los datos se remiten en formato GTFS; y la Dirección Nacional de Implementación y Seguimiento del SUBE administra los datos y aprueba solicitudes de acceso.
+
+Fuentes:
+- Resolución: https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto
+- Anexo I (usuarios y requisitos): https://www.argentina.gob.ar/sites/default/files/infoleg/res42-1-427529.pdf
+- Acceso a información pública del Ministerio de Economía: https://www.argentina.gob.ar/economia/transparencia/pedirinformacion
+
+El acceso a SIGO no es público irrestricto: el Anexo I contempla prestadoras habilitadas con equipamiento SUBE, organismos públicos, Nación Servicios y otros usuarios autorizados expresamente. Las solicitudes requieren declarar finalidad y compromisos de seguridad/confidencialidad.
+
+**Decisión:** no asumir que Proyecto Bondi o una persona particular pueden obtener credenciales SIGO. Solicitar por acceso a información pública los datos GTFS, paradas y cobertura GPS de 67/161 que sean públicos/no confidenciales, sin pedir credenciales ni datos personales. La página RAIP informa canales TAD, correo `ciudadano@mecon.gob.ar` y atención presencial; plazo ordinario informado de 15 días hábiles, con posible prórroga de 15.
+
+## Contacto del portal municipal
+
+El portal municipal de datos abiertos publica `datos.abiertos@vicentelopez.gov.ar` como contacto general: https://vicentelopez.opendata.junar.com/home. Priorizarlo para pedir el XLSX actualizado y la metadata del padrón histórico.
