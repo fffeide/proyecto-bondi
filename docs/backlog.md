@@ -35,11 +35,38 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Supabase | Hecho — base inicial | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, estado saludable. Esquema inicial de 15 tablas y RLS habilitado. |
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
 | Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
-| Datos de transporte Laprida | En curso | Corredor delimitado y candidatos documentados; faltan fuentes actuales verificadas, coordenadas y relevamiento de calle. |
+| Datos de transporte Laprida | En curso — bloqueado por fuentes vigentes | Se halló padrón municipal oficial histórico (2018/2019), pero no feed actual validado ni coordenadas vigentes. 67/161 siguen como candidatas; GPS no verificado. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
 | Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
 | Cloudflare | Bloqueado para despliegue | Worker `proyecto-bondi` existe como placeholder “Hello world”; no hay configuración Workers Builds asociada detectada ni app desplegable en el repo. No modificar ni desplegar hasta resolverlo. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
+
+
+## Cierre de Sprint 1 — 2026-11-28
+
+El Sprint 1 **no puede declararse completado**: se agotaron las verificaciones que podían hacerse desde las conexiones disponibles, pero las tareas P0 restantes dependen de un feed que cubra Villa Martelli, credenciales del proveedor, el archivo municipal actualizado, permisos/decisiones de un adulto responsable y un entorno local con CLI + Docker.
+
+**Avances verificables**
+- Supabase remoto confirma exactamente tres migraciones aplicadas: `20261128000835_bondi_initial_schema`, `20261128000916_bondi_fk_indexes_and_membership_uniqueness` y `20261128005839_least_privilege_data_api_grants`.
+- Las 15 tablas siguen con RLS habilitado. No se ejecutó DDL ni se abrió acceso público adicional.
+- Se encontró el padrón municipal oficial histórico de paradas de Vicente López, con referencias a 67 y 161; su antigüedad (2018/2019) impide tratarlo como vigente.
+- Se verificaron fichas actuales de GTFS Frequency, GTFS tradicional, API Transporte y KML nacional; ninguna aporta por sí sola evidencia de cobertura actual y GPS de 67/161 en Laprida.
+- Se actualizaron `docs/data-sources.md` y `docs/pilot-laprida.md` con los hallazgos, limitaciones y decisiones de no importar datos no verificados.
+
+**Criterio de salida todavía no satisfecho**
+- No hay GTFS vigente descargado y validado para Villa Martelli.
+- No hay GPS medido para las líneas candidatas.
+- No hay inventario actual de paradas con coordenadas y sentido.
+- No se recuperó la cadena de migraciones original.
+- No se definió titular legal adulto/entidad.
+
+**Acciones externas concretas**
+1. Municipio de Vicente López: solicitar padrón actualizado georreferenciado, con IDs, líneas, ramales, sentidos, fecha de relevamiento y licencia.
+2. Autoridad de transporte provincial/nacional y empresas 67/161: pedir GTFS vigente y feed de posiciones/credenciales, con cobertura AMBA/Villa Martelli explícita.
+3. Adulto responsable/entidad: definir titular y gestionar permisos.
+4. Entorno de desarrollo: ejecutar recuperación de migraciones con Supabase CLI + Docker cuando esté disponible.
+
+No se desplegó ni publicó nada, no se insertaron paradas de prueba y no se modificó el esquema remoto.
 
 ## Backlog priorizado
 
@@ -52,14 +79,14 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Seguridad | Aplicar grants de mínimo privilegio a anon/authenticated | P0 | S | 0 | **Hecho.** Migración `20261128005839_least_privilege_data_api_grants`; verificación sin grants de escritura pública indebidos. |
 | Seguridad | Mantener tablas sensibles sin acceso público hasta tener políticas | P0 | S | 0 | **Hecho como baseline.** `report`, `scan_event`, `sponsor`, `sponsorship`, `municipality`, `coupon` y `observed_headway` no tienen políticas públicas permisivas ni grants. |
 | Documentación | Documentar fuentes, alcance Laprida, contrato GTFS y baseline de seguridad | P0 | M | 0 | **Hecho.** `docs/data-sources.md`, `docs/pilot-laprida.md`, `docs/gtfs-importer.md`, `docs/security-baseline.md`. |
-| Fundación | Recuperar SQL original de las dos primeras migraciones y reconciliar historial local/remoto | P0 | M | 1 | **Pendiente.** Requiere Supabase CLI + Docker; no reconstruir migraciones por suposición. |
-| Datos | Registrarse en API Transporte GCBA y probar credenciales/endpoints disponibles | P0 | S | 1 | **Pendiente.** Confirmar alta, autenticación, respuestas reales y límites; la documentación por sí sola no prueba disponibilidad. |
-| Datos | Descargar GTFS-Frequency vigente y verificar cobertura de Villa Martelli | P0 | M | 1 | **Pendiente.** Validar ZIP, licencia, fecha, rutas y cobertura espacial; no convertir frecuencias en horarios exactos. |
-| Datos | Obtener GTFS tradicional vigente y validar calendario de servicios | P0 | M | 1 | **Pendiente.** Comprobar disponibilidad real, `calendar`, `calendar_dates`, `frequencies` y fechas de vigencia. |
-| Datos | Revisar KML nacional AMBA y cruzar geometrías con Laprida | P1 | M | 1 | **En curso.** Recurso y licencia identificados; descarga/inspección local todavía pendiente. |
-| Datos | Conseguir catálogo oficial de paradas que incluya Vicente López | P0 | M | 1 | **Pendiente.** BA Data “Colectivos: paradas” no está validado para Villa Martelli; pedir datos a autoridad competente si no aparece feed. |
-| Datos | Verificar qué líneas tienen GPS en vivo y medir frescura | P0 | M | 1 | **Pendiente.** Probar por línea, sentido y ventana temporal; 67/161 son candidatas de recorrido, no cobertura GPS confirmada. |
-| Datos | Delimitar geometría completa de Laprida y filtrar paradas candidatas | P0 | M | 1 | **En curso.** Hay candidatos de escritorio; falta cruce reproducible con catálogo/GTFS geográfico válido. |
+| Fundación | Recuperar SQL original de las dos primeras migraciones y reconciliar historial local/remoto | P0 | M | 1 | **Bloqueado por entorno.** Supabase remoto confirma tres migraciones aplicadas (`20261128000835`, `20261128000916`, `20261128005839`); no están los dos SQL originales en el repo y esta sesión no dispone de Supabase CLI + Docker. No reconstruir por suposición. |
+| Datos | Registrarse en API Transporte GCBA y probar credenciales/endpoints disponibles | P0 | S | 1 | **Bloqueado / cobertura no pertinente.** Swagger documenta feeds y posiciones, pero el servicio se describe para CABA; no hay credencial ni evidencia de cobertura Villa Martelli. No etiquetar GPS como vivo. |
+| Datos | Descargar GTFS-Frequency vigente y verificar cobertura de Villa Martelli | P0 | M | 1 | **Bloqueado por cobertura/descarga.** Ficha actualizada 25-11-2026, ZIP y licencia CC-BY-2.5-AR; descripción delimita CABA. El ZIP no fue inspeccionado y no hay evidencia de cobertura de Laprida. |
+| Datos | Obtener GTFS tradicional vigente y validar calendario de servicios | P0 | M | 1 | **Bloqueado por fuente.** La ficha oficial mantiene aviso de suspensión de GTFS/API para revisión y corrección; no tratar el enlace ZIP como feed operativo. |
+| Datos | Revisar KML nacional AMBA y cruzar geometrías con Laprida | P1 | M | 1 | **Bloqueado por descarga.** Licencia CC-BY 4.0 y dataset actualizado 12-04-2023; el navegador rechazó MIME KML y la descarga local no pudo resolverse. No se inspeccionó geometría. |
+| Datos | Conseguir catálogo oficial de paradas que incluya Vicente López | P0 | M | 1 | **En curso — hallazgo histórico.** Se encontró padrón municipal de Vicente López con vistas 67/161, pero el conjunto es de 2018/2019 y la exportación requiere acceso/API. Pedir archivo actualizado; aún no es fuente de producción. |
+| Datos | Verificar qué líneas tienen GPS en vivo y medir frescura | P0 | M | 1 | **Bloqueado por proveedor/credenciales.** Endpoints documentados para CABA; no se consiguió una respuesta de posiciones para 67/161 ni medición de frescura. “En vivo” permanece deshabilitado. |
+| Datos | Delimitar geometría completa de Laprida y filtrar paradas candidatas | P0 | M | 1 | **En curso — sin geometría validada.** Se mantienen candidatos documentales; no se pudo inspeccionar KML ni descargar el padrón municipal. No se calculan coordenadas ni se crean stops. |
 | Datos | Verificar físicamente cada parada, coordenadas, poste/refugio, sentido y líneas | P0 | L | 2 | **Pendiente.** Inventario documental no equivale a inventario de instalación. Mantener separados puntos opuestos y paradas cercanas. |
 | Datos | Solicitar al municipio/autoridad el padrón oficial de paradas y condiciones de señalética | P0 | M | 2 | **Pendiente / externo.** No instalar sin permiso. |
 | Plataforma | Completar modelo GTFS: calendario, excepciones, frecuencias, shapes y metadatos | P0 | M | 2 | **Pendiente.** El esquema actual no representa todavía todas esas entidades; definir migración antes de importar feed real. |
@@ -84,7 +111,7 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Cloudflare | Configurar build reproducible y validar con dry-run | P0 | M | 4 | **Pendiente.** Solo después de que exista app y se confirme el destino correcto; sin publicar producción. |
 | Seguridad | Pruebas automatizadas de RLS, grants y separación de datos por rol | P0 | M | 5 | **Pendiente.** Incluir casos positivos y negativos por rol y regresión tras migraciones. |
 | Seguridad | Revisión de privacidad, retención, hash rotativo y minimización | P0 | M | 5 | **Pendiente.** Especificación implementada y comprobable en código; sin IP/ubicación continua. |
-| Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / externo.** No inventar datos; al ser el responsable del proyecto menor, debe intervenir el adulto/entidad legalmente correspondiente. |
+| Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / requiere decisión de adulto responsable.** No se inventan identidad, domicilio, CUIT ni contacto legal. |
 | Legal | Revisar términos, privacidad, aviso de reportes y tratamiento de datos con profesional | P0 | M | 5 | **Pendiente / externo.** Redactar según comportamiento real de la app y revisar con abogado/gestoría antes de publicar. |
 | Legal | Obtener autorización/convenio para señalética y definir responsabilidades | P0 | M | 2 | **Pendiente / externo.** Acordar quién instala, mantiene, retira y responde por daños. |
 | Sponsors | Validar disposición de pago con 5–6 comercios cercanos | P1 | S | 2 | **Pendiente.** Validar precio/beneficio real antes de fijar tarifas; precios del PRD son hipótesis. |
