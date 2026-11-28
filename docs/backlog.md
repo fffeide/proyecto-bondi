@@ -115,6 +115,7 @@ No copiar datos de perfiles, repositorios, cuentas o conversaciones como si fuer
 | TECH-06 | Implementar importador GTFS server-side | ZIP seguro, validación de esquema/relaciones/calendario, checksum, import versionado y publicación transaccional | Pendiente |
 | TECH-07 | Pruebas de seguridad y calidad | Tests de RLS, permisos, importador, reportes, abuso, privacidad y regresiones | Pendiente |
 | TECH-08 | Entornos y despliegue controlado | Separar desarrollo/preview/producción; secretos fuera del repo; despliegue solo tras autorización | Pendiente |
+| TECH-09 | Corregir destino y comando de despliegue Cloudflare | Confirmar repositorio de frontend/Worker; definir comando según el tipo real de proyecto (Pages, Worker o Worker con assets); build reproducible y dry-run satisfactorio | Bloqueado: el repo actual solo contiene documentación, esquema Supabase y tipos; no contiene app, package.json ni wrangler config |
 
 ## Orden de ejecución propuesto
 
@@ -139,3 +140,4 @@ No copiar datos de perfiles, repositorios, cuentas o conversaciones como si fuer
 ## Registro de cambios del backlog
 
 - 2026-11-27: consolidado el alcance completo de Laprida, regla de QR único por parada física, investigación de líneas/fuentes, preparación de datos y seguridad, y los 20 requisitos de auditoría web (separados en WEB-01 a WEB-21 porque HTTPS, cookies, analítica y accesibilidad requieren tareas técnicas distinguibles).
+- 2026-11-28: agregado TECH-09 tras revisar el log de Cloudflare. El comando `npx wrangler deploy` falla porque no encuentra una carpeta de assets estáticos; la inspección del repo `fffeide/proyecto-bondi` confirma que la raíz solo contiene documentación, Supabase y tipos, sin frontend, `package.json` ni configuración Wrangler. No se modifica configuración ni se reintenta el deploy hasta identificar el repositorio/app y el tipo de proyecto Cloudflare.
