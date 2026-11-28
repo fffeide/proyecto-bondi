@@ -19,7 +19,7 @@ Fecha de verificación: 2026-11-28
 ## Rediseño Ya Viene — 2026-11-28
 
 - Se integró el frontend mobile-first en `src/index.js` y se desplegó una nueva versión del Worker.
-- Versión activa anterior: `2824febc-1326-4fa1-a181-39b78fb4809e`. Sustituida el 2026-11-28 por la versión `e157e213-e08c-42ed-9bd8-31914ce6e35d`, deployment `50be8b92-d235-4ca2-9f6f-003c51394866`, 100% del tráfico.
+- Versión activa anterior: `2824febc-1326-4fa1-a181-39b78fb4809e`. Sustituida el 2026-11-28 por la versión `a80b2776-668e-4250-8467-23ddd085178c`, deployment `cef1a1a4-9c10-468e-8d36-53eb6feadaa8`, 100% del tráfico.
 - La interfaz no consulta APIs externas, no carga Google Fonts/Maps, no solicita geolocalización y no usa analítica.
 - Se eliminaron los datos operativos simulados, ETA decreciente, rutas/destinos ficticios, promociones, descuentos y autenticación de demostración.
 - Se mantienen 67 y 161 como líneas candidatas, no confirmadas para una parada física concreta. No hay horarios ni GPS validados.
@@ -74,3 +74,6 @@ El usuario pidió expresamente que el asistente construya la web y publique el d
 
 
 - 2026-11-28: rediseño de Ya Viene integrado y desplegado. Nueva versión `e157e213-e08c-42ed-9bd8-31914ce6e35d` (deployment `50be8b92-d235-4ca2-9f6f-003c51394866`). Home mapa-first con buscador y panel inferior; ejemplos rotulados como datos de muestra. Sin Google Maps/Fonts, APIs de terceros, geolocalización ni analítica. Login visual presente, autenticación real aún no conectada. La preview no se verificó visualmente desde esta sesión.
+
+
+- 2026-11-28: versión 20 `a80b2776-668e-4250-8467-23ddd085178c` desplegada al 100%, deployment `cef1a1a4-9c10-468e-8d36-53eb6feadaa8`. Incluye detalle de parada ilustrativo y resultados de búsqueda activables.
