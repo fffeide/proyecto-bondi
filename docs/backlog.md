@@ -288,3 +288,38 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 5. La ubicación se solicita por acción del usuario y no se persiste ni se transmite salvo consentimiento y necesidad documentada.
 
 - 2026-11-28: preview actualizada con modo oscuro, acentos de color, animaciones reducidas/respetuosas, botón de ubicación bajo permiso explícito, slot de sponsors sin anuncios ficticios y proxy Supabase Email OTP con cookie HttpOnly. Login requiere configurar SMTP y probar envío real; paradas cercanas/ETA siguen bloqueadas por falta de datos GTFS/paradas verificados. Deploy Worker versión `e352d834-9f0c-48a2-bee7-c82445ce1e6f`, 100%.
+
+
+## Iteración de demostración: colectivos, ubicación, sponsors y cuentas — 2026-11-28
+
+### Implementado en preview
+- Se incorporó un módulo visual de **colectivos de prueba** con líneas 67 y 161, tiempos de ejemplo y botón para avanzar por estados: 4 min → 2 min → 1 min → «Ahora». Al acercarse, la tarjeta y el tiempo cambian a amarillo, pulsan y muestran «¡Está por llegar!». Es una simulación manual, no un contador real ni seguimiento GPS.
+- Se añadió una tarjeta de **parada más cercana en modo demo**, con distancia ficticia de 180 m y botón para activar esa ubicación simulada.
+- Se mantiene el permiso de geolocalización real bajo acción explícita. La coordenada se muestra localmente y no se transmite ni persiste. Como el inventario aún no tiene coordenadas verificadas, la app no calcula ni afirma cuál es la parada real más cercana.
+- Se añadió una tarjeta de **sponsor/beneficio de prueba** con cupón DEMO10 y detalle desplegable. El comercio, el descuento y el cupón son ficticios; no se pueden canjear. No se presenta como sponsor contratado ni se insertan registros falsos en las tablas.
+- Se corrigió un error de JavaScript que declaraba app dos veces y rompía todo el script de la interfaz.
+- Se corrigieron las expresiones regulares de correo y OTP de seis dígitos; se validaron localmente con casos válidos e inválidos.
+- Supabase Auth mantiene el flujo Email OTP proxied por el Worker. Ahora guarda access token y refresh token en cookies HttpOnly/Secure/SameSite=Strict, renueva la sesión al consultar /api/auth/me y revoca la sesión en Supabase al cerrar sesión. La publishable key es la única clave usada; no se utiliza service_role.
+
+### No confundir con producción
+- Los minutos 4/2/1/Ahora son exclusivamente datos de demo y avanzan al tocar el botón.
+- La distancia 180 m y la parada de demo no corresponden a un relevamiento ni a una coordenada real.
+- El beneficio DEMO10 no tiene comercio real detrás ni es canjeable.
+- El envío de correo OTP, la plantilla de seis dígitos y la entrega a direcciones externas aún requieren prueba real; no se afirmó que el SMTP esté operativo.
+- No hay todavía cuentas de sponsor ni campañas reales. Las tablas sensibles continúan cerradas por RLS; no se añadieron permisos públicos ni datos de prueba a la base.
+- No se añadieron APIs externas, mapas de terceros, analítica ni transmisión de ubicación.
+
+### Verificación y despliegue
+- El script de interfaz y el módulo Worker pasaron validación de sintaxis local dentro del flujo de edición.
+- Las validaciones de correo y OTP se probaron con entradas válidas e inválidas.
+- GitHub main: commit b78a71ddbe554506dcac1ea57e6601cda2375354.
+- Cloudflare Worker proyecto-bondi: versión 28, 0d01b0c8-b607-4621-8862-061a84d21cbb, deployment d658f83a-f9eb-4f28-b76d-e1a9e951aee0, 100% del tráfico.
+- No se pudo hacer comprobación HTTP/visual desde el entorno de herramientas (el acceso de prueba al dominio workers.dev está bloqueado). La preview debe revisarse desde el navegador del usuario.
+- Auto-deploy GitHub → Cloudflare sigue sin estar demostrado; el Worker se actualizó por API.
+
+### Próximos P0/P1
+1. Probar envío y verificación OTP con una dirección de correo externa autorizada y confirmar SMTP/plantilla/expiración.
+2. Diseñar onboarding y roles de sponsor con RLS por organización; nunca exponer tablas privadas a anon.
+3. Obtener GTFS vigente, inventario físico y coordenadas de paradas del corredor; solo entonces calcular parada real más cercana.
+4. Conectar estimaciones a GTFS/GPS confiable y publicar procedencia, frescura y calidad; conservar el modo demo separado.
+5. Crear campañas y cupones reales solo después de contar con comercios, acuerdos, vigencia y reglas de canje.
