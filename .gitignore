@@ -1,0 +1,12 @@
+# Supabase local development
+.supabase/
+supabase/.temp/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
