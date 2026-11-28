@@ -73,3 +73,12 @@ Consulta directa posterior a la investigación:
 - Security Advisor: 7 avisos INFO `rls_enabled_no_policy` en `coupon`, `municipality`, `observed_headway`, `report`, `scan_event`, `sponsor` y `sponsorship`. Se mantienen cerradas intencionalmente hasta diseñar las políticas por rol; no se deben abrir por resolver el aviso superficialmente.
 - Performance Advisor: 17 índices aparecen como no usados. Como el esquema todavía no tiene datos ni carga real, no se eliminan: la falta de uso en esta etapa no demuestra que sobren.
 - No se ejecutó DDL, no se alteraron grants ni políticas.
+
+
+## Aclaración de estado — credencial API Transporte GCBA (2026-11-28)
+
+El usuario confirma que ya completó la solicitud de acceso a API Transporte, pero no recibió por correo el token prometido. El formulario oficial incluye la opción «Recuperar token» y BA Data publica el contacto `apitransporte@buenosaires.gob.ar`. La tarea pasa a ser recuperar/reclamar esa credencial, no iniciar el alta desde cero.
+
+Una vez recibido el token, la prueba debe comprobar como mínimo: respuesta válida de endpoints, timestamp/frescura, cobertura geográfica de Villa Martelli y presencia de las líneas candidatas 67/161. La documentación GCBA describe colectivos de CABA y advierte posibles datos desactualizados; por eso el token no equivale a cobertura confirmada. No activar datos «En vivo» hasta superar esa prueba.
+
+Referencia separada: la resolución AAIP de 01-10-2025 registra que Nación Servicios declaró no contar con una API pública de consumo general para posiciones de colectivos AMBA. No confundir esa API nacional con API Transporte GCBA.
