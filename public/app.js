@@ -19,7 +19,7 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   };
-  var state = { tab: 'home', stops: [], theme: 'dark', loading: false };
+  var state = { tab: 'home', stops: [], theme: 'dark', loading: false, message: '' };
   try {
     var savedTheme = localStorage.getItem('bondi-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
@@ -67,7 +67,7 @@
     if (!state.stops.length) {
       container.innerHTML = emptyState(
         'Todavía no hay paradas verificadas',
-        message || 'Estamos esperando el catálogo oficial del corredor. No mostramos líneas ni ubicaciones inventadas.'
+        message || state.message || 'Estamos esperando el catálogo oficial del corredor. No mostramos líneas ni ubicaciones inventadas.'
       );
       return;
     }
@@ -83,6 +83,7 @@
 
   async function loadStops(query) {
     state.loading = true;
+    state.message = '';
     renderStops();
     try {
       var url = '/api/stops';
@@ -91,17 +92,20 @@
       var payload = await response.json().catch(function () { return {}; });
       if (!response.ok || payload.available === false) {
         state.stops = [];
-        renderStops(payload.message || 'El catálogo de paradas verificadas todavía no está disponible.');
+        state.message = payload.message || 'El catálogo de paradas verificadas todavía no está disponible.';
+        renderStops();
         return;
       }
       state.stops = Array.isArray(payload.stops) ? payload.stops : [];
-      renderStops(payload.message);
+      state.message = payload.message || '';
+      renderStops();
     } catch (_) {
       state.stops = [];
-      renderStops('No se pudo conectar con el servicio. Probá de nuevo más tarde.');
+      state.message = 'No se pudo conectar con el servicio. Probá de nuevo más tarde.';
+      renderStops();
     } finally {
       state.loading = false;
-      if (!state.stops.length) renderStops();
+      renderStops();
     }
   }
 
