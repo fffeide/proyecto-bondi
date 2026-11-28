@@ -323,3 +323,12 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 3. Obtener GTFS vigente, inventario físico y coordenadas de paradas del corredor; solo entonces calcular parada real más cercana.
 4. Conectar estimaciones a GTFS/GPS confiable y publicar procedencia, frescura y calidad; conservar el modo demo separado.
 5. Crear campañas y cupones reales solo después de contar con comercios, acuerdos, vigencia y reglas de canje.
+
+
+## Reversión solicitada — 2026-11-28
+- El usuario rechazó la iteración de UI versión 28 por mala experiencia: ubicación sin función útil, registros/login no funcionales y componentes de demo que no cumplían el pedido.
+- Se revirtió el Worker al artefacto anterior versión 20: a80b2776-668e-4250-8467-23ddd085178c, deployment de rollback ccbdbc58-76e3-4163-b95b-f0e69eef3c14 (100%).
+- Se restauró src/index.js en main al contenido del commit previo 5d6b07557c9648951c0e1d6658209c6b4f58fd5e; nuevo commit de reversión 2bb59c87af93d2db17b40bf066f41973042006a9.
+- No considerar terminados ni reutilizar los módulos de demo, el cupón DEMO10 ni el flujo de auth añadido en la iteración rechazada. La base de Supabase y sus migraciones no se modificaron en esta reversión.
+- Próxima iteración: primero diagnosticar por qué los registros/login fallan y probar el flujo completo; después implementar geolocalización útil (permiso, lectura de coordenadas, cálculo de distancia contra paradas verificadas, manejo de permisos/errores y privacidad). No simular distancias ni tiempos salvo que el usuario pida explícitamente una demo.
+- Sponsors/beneficios requieren un modelo de cuentas, permisos, campañas y canje probado de extremo a extremo; no mostrar cupones ficticios como si fueran utilizables.
