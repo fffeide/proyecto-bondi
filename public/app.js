@@ -49,7 +49,7 @@ function useLocation(){
   if(pos.coords.accuracy>1000){showSheet('<h2>Ubicación aproximada</h2><p>La precisión del GPS es de aproximadamente '+Math.round(pos.coords.accuracy)+' metros. Podés volver a intentarlo en un lugar más despejado.</p>');return}
   try{
    var stops=await getStops('');
-   var valid=stops.filter(function(s){return Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lon))&&Math.abs(Number(s.lat))<=90&&Math.abs(Number(s.lon))<=180});
+   var valid=stops.filter(function(s){return s.lat!==null&&s.lat!==undefined&&s.lat!==''&&s.lon!==null&&s.lon!==undefined&&s.lon!==''&&Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lon))&&Math.abs(Number(s.lat))<=90&&Math.abs(Number(s.lon))<=180});
    if(!valid.length){showSheet('<h2>Ubicación obtenida</h2><p>El navegador compartió tu posición únicamente con esta página y no la enviamos al servidor. Todavía no hay paradas verificadas con coordenadas para calcular cuál queda más cerca.</p>');return}
    var here={lat:pos.coords.latitude,lon:pos.coords.longitude};
    valid.sort(function(a,b){return haversine(here,{lat:+a.lat,lon:+a.lon})-haversine(here,{lat:+b.lat,lon:+b.lon})});
