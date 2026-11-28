@@ -223,8 +223,24 @@ alter table public.coupon enable row level security;
 alter table public.profile enable row level security;
 alter table public.membership enable row level security;
 
+-- Current least-privilege grants (updated 2026-11-28 by migration
+-- 20261128005839_least_privilege_data_api_grants).
+revoke all privileges on all tables in schema public from anon, authenticated;
+revoke all privileges on all sequences in schema public from anon, authenticated;
+revoke execute on all functions in schema public from public, anon, authenticated;
 grant select on public.gtfs_import, public.route, public.stop, public.trip, public.stop_time, public.sign to anon, authenticated;
-grant select on public.profile, public.membership to authenticated;
+grant select, update on public.profile to authenticated;
+grant select on public.membership to authenticated;
+
+-- Default privileges for objects created by postgres in public.
+alter default privileges for role postgres in schema public
+  revoke all on tables from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke usage, select on sequences from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke execute on functions from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke execute on functions from public;
 
 create policy "Public can read published GTFS imports"
   on public.gtfs_import for select to anon, authenticated
