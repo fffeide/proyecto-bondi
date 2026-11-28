@@ -34,7 +34,10 @@
 - `docs/data-requests.md`: borradores de solicitudes al municipio y a Nación; no enviados.
 - `docs/data-sources.md`: fuentes oficiales y estado de validación.
 - `docs/gtfs-importer.md`: contrato del importador.
-- `docs/cloudflare-deployment.md`: estado real de Cloudflare y criterios para publicar la primera preview.
+- `docs/cloudflare-deployment.md`: estado y criterios de despliegue en Cloudflare.
+- `src/index.js`: primera web responsive de preview, sin datos de transporte inventados.
+- `wrangler.jsonc`: configuración de Cloudflare Workers.
+- `package.json`: comandos de desarrollo y despliegue.
 
 ## Seguridad y privacidad
 
@@ -46,4 +49,4 @@
 
 ## Estado
 
-Base inicial creada. Todavía no es un sistema listo para producción: faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS, pruebas automatizadas y la app web. El Worker de Cloudflare es por ahora un placeholder; la primera preview queda pendiente de integrar el frontend real. El primer trabajo operativo es cerrar el inventario de paradas de Laprida y validar las fuentes reales de recorridos, horarios y posiciones.
+Base inicial creada. Ya existe una primera aplicación web de preview en `src/index.js`, servida por el Worker `proyecto-bondi`. No es un servicio operativo ni publica horarios o ubicaciones no verificados. Todavía faltan las políticas RLS por rol, funciones seguras de ingesta, importador GTFS y pruebas automatizadas. El primer trabajo operativo es cerrar el inventario de paradas de Laprida y validar las fuentes reales de recorridos, horarios y posiciones.
