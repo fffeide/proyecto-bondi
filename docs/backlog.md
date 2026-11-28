@@ -332,3 +332,15 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - No considerar terminados ni reutilizar los módulos de demo, el cupón DEMO10 ni el flujo de auth añadido en la iteración rechazada. La base de Supabase y sus migraciones no se modificaron en esta reversión.
 - Próxima iteración: primero diagnosticar por qué los registros/login fallan y probar el flujo completo; después implementar geolocalización útil (permiso, lectura de coordenadas, cálculo de distancia contra paradas verificadas, manejo de permisos/errores y privacidad). No simular distancias ni tiempos salvo que el usuario pida explícitamente una demo.
 - Sponsors/beneficios requieren un modelo de cuentas, permisos, campañas y canje probado de extremo a extremo; no mostrar cupones ficticios como si fueran utilizables.
+
+
+## Estado verificado del frontend Bondi nuevo — 2026-11-28
+
+- El diseño entregado por el usuario vive en el repositorio separado `fffeide/bondi-frontend`. Se importó como referencia en `fffeide/proyecto-bondi`, rama `integration/bondi-frontend-v1`; la rama está 25 commits por delante de `main` y no está fusionada.
+- La primera auditoría encontró que el JavaScript servido era una copia exacta del prototipo y conservaba datos falsos (líneas/ETA, comercios, cupones, ranking, puntos, login simulado y temporizadores), pese a que la documentación decía que ya se habían quitado.
+- Corrección aplicada solo en la rama de integración: nuevo adaptador de interfaz sin simulaciones; búsqueda contra `GET /api/stops?q=...`; estados vacíos para beneficios, actividad y cuenta; mapa marcado como no disponible; sin solicitud de geolocalización; fuentes remotas eliminadas y CSP/Permissions-Policy ajustadas para no permitir geolocalización ni Google Fonts.
+- Validación estática y parseo sintáctico del JS/Worker/checker: correctos. El comando `npm run check:frontend` todavía no fue ejecutado en un entorno Node; falta prueba de navegador, responsive 375 px y flujos de extremo a extremo.
+- El Worker `proyecto-bondi` sigue sirviendo la versión anterior Ya Viene. Cloudflare informa como despliegue activo la versión 33 (`7ebd135a-1b92-4cd6-9887-e3bcb307a665`, 100%); el source map confirma el HTML anterior y el Worker no contiene los assets del frontend nuevo. No se desplegó la rama de integración.
+- Supabase y sus migraciones no se modificaron durante esta corrección.
+
+**Siguiente secuencia:** ejecutar `npm run check:frontend` en Node; levantar `wrangler dev` con la configuración de esta rama; revisar visualmente la interfaz original en móvil/desktop; verificar que no reaparezcan mocks y que los estados 503 sean claros; recién después preparar PR hacia `main`. No fusionar ni desplegar sin autorización explícita.
