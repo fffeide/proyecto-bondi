@@ -25,7 +25,9 @@ assert.doesNotMatch(app, /eta\s*:\s*210|Constitución|Plaza Italia/);
 assert.doesNotMatch(app, /POLO10|ROSA2X1|DEMO10|Helados Polo|Doña Rosa/);
 assert.doesNotMatch(app, /Lucía M\.|Tomás R\.|Continuar con Google|Código verificado/);
 assert.doesNotMatch(app, /setInterval|Math\.random/);
-assert.match(worker, /catalog_not_published/);
+assert.match(worker, /published_catalog_only/);
+assert.match(worker, /SUPABASE_PUBLISHABLE_KEY/);
+assert.match(worker, /rest\\/v1\\/stop/);
 assert.match(worker, /geolocation=\(\)/);
 assert.doesNotMatch(worker, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 
