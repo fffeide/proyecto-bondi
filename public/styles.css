@@ -113,3 +113,11 @@ h1.big{font-size:42px;letter-spacing:-.035em;margin:26px 0 22px;line-height:1}
 .search .btn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
 .loc{color:var(--mute)}
 .pl.in{font:700 18px "DM Sans",system-ui,sans-serif}
+
+/* Responsive safeguards verified at 390px. */
+html,body{width:100%;overflow-x:hidden}
+#app{width:100%;overflow-x:clip}
+.screen{min-width:0}
+.search{width:100%;min-width:0}
+.search input{width:0;min-width:0}
+.search .btn{flex:0 0 auto;white-space:nowrap}
