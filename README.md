@@ -31,6 +31,7 @@
 - `docs/pilot-laprida.md`: delimitación geográfica y primer inventario de líneas/paradas, con nivel de evidencia.
 - `docs/backlog.md`: backlog maestro que consolida auditoría web (20 requisitos), relevamiento de Laprida, fuentes de datos, seguridad y tareas pendientes.
 - `docs/sprint-1-report.md`: cierre verificable del Sprint 1, hallazgos y bloqueos.
+- `docs/data-requests.md`: borradores de solicitudes al municipio y a Nación; no enviados.
 - `docs/data-sources.md`: fuentes oficiales y estado de validación.
 - `docs/gtfs-importer.md`: contrato del importador.
 
