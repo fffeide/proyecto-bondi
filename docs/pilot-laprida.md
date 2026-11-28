@@ -33,6 +33,15 @@ La misma fuente lista ubicaciones del sentido hacia Villa Martelli, pero la extr
 
 Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada por 67 y 161, con referencia a Laprida y Brasil como parada cercana. Es evidencia auxiliar, no fuente maestra.
 
+## Evidencia municipal complementaria (2026-11-27)
+
+El Municipio de Vicente López publica listados de **Puntos Seguros** de Villa Martelli que incluyen varias esquinas de Laprida: Humaitá, Estados Unidos, William C. Morris, Padre Vanini, Constituyentes y Balcarce. También menciona Laprida entre Mitre y Bolivia en una comunicación sobre renovación de veredas. Esto sirve para corroborar nomenclatura y tramos/localización del corredor, **pero no es un inventario de paradas de colectivo** y no debe usarse para asignar líneas ni crear registros de parada.
+
+- Puntos Seguros municipal (PDF): https://www.vicentelopez.gov.ar/contenido/archivos/2024-05-27-928-archivo.pdf
+- Comunicación municipal sobre obras en Laprida entre Mitre y Bolivia: https://www.vicentelopez.gov.ar/gestion/renovacion-de-veredas-por-av-maipu
+
+La búsqueda de fuentes públicas no encontró hasta ahora un padrón municipal abierto de paradas de colectivos con coordenadas y líneas para Villa Martelli. La brecha sigue abierta; pedir ese dato a la autoridad local/provincial/nacional será necesario si no aparece un feed oficial alternativo.
+
 ## Fuentes y nivel de confianza
 
 1. **Argentina.gob.ar / CNRT — línea 67 (fuente oficial de recorrido, anexo 2014):** https://www.argentina.gob.ar/sites/default/files/067.pdf  
@@ -94,6 +103,10 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 7. **Ministerio de Transporte — ficha del recurso KML:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba/archivo/434c8107-b3ae-46cc-919e-a98b603c1ced (confirma formato y metadatos).
 8. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas. La descripción general dice AMBA, pero las descripciones de los recursos dicen Ciudad de Buenos Aires. No asumir cobertura de Villa Martelli hasta descargar y comprobar coordenadas.
 9. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602 (horarios de 67 y 161; última actualización visible 10-11-2026).
+10. **Moovit — Laprida y French:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_French-Buenos_Aires-site_212524893-1602 (distingue Laprida y French, con 110/161, de French y Laprida, con 67; confirma que no deben fusionarse).
+11. **Argentina.gob.ar — línea 67, cuadro tarifario 2023:** https://www.argentina.gob.ar/sites/default/files/cnrt/L067.pdf (referencia histórica de secciones tarifarias; no contiene el inventario de paradas sobre Laprida).
+12. **Municipio de Vicente López — Puntos Seguros:** https://www.vicentelopez.gov.ar/contenido/archivos/2024-05-27-928-archivo.pdf (confirma varias esquinas del corredor como ubicaciones municipales, pero son puntos seguros, no paradas de colectivo).
+13. **Municipio de Vicente López — renovación de veredas:** https://www.vicentelopez.gov.ar/gestion/renovacion-de-veredas-por-av-maipu (menciona obras previas en Laprida entre Mitre y Bolivia; referencia geográfica, no de transporte).
 10. **Cualbondi — Laprida y Franklin:** https://cualbondi.com/ar/parada/2000782/ (asocia 67 y 161 a la parada; aclara que 110 pasa cerca pero no se detiene allí).
 11. **Cualbondi — Laprida y Perú:** https://cualbondi.com/ar/parada/2000790/ (asocia 67 y 161; además identifica Laprida y Paraguay a unos 200 m como otra parada).
 12. **Cualbondi — French y Laprida:** https://cualbondi.com/ar/parada/2002389/ (ficha individual con línea 67 y referencias cercanas a puntos Laprida y French con líneas 110 y 161; refuerza que deben tratarse como puntos diferenciados por sentido).
@@ -107,8 +120,9 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 - [x] Línea 67 identificada en fuente oficial de recorrido.
 - [x] Línea 161 identificada en itinerario reproducido como CNRT y fuentes secundarias.
 - [x] Detectada limitación de cobertura del catálogo de paradas de BA Data (no asumir que incluye Villa Martelli).
+- [x] Incorporada evidencia municipal de puntos de referencia sobre Laprida, correctamente separada de paradas de colectivo.
 - [ ] Descargar y revisar localmente el KML nacional de recorridos AMBA (el portal confirma el recurso, pero la descarga no se pudo inspeccionar en esta sesión).
-- [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López.
+- [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López (no localizado en las fuentes públicas consultadas; solicitarlo a la autoridad competente).
 - [ ] Validar GTFS vigente y calendario de servicios.
 - [ ] Confirmar en calle y con fuente maestra cada punto candidato, línea y sentido del corredor.
 - [x] Ampliar candidatos de escritorio con Laprida y Franklin, Laprida y Paraguay y los dos puntos de French/Laprida (Cualbondi; evidencia secundaria, pendiente de verificación).
