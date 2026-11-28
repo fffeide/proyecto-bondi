@@ -247,3 +247,12 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: reemplazada la home de Ya Viene por una arquitectura mobile-first inspirada en apps de movilidad: mapa ilustrativo a pantalla completa, buscador principal superpuesto, accesos rápidos y bottom sheet expandible con resultados de muestra claramente etiquetados. Navegación Inicio/Guardados/Cuenta funcional; la autenticación real sigue pendiente y no se simula. Paleta nueva blanco/gris/negro con amarillo solo como acento. No se añaden mapas externos, Google, geolocalización ni analítica.
+
+
+## Continuación UX y autenticación — 2026-11-28
+
+- Home reestructurada con patrón map-first: mapa de fondo, buscador principal, accesos rápidos, panel inferior expandible y navegación Inicio/Guardados/Cuenta. Paleta neutra blanco/gris/negro con amarillo de acento.
+- Ejemplos de interfaz presentes, identificados expresamente como datos de muestra; no representan paradas, recorridos ni horarios operativos confirmados.
+- Pendiente de producto: detalle de parada conectado a inventario validado y resultados de búsqueda sobre datos reales; hoy la búsqueda solo filtra el conjunto ilustrativo local.
+- Autenticación: UI de cuenta existe, pero no se conectó a Supabase Auth. Cloudflare Worker actualmente no tiene bindings configurados. Supabase Email OTP requiere configuración de entrega de correo para producción; el SMTP compartido de Supabase solo entrega a direcciones autorizadas del equipo y tiene límites bajos. Antes de habilitar login real, revisar SMTP/Resend, URL de sitio y redirect allowlist, plantillas OTP, rate limits y flujo de sesión. No exponer service_role ni credenciales SMTP al navegador. Mantener la petición de autenticación proxied server-side si se decide que Supabase no reciba IPs de visitantes.
+- Referencias técnicas verificadas: Supabase Passwordless Email OTP y SMTP docs (28-11-2026). No se modificó la configuración de Auth ni se enviaron correos.
