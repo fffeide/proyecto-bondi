@@ -72,6 +72,7 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 | Laprida y Perú | 67 y 161 | Moovit lista esta intersección como parada y asocia las dos líneas al punto. Falta verificación de calle. |
 | Laprida y Berutti | 161 y 110 | Moovit publica horarios de sábado para ambas líneas en esta parada. Es una pista nueva: no descartar la 110 sin comprobar físicamente si el punto de ascenso está sobre Laprida y dentro del corredor. |
 | Laprida y Colombia | Sin línea asignada con suficiente precisión en el resultado consultado | Moovit la lista como parada próxima a Villa Martelli; falta obtener ficha individual y líneas asociadas. |
+| Laprida y Ameghino | 67 y 161 | Moovit publica una ficha individual de la parada con horarios de ambas líneas; última actualización visible 10-11-2026. La 110 aparece solo entre líneas que pasan cerca, no como servicio listado en esa tabla de horarios. |
 
 ### Líneas: actualización de confianza
 
@@ -89,6 +90,7 @@ Esta pasada agrega referencias más concretas por intersección. Son **candidata
 6. **Ministerio de Transporte — KML de recorridos AMBA:** https://datos.transporte.gob.ar/dataset/d67bd5a0-bd6e-4b02-a7ba-a9dd329b0d5e/resource/434c8107-b3ae-46cc-919e-a98b603c1ced/download/lineas_jn_rmba_cnrt.kml. El portal confirma formato KML y fecha de último cambio del recurso 15-06-2022; el dataset registra actualización 12-04-2023. La descarga directa no pudo procesarse en esta sesión, así que el KML todavía no fue inspeccionado.
 7. **Ministerio de Transporte — ficha del recurso KML:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba/archivo/434c8107-b3ae-46cc-919e-a98b603c1ced (confirma formato y metadatos).
 8. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas. La descripción general dice AMBA, pero las descripciones de los recursos dicen Ciudad de Buenos Aires. No asumir cobertura de Villa Martelli hasta descargar y comprobar coordenadas.
+9. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602 (horarios de 67 y 161; última actualización visible 10-11-2026).
 
 ## Registro de estado
 
