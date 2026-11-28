@@ -50,3 +50,14 @@ No se asignan coordenadas, no se crean registros `stop` ni se habilitan horarios
 ## Siguiente criterio de aceptación
 
 El Sprint 1 podrá cerrarse cuando exista un feed vigente y utilizable para Villa Martelli o una respuesta oficial que confirme que no existe, el padrón actual de paradas pueda cruzarse con Laprida, se mida GPS por línea o se documente formalmente su ausencia, y se recupere/reconcilie el historial local de migraciones.
+
+
+## Investigación adicional — SIGO y canales de solicitud (2026-11-28)
+
+Se incorporó la Resolución 42/2026, publicada el 08-07-2026: https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto. Aprueba SIGO como evolución del sistema de gestión de flota RMBA; reconoce datos oficiales, establece flujo GTFS y asigna la administración de datos y aprobación de accesos a la Dirección Nacional de Implementación y Seguimiento del SUBE.
+
+El Anexo I restringe usuarios del sistema: prestadoras habilitadas con equipamiento SUBE, organismos públicos, Nación Servicios y otros usuarios autorizados expresamente. Por eso Proyecto Bondi no debe asumir acceso directo a SIGO ni solicitar credenciales sin cumplir requisitos. Anexo: https://www.argentina.gob.ar/sites/default/files/infoleg/res42-1-427529.pdf.
+
+Canal RAIP del Ministerio de Economía: https://www.argentina.gob.ar/economia/transparencia/pedirinformacion — TAD, correo ciudadano@mecon.gob.ar o presencial; plazo informado 15 días hábiles con posible prórroga de otros 15. Portal municipal: https://vicentelopez.opendata.junar.com/home — contacto datos.abiertos@vicentelopez.gov.ar.
+
+Se creó docs/data-requests.md con borradores de solicitudes al municipio y a Nación. **No se envió ninguna solicitud**; requieren revisión y presentación por un adulto responsable o entidad.
