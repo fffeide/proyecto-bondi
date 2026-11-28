@@ -84,11 +84,11 @@ No copiar datos de perfiles, repositorios, cuentas o conversaciones como si fuer
 
 | ID | Tarea | Criterio de aceptación | Estado |
 |---|---|---|---|
-| DATA-01 | Descargar y revisar KML nacional de recorridos AMBA | Guardar fuente, fecha, licencia y checksum; identificar geometrías que recorren Laprida sin tratarlas como paradas | Pendiente |
+| DATA-01 | Descargar y revisar KML nacional de recorridos AMBA | Guardar fuente, fecha, licencia y checksum; identificar geometrías que recorren Laprida sin tratarlas como paradas | En curso: recurso identificado; descarga/inspección pendiente |
 | DATA-02 | Conseguir catálogo geográfico de paradas con cobertura comprobada de Vicente López | Verificar cobertura geográfica real; no usar BA Data “Colectivos: paradas” como fuente maestra hasta demostrar cobertura de Villa Martelli | Pendiente |
 | DATA-03 | Obtener GTFS vigente y comprobar calendario | Validar cobertura, fecha de actualización, rutas, trips, stop_times, calendar/calendar_dates y frequencies | Pendiente |
 | DATA-04 | Delimitar traza completa de Laprida y filtrar candidatos | Método espacial y tolerancia documentados; revisar falsos positivos manualmente | Pendiente |
-| DATA-05 | Inventariar paradas físicas y sentidos | Cada punto confirmado en calle, coordenadas, líneas/ramales y sentido; sentidos opuestos separados si son puntos distintos | Pendiente |
+| DATA-05 | Inventariar paradas físicas y sentidos | Cada punto confirmado en calle, coordenadas, líneas/ramales y sentido; sentidos opuestos separados si son puntos distintos | En curso: candidatos Laprida/Estados Unidos, Vieytes, French, Perú, Berutti y Colombia; falta verificación |
 | DATA-06 | Verificar cobertura de tiempo real por línea | Fuente y frescura comprobadas; no presentar como “En vivo” datos ausentes o antiguos | Pendiente |
 | DATA-07 | Inspección de calle y permisos | Estado de poste/refugio, accesibilidad, seguridad, permiso y responsable de instalación por parada | Pendiente |
 | DATA-08 | Definir lote inicial de carteles | Selección basada en evidencia, viabilidad y presupuesto; QR único por parada física | Pendiente |
