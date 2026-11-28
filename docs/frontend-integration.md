@@ -118,3 +118,16 @@ Se corrigió en esta rama:
 - Se reforzó `scripts/check-frontend.mjs` para fallar si reaparecen datos falsos, temporizadores o solicitudes a Google Fonts.
 
 Validación realizada: el JavaScript nuevo pasó compilación sintáctica; se comprobaron estáticamente las ausencias de simulaciones y fuentes externas. El smoke-check de Node aún debe ejecutarse con `npm run check:frontend`; no hubo prueba real de navegador ni despliegue. Esta corrección sigue aislada en `integration/bondi-frontend-v1`.
+
+
+## Catálogo piloto de Laprida — 2026-11-28
+
+Se ejecutó una importación **draft** (no publicada) en Supabase para preparar la validación del piloto:
+- Fuente: OpenStreetMap, extracto descargado el 2026-11-28; licencia ODbL y atribución © OpenStreetMap contributors.
+- Ámbito: nodos de parada etiquetados `highway=bus_stop` / `public_transport=platform`, nombre `Laprida y ...`, a un máximo de 12 m del eje OSM de Francisco Narciso de Laprida, Villa Martelli.
+- Importación: `659b38b1-7ba0-4473-85f6-82bc2314de5b`, estado `draft`; 21 paradas, 3 líneas (67, 110 ramal 2, 161 ramal M), 6 patrones direccionales y 39 asociaciones parada-patrón.
+- Los patrones provienen de relaciones OSM y **no son un GTFS oficial**. No hay horarios, tiempos de llegada ni GPS en vivo. Los nombres/posiciones y servicios deben verificarse con municipio/operadores y trabajo de campo antes de publicar.
+- El RLS actual solo permite lectura pública de imports con estado `published`. Se comprobó que la API pública con publishable key devuelve `[]` mientras la importación esté en `draft`. No se publicó ni se abrió RLS.
+- El endpoint Worker `GET /api/stops` consulta únicamente el catálogo visible mediante Supabase REST y nunca expone imports en borrador.
+
+**Pendiente antes de publicar:** contrastar cada parada y cada sentido con fuente oficial/operadores, resolver duplicados de plataformas en esquinas, comprobar recorridos de ida/vuelta y definir revisión/curación municipal. No agregar horarios ni estimaciones hasta tener un GTFS o feed operacional verificable.
