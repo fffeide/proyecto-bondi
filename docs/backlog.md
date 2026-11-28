@@ -36,10 +36,10 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
 | Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
 | Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario ya solicitó token de API Transporte pero el correo no llegó; recuperar/reclamar credencial y luego probar cobertura. 67/161 siguen como candidatas; GPS no verificado. |
-| Datos / calidad | Implementar validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
+| Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
 | Frontend | Bloqueado / no iniciado | No existe frontend en el repo. El HTML entregado es PRD/especificación, no código. MotionSites MCP no está disponible en esta sesión. |
-| Cloudflare | Bloqueado para despliegue | Worker `proyecto-bondi` existe como placeholder “Hello world”; no hay configuración Workers Builds asociada detectada ni app desplegable en el repo. No modificar ni desplegar hasta resolverlo. |
+| Cloudflare | Bloqueado por falta de frontend | Worker `proyecto-bondi` sigue en “Hello world”; `workers.dev` está desactivado para ese Worker y no existe configuración Workers Builds. El repo no tiene app, `package.json` ni salida estática. No exponer el placeholder. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
 
@@ -108,8 +108,8 @@ No se desplegó ni publicó nada, no se insertaron paradas de prueba y no se mod
 | Plataforma | Diseñar y probar políticas RLS por rol (admin, municipio, sponsor) | P0 | M | 4 | **Pendiente.** Cada entidad ve solo sus recursos; tests anon/auth/sponsor/municipio/admin antes de paneles. |
 | Plataforma | Crear función de ingesta de escaneos y reportes con límites de abuso | P0 | M | 4 | **Pendiente.** Endpoint de servidor con validación, rate limit y secretos fuera del cliente. |
 | Plataforma | Crear entorno de desarrollo/preview y pipeline de pruebas | P0 | M | 4 | **Pendiente.** Separar desarrollo/preview/producción; tests automáticos previos a despliegue. |
-| Cloudflare | Resolver configuración de Workers Builds / Pages y destino del deploy | P0 | M | 2 | **Bloqueado.** Repo actual no contiene frontend, package.json ni Wrangler config; Worker `proyecto-bondi` observado como placeholder y sin build config asociada. No ejecutar deploy. |
-| Cloudflare | Configurar build reproducible y validar con dry-run | P0 | M | 4 | **Pendiente.** Solo después de que exista app y se confirme el destino correcto; sin publicar producción. |
+| Cloudflare | Integrar el frontend exportado y configurar Workers Static Assets / Workers Builds | P0 | M | 2 | **Bloqueado por código fuente.** La integración GitHub→Cloudflare no aparece configurada para el Worker `proyecto-bondi` en la API. El repo no tiene frontend ni `package.json`. El usuario pidió ver un deploy; usar el código exportado de MotionSites, sin sustituir silenciosamente la herramienta. |
+| Cloudflare | Activar URL de preview y desplegar primera versión visible | P0 | S | 2 | **Pendiente.** El usuario autorizó avanzar con el deploy. Habilitar `workers.dev` y publicar solo cuando exista frontend real, build validado y revisión del destino; no subir el placeholder. |
 | Seguridad | Pruebas automatizadas de RLS, grants y separación de datos por rol | P0 | M | 5 | **Pendiente.** Incluir casos positivos y negativos por rol y regresión tras migraciones. |
 | Seguridad | Revisión de privacidad, retención, hash rotativo y minimización | P0 | M | 5 | **Pendiente.** Especificación implementada y comprobable en código; sin IP/ubicación continua. |
 | Legal | Definir adulto/entidad titular, jurisdicción, contacto y datos publicables | P0 | S | 1 | **Bloqueado / requiere decisión de adulto responsable.** No se inventan identidad, domicilio, CUIT ni contacto legal. |
@@ -164,7 +164,7 @@ La cadena SQL original de las dos primeras migraciones aún no fue recuperada al
 - El repo actualmente contiene documentación, esquema Supabase y tipos; no contiene frontend, `package.json`, build output ni configuración Wrangler.
 - El HTML que aportó el usuario es especificación funcional, no código fuente de la web.
 - El último intento de `npx wrangler deploy` falló porque Wrangler no encontró una carpeta de assets estáticos.
-- El Worker `proyecto-bondi` observado en Cloudflare devuelve “Hello world”; la API de Cloudflare no encontró una configuración Workers Builds asociada al script. No se debe sobreescribir ni desplegar hasta resolver el destino correcto.
+- El Worker `proyecto-bondi` observado en Cloudflare devuelve “Hello world”; `workers.dev` está desactivado para ese Worker y no hay configuración Workers Builds asociada. La autorización del usuario para avanzar con el deploy está dada, pero falta el frontend real. No exponer ni sobreescribir el placeholder.
 - MotionSites Studio MCP (`https://studio.motionsites.ai/api/mcp`) no está disponible como herramienta invocable en esta sesión. No afirmar que se usó ni sustituirlo silenciosamente por otro constructor.
 - Próximo paso técnico: resolver el flujo de creación/exportación del frontend y luego integrarlo al repo; mantener preview y producción separados.
 
@@ -235,3 +235,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: decisión de calidad: API Transporte GCBA queda como fuente experimental, no maestra. Nueva tarea P0: implementar quality gates independientes para GTFS, paradas y posiciones GPS; rechazar/quarantinar datos inconsistentes y mantener el producto útil sin GPS.
+
+
+- 2026-11-28: revalidada la infraestructura Cloudflare: Worker `proyecto-bondi` con código placeholder, sin bindings, `workers.dev` desactivado y sin configuración Workers Builds asociada. El usuario pidió ver el deploy; queda autorizado avanzar cuando se integre el frontend real exportado, sin publicar el placeholder.
