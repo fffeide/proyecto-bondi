@@ -29,6 +29,7 @@
 - `supabase/schema.sql`: snapshot del esquema inicial aplicado en el proyecto Supabase.
 - Próximo paso: convertir el snapshot en migraciones versionadas con Supabase CLI y configurar los entornos.
 - `docs/pilot-laprida.md`: delimitación geográfica y primer inventario de líneas/paradas, con nivel de evidencia.
+- `docs/backlog.md`: backlog maestro que consolida auditoría web (20 requisitos), relevamiento de Laprida, fuentes de datos, seguridad y tareas pendientes.
 - `docs/data-sources.md`: fuentes oficiales y estado de validación.
 - `docs/gtfs-importer.md`: contrato del importador.
 
