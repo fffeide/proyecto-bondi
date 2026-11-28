@@ -332,3 +332,12 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - No considerar terminados ni reutilizar los módulos de demo, el cupón DEMO10 ni el flujo de auth añadido en la iteración rechazada. La base de Supabase y sus migraciones no se modificaron en esta reversión.
 - Próxima iteración: primero diagnosticar por qué los registros/login fallan y probar el flujo completo; después implementar geolocalización útil (permiso, lectura de coordenadas, cálculo de distancia contra paradas verificadas, manejo de permisos/errores y privacidad). No simular distancias ni tiempos salvo que el usuario pida explícitamente una demo.
 - Sponsors/beneficios requieren un modelo de cuentas, permisos, campañas y canje probado de extremo a extremo; no mostrar cupones ficticios como si fueran utilizables.
+
+
+## Integración del nuevo frontend — 2026-11-28
+
+- Se localizó el repo fuente `fffeide/bondi-frontend` y se importaron copias de referencia de los archivos extraídos a `frontend/reference/` en la rama `integration/bondi-frontend-v1`; no se toca `main` ni el Worker estable.
+- La auditoría inicial detecta datos de transporte, ETAs animadas, parada y recorridos de muestra, comercios/cupones, ranking/puntos y login simulados. No pueden presentarse como reales ni conectarse a producción.
+- El HTML carga Google Fonts desde terceros; se debe resolver autoalojamiento/pila local antes de habilitar solicitudes externas, respetando la decisión de privacidad.
+- El inventario de paradas/GTFS sigue vacío y Supabase Auth no tiene un flujo externo probado. Por eso las funciones de llegada, parada cercana, sponsors y cuentas continúan bloqueadas por datos/configuración; no se simulan.
+- Contratos, riesgos y secuencia de integración documentados en `docs/frontend-integration.md`. La importación de referencia no equivale todavía a integración funcional ni despliegue.
