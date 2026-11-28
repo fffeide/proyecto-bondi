@@ -67,7 +67,7 @@
     if (!state.stops.length) {
       container.innerHTML = emptyState(
         'Todavía no hay paradas verificadas',
-        message || state.message || 'Estamos esperando el catálogo oficial del corredor. No mostramos líneas ni ubicaciones inventadas.'
+        message || state.message || 'Las paradas de Laprida se están revisando con datos comunitarios de OpenStreetMap. Publicaremos solo las verificadas.'
       );
       return;
     }
