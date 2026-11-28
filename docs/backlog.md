@@ -244,3 +244,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 
 
 - 2026-11-28: integrado y desplegado el rediseño Ya Viene en `src/index.js`. Se quitaron las ETAs simuladas/decrementales, destinos y recorridos ficticios, sponsors/descuentos de ejemplo, login demo, acción «Ahora» sin función y solicitudes a servicios de Google. La preview no consulta APIs de terceros, no solicita ubicación, no usa analítica y no contiene datos operativos. 67/161 se presentan solo como líneas candidatas, pendientes de validar en cada parada.
+
+
+- 2026-11-28: reemplazada la home de Ya Viene por una arquitectura mobile-first inspirada en apps de movilidad: mapa ilustrativo a pantalla completa, buscador principal superpuesto, accesos rápidos y bottom sheet expandible con resultados de muestra claramente etiquetados. Navegación Inicio/Guardados/Cuenta funcional; la autenticación real sigue pendiente y no se simula. Paleta nueva blanco/gris/negro con amarillo solo como acento. No se añaden mapas externos, Google, geolocalización ni analítica.
