@@ -117,3 +117,19 @@ Se revisó también el tablero municipal **Movilidad y Transporte**:
 https://vicentelopez.opendata.junar.com/dashboards/20407/movilidad-y-transporte/
 
 El tablero figura actualizado el 03-06-2025, pero los recursos de paradas de colectivos que enumera siguen mostrando publicación del 23-08-2018 (líneas 67, 161 y otras) o 18-12-2019 (vista agregada). En ese tablero aparecen también datasets de semáforos actualizados en 2024 y paradas de taxis de 2020, pero no se identificó un padrón de paradas de colectivos más reciente. Esto refuerza la necesidad de pedir el archivo actualizado al municipio en lugar de asumir que el tablero actualizado implica que sus datasets de colectivos también lo estén.
+
+
+## API Transporte GCBA: credencial pendiente de recepción (2026-11-28)
+
+El usuario informa que ya solicitó el acceso mediante el formulario de registro de API Transporte, pero el correo automático con la credencial/token nunca llegó. Por lo tanto, **no registrar esta integración como descartada ni como “sin solicitud”**: el bloqueo actual es la recepción/recuperación del token.
+
+- Portal de registro y recuperación de token: https://api-transporte.buenosaires.gob.ar/registro
+- Portal/documentación: https://api-transporte.buenosaires.gob.ar/
+- Contacto publicado en BA Data: `apitransporte@buenosaires.gob.ar`
+- Documentación de endpoints: https://datosabiertos-apis.buenosaires.gob.ar/BA_Root/Documentacion?schema_name=Transporte_3
+
+**Próxima acción:** volver a probar «Recuperar token» con el mismo correo utilizado en el alta; revisar spam/promociones y filtros; si no llega, escribir al contacto oficial indicando correo de registro, nombre del proyecto y fecha aproximada del alta, solicitando reenvío/confirmación de estado. No publicar ni guardar secretos en GitHub; el token, si llega, debe quedar en un secret del entorno de servidor.
+
+**Alcance:** esta API GCBA no debe confundirse con una API nacional de GPS AMBA. La documentación institucional describe el servicio de colectivos para CABA y advierte que la versión disponible puede contener datos desactualizados. Conseguir el token no demuestra cobertura de Villa Martelli: después hay que consultar GTFS/vehiclePositions y medir si aparecen 67/161, con timestamps y frescura. El catálogo BA Data también conserva un aviso de suspensión/revisión de recursos API/GTFS. No habilitar «En vivo» hasta validar cobertura y actualidad.
+
+Como antecedente separado, la AAIP publicó en 2025 una resolución sobre una solicitud de acceso a una API nacional de posiciones AMBA: Nación Servicios manifestó que no disponía de una API pública de consumo general para esas posiciones. Esto no invalida la API GCBA ni equivale a una respuesta a nuestra solicitud.
