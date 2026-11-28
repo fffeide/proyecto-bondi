@@ -15,5 +15,5 @@ assert.match(app, /haversine/);
 assert.doesNotMatch(app, /VM-0001|POLO10|ROSA2X1|DEMO10|Math.random|setInterval/);
 assert.doesNotMatch(app, /signInWithOAuth|sendmail|Código verificado|Sesión iniciada/);
 assert.match(worker, /catalog_not_published/);
-assert.match(worker, worker.includes('geolocation=(self)'));
+assert.ok(worker.includes('geolocation=(self)'));
 console.log("Frontend smoke checks passed.");
