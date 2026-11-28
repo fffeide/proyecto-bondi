@@ -61,3 +61,33 @@ La documentación de API Transporte enumera feeds y posiciones de vehículos, pe
 - Intentar validar el GTFS tradicional y documentar cualquier suspensión o fallo de descarga.
 - Probar la API de posiciones de vehículos con las líneas identificadas, verificando frescura y cobertura real.
 - No ampliar el piloto a otras calles o localidades.
+
+
+## Cierre de investigación Sprint 1 — 2026-11-28
+
+### Hallazgo nuevo: padrón municipal de paradas de colectivos
+
+Se localizó una fuente oficial municipal que no estaba identificada en la primera pasada:
+
+- Dataset **PARADAS DE COLECTIVOS — Paradas Lineas Vicente Lopez**: https://vicentelopez.opendata.junar.com/datasets/181098/paradas-de-colectivos/
+- Vista geográfica agregada: https://vicentelopez.opendata.junar.com/dataviews/247620/paradas-de-colectivos/
+- La ficha declara región de aplicación **Vicente López**, licencia Open Data Commons Attribution y actualización anual, pero el último dato publicado que muestra es **18-12-2019**. El archivo de origen se denomina `Paradas Vicente Lopez lat long v1.xlsx`.
+- El dataset enlaza vistas por línea, entre ellas **67** y **161**, ambas con última publicación visible **23-08-2018**. La vista individual de 161 identifica el archivo fuente `PARADAS LINEAS DE COLECTIVOS V1.xlsx`.
+- La exportación pública de CSV/JSON y la API Junar figuran en la ficha, pero la consulta de exportación realizada durante esta revisión no devolvió un archivo legible; los ejemplos de API muestran un parámetro `auth_key`. No se dispone de una clave municipal.
+- Conclusión: **es la mejor pista oficial encontrada para solicitar/recuperar coordenadas**, pero está demasiado desactualizada para declararla padrón vigente ni para importar paradas de producción. Pedir al municipio el Excel original actualizado y la metodología/fecha de relevamiento.
+
+### Estado real de feeds y GPS
+
+- **GTFS Frequency GCBA:** ficha oficial revisada el 25-11-2026, ZIP disponible, licencia CC-BY-2.5-AR y actualización declarada cada dos años. La descripción delimita el servicio a CABA y explica que representa intervalos, no horarios exactos. No demuestra cobertura de Villa Martelli; no se pudo validar contenido del ZIP en esta sesión.
+- **GTFS tradicional GCBA:** la ficha conserva el aviso explícito de suspensión de los datasets GTFS/API por revisión y corrección. La actualización indicada es 01-07-2026. No usar como feed de producción hasta que el organismo retire la suspensión y se valide el archivo.
+- **API Transporte GCBA:** Swagger enumera `/colectivos/feed-gtfs`, `/colectivos/feed-gtfs-frequency`, `/colectivos/vehiclePositions` y `/colectivos/vehiclePositionsSimple`; la descripción oficial limita los datos de colectivos a CABA. No se obtuvo credencial ni respuesta de posiciones que permita medir cobertura/frescura para 67 o 161 en Laprida.
+- **KML nacional AMBA:** licencia CC-BY 4.0 y actualización del dataset 12-04-2023; es geometría de recorridos, no paradas ni horarios. La descarga no pudo recuperarse como archivo inspeccionable durante esta sesión. Mantenerlo como contraste histórico, no como fuente operativa vigente.
+- **Descargas/entorno:** el navegador rechazó el tipo MIME KML y el entorno de ejecución no tuvo resolución DNS para descarga directa. Esto es una limitación de acceso de esta sesión, no evidencia de que el archivo no exista.
+
+### Decisiones y bloqueos
+
+1. No hay evidencia suficiente para afirmar que un GTFS oficial actual cubra 67/161 en Laprida.
+2. No hay medición de GPS en vivo para esas líneas; en producto deben quedar desactivadas las etiquetas “En vivo” hasta medirlas.
+3. El padrón municipal de 2018/2019 se conserva como pista oficial histórica, nunca como fuente de verdad actual.
+4. Próxima gestión externa concreta: solicitar a Vicente López el padrón georreferenciado actualizado de paradas, con ID, latitud/longitud, línea, ramal, sentido, fecha de relevamiento y permisos/licencia de reutilización.
+5. No crear filas `stop` ni `route` de producción con ubicaciones derivadas de páginas secundarias o padrones antiguos.
