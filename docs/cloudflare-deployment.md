@@ -2,17 +2,31 @@
 
 Fecha de verificación: 2026-11-28
 
+## Primera preview publicada
+
+<badge>Preview desplegada</badge>
+
+- URL: https://proyecto-bondi.fedeeeloiss.workers.dev/
+- Worker: `proyecto-bondi`.
+- Deploy de Cloudflare confirmado por API: versión `9aa80bb6-b4c1-4d7a-8f69-3696fb457ecf`, 100% del tráfico asignado.
+- `workers.dev` y Preview URLs: habilitados.
+- Ruta de salud incluida: `/health` devuelve estado de preview y `data_status: not_operational`.
+- El código está versionado en `src/index.js`; configuración local en `wrangler.jsonc`.
+- Este primer deploy fue subido por API de Cloudflare desde el contenido versionado en GitHub. **No significa que el auto-deploy GitHub→Cloudflare esté configurado**; eso queda por resolver.
+- No se pudo hacer una comprobación HTTP externa desde el entorno de esta sesión por una limitación de resolución DNS. Cloudflare confirma la versión activa, pero conviene abrir la URL en un navegador y revisar la vista en el dispositivo.
+
+
 ## Estado comprobado
 
 - Cuenta Cloudflare autenticada y Worker existente: `proyecto-bondi`.
-- El código actualmente publicado en el Worker es únicamente un placeholder que responde `Hello world`.
+- El placeholder `Hello world` fue reemplazado por la primera web responsive de preview, servida desde `src/index.js`.
 - El Worker no tiene bindings configurados.
-- El subdominio `workers.dev` está desactivado para este Worker; por eso no hay una URL pública de preview que mostrar.
+- El subdominio `workers.dev` está habilitado y la preview tiene URL pública.
 - La consulta de configuración de Workers Builds para el Worker no encontró una configuración asociada (HTTP 404 / recurso no encontrado).
 - El repositorio `fffeide/proyecto-bondi`, rama `main`, contiene documentación, esquema Supabase y tipos; no contiene frontend, `package.json`, salida de build ni configuración de despliegue.
 - El intento anterior de `npx wrangler deploy` falló porque no había una carpeta de assets estáticos que publicar.
 
-**Conclusión:** no hay todavía una aplicación web que Cloudflare pueda desplegar. Habilitar `workers.dev` ahora solo expondría el placeholder; no se hace.
+**Conclusión:** ya existe una primera aplicación web y está publicada como preview. Todavía no es producción ni un sistema de transporte operativo.
 
 ## Decisión técnica
 
@@ -20,14 +34,14 @@ Para el primer sitio se utilizará **Cloudflare Workers + Workers Static Assets*
 
 El despliegue tendrá dos etapas:
 
-1. **Preview visible:** integrar el frontend real exportado desde MotionSites Studio, validar build, habilitar `workers.dev` y publicar una versión de preview identificada como no productiva.
+1. **Preview visible:** primera versión propia creada e integrada en GitHub y desplegada en `workers.dev`. Se priorizó una web liviana y honesta sobre una exportación no disponible de MotionSites.
 2. **Producción:** solo después de revisar la preview, configurar el dominio canónico/HTTPS, variables y secretos necesarios, controles de seguridad, páginas de error y pruebas de funcionamiento.
 
 No se debe inventar una URL, ni declarar que GitHub auto-deploy está configurado hasta comprobar la configuración de Workers Builds de este Worker. Una conexión de GitHub a nivel de cuenta/dashboard no demuestra por sí sola que este script tenga un pipeline activo.
 
 ## Bloqueo actual
 
-MotionSites Studio MCP no está disponible como herramienta invocable en esta sesión. Para respetar la decisión previa del proyecto, no se reemplaza silenciosamente por otro constructor. Se necesita el código exportado de MotionSites (o que la integración de MotionSites esté disponible) para incorporarlo al repositorio.
+MotionSites Studio MCP no estuvo disponible como herramienta invocable. Ante la instrucción del usuario de que el asistente construya el frontend, se creó una primera versión propia en HTML/CSS/Worker, sin afirmar que fue construida con MotionSites. El diseño puede evolucionar después.
 
 ## Criterios de aceptación del primer preview
 
@@ -35,11 +49,16 @@ MotionSites Studio MCP no está disponible como herramienta invocable en esta se
 - [ ] Build reproducible desde un checkout limpio.
 - [ ] Configuración de Workers Static Assets basada en el directorio de salida real del build.
 - [ ] Secretos fuera de GitHub y del bundle del navegador.
-- [ ] Preview publicada en una URL verificable de Cloudflare.
+- [x] Preview publicada y deployment activo en Cloudflare (falta verificación visual desde navegador del usuario).
 - [ ] Comprobación HTTP, rutas, assets, 404 y vista móvil.
 - [ ] El sitio identifica claramente que es una preview y no un servicio operativo con datos de transporte verificados.
 - [ ] Producción y dominio definitivo permanecen separados de la preview.
 
 ## Autorización y límites
 
-El usuario pidió expresamente avanzar para poder ver el deploy en Cloudflare. Esto autoriza preparar y publicar la **primera preview** una vez que exista el frontend real. No autoriza inventar datos de transporte, instalar carteles ni declarar producción/operación pública.
+El usuario pidió expresamente que el asistente construya la web y publique el deploy para poder verlo. Se publicó una **preview**. Esto no autoriza inventar datos de transporte, instalar carteles ni declarar producción/operación pública.
+
+
+## Registro de cambios
+
+- 2026-11-28: primera web responsive propia integrada en `src/index.js`; Worker actualizado y deploy confirmado por API. Preview `https://proyecto-bondi.fedeeeloiss.workers.dev/`. Se habilitaron `workers.dev` y Preview URLs. Auto-deploy desde GitHub aún no configurado ni verificado.
