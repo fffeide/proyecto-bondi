@@ -77,3 +77,6 @@ El usuario pidió expresamente que el asistente construya la web y publique el d
 
 
 - 2026-11-28: versión 20 `a80b2776-668e-4250-8467-23ddd085178c` desplegada al 100%, deployment `cef1a1a4-9c10-468e-8d36-53eb6feadaa8`. Incluye detalle de parada ilustrativo y resultados de búsqueda activables.
+
+
+- 2026-11-28: iteración de demo desplegada. Versión 28 0d01b0c8-b607-4621-8862-061a84d21cbb, deployment d658f83a-f9eb-4f28-b76d-e1a9e951aee0, 100%. Incluye tarjeta animada de colectivo de prueba con estados de llegada, parada/distancia de demo, beneficio ficticio DEMO10 y geolocalización real solo bajo permiso. Se corrigieron errores JS y validación OTP; la sesión Supabase ahora tiene refresh token en cookie HttpOnly. No se pudo verificar HTTP/visual desde las herramientas; revisar en navegador. OTP SMTP y datos reales siguen sin validar.
