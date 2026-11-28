@@ -14,7 +14,7 @@ Estado: primer relevamiento documental, 2026-11-28. **No es todavía el inventar
 | Línea | Evidencia encontrada | Qué falta validar |
 |---|---|---|
 | 67 | El itinerario publicado por Argentina.gob.ar para la línea 67 describe ambos sentidos por Francisco Narciso de Laprida: desde Av. Bartolomé Mitre hacia Talcahuano y, en el regreso, desde Domingo French por Laprida hacia Av. Mitre. El anexo consultado fue modificado por última vez en 2014. | Recorrido y paradas actuales, ubicación/coordenadas, ramales y cobertura GPS real. |
-| 161 | Fuentes de recorrido describen el ramal Villa Martelli por Francisco Narciso de Laprida; Moovit muestra 67 y 161 en la parada Laprida y Ameghino. | Confirmar qué tramo exacto de Laprida recorre, paradas oficiales, sentidos, ramal vigente y horarios. |
+| 161 | El itinerario de CNRT reproducido por Omnilíneas describe el ramal B (por Villa Martelli) por Av. Maipú, Francisco Narciso de Laprida y Av. de los Constituyentes; el regreso también recorre Laprida. Bondis-AR confirma el trazado en su resumen de recorrido. La resolución citada es de 2003, así que es evidencia histórica, no garantía de vigencia. | Confirmar recorrido vigente, paradas físicas, sentidos, ramal y horarios actuales. |
 | 110 | Aparece como línea cercana en algunas páginas de movilidad, pero las referencias consultadas la ubican en calles próximas (por ejemplo, Méjico y Uruguay / Méjico y Florencio Varela), no como parada confirmada sobre Laprida. | No incluir en el inventario de Laprida hasta verificar una parada física sobre la calle. |
 
 ## Primeros puntos de parada candidatos
@@ -37,15 +37,17 @@ Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada
 
 1. **Argentina.gob.ar / CNRT — línea 67 (fuente oficial de recorrido, anexo 2014):** https://www.argentina.gob.ar/sites/default/files/067.pdf  
    Confirma que el itinerario autorizado publicado de la línea 67 circula por Laprida en ambos sentidos, pero el documento es antiguo y no acredita por sí solo el estado operativo actual.
-2. **Baqino — recorrido y paradas de línea 67:** https://baqino.com.ar/linea/67/  
-   Proporciona ubicaciones de paradas por dirección; usar como pista para cotejar contra datos oficiales y la calle.
+2. **Omnilíneas — línea 161, itinerario atribuido a CNRT:** https://www.omnilineas.com.ar/buenos-aires/colectivo/linea-161/  
+   Reproduce los ramales y el itinerario de la línea 161; el ramal B describe Laprida entre Av. Maipú y Av. de los Constituyentes. La resolución citada es de 2003, por lo que se usa como antecedente y no como confirmación operativa actual.
 3. **Bondis-AR — línea 161:** https://bsas.bondisar.com.ar/lineas/161/  
    Describe el recorrido por Laprida; fuente secundaria.
-4. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602  
+4. **Baqino — recorrido y paradas de línea 67:** https://baqino.com.ar/linea/67/  
+   Proporciona ubicaciones de paradas por dirección; usar como pista para cotejar contra datos oficiales y la calle.
+5. **Moovit — Laprida y Ameghino:** https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-Laprida_Y_Ameghino-Buenos_Aires-site_212524883-1602  
    Muestra 67 y 161 asociadas a la parada; fuente secundaria y potencialmente variable.
-5. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas  
+6. **BA Data — Colectivos: paradas:** https://data.buenosaires.gob.ar/dataset/colectivos-paradas  
    Aunque la ficha general dice AMBA, la vista previa del CSV usa campos de comuna y barrio de CABA y muestra registros de CABA. **No está demostrado que incluya Villa Martelli; no usarlo como fuente maestra para este piloto.** Recurso CSV: https://data.buenosaires.gob.ar/es_AR/dataset/colectivos-paradas/resource/d0e599d2-3e78-4fb2-9255-30a2be0525f8.
-6. **Nación — Recorridos de servicios de colectivos AMBA:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba  
+7. **Nación — Recorridos de servicios de colectivos AMBA:** https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba  
    Incluye un KML de recorridos por línea, con licencia CC-BY 4.0 y actualización publicada 12-04-2023. Sirve para contrastar geometrías, no como inventario de paradas u horarios actuales. Recurso: https://datos.transporte.gob.ar/dataset/d67bd5a0-bd6e-4b02-a7ba-a9dd329b0d5e/resource/434c8107-b3ae-46cc-919e-a98b603c1ced/download/lineas_jn_rmba_cnrt.kml.
 
 ## Procedimiento para cerrar el inventario
@@ -63,7 +65,7 @@ Moovit también identifica el punto **Laprida y Ameghino** como parada utilizada
 - [x] Corredor confirmado: toda Francisco Narciso de Laprida, Villa Martelli.
 - [x] Regla de producto confirmada: un QR por parada física, compartido por todas las líneas de esa parada.
 - [x] Línea 67 identificada en fuente oficial de recorrido.
-- [x] Línea 161 identificada en fuentes secundarias.
+- [x] Línea 161 identificada en itinerario reproducido como CNRT y fuentes secundarias.
 - [x] Detectada limitación de cobertura del catálogo de paradas de BA Data (no asumir que incluye Villa Martelli).
 - [ ] Descargar y revisar el KML nacional de recorridos AMBA.
 - [ ] Obtener catálogo geográfico oficial de paradas con cobertura de Vicente López.
