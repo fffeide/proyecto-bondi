@@ -347,3 +347,6 @@ Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas p
 - Se agregó verificación estática reproducible con `npm run check:frontend`.
 
 **No se considera terminado:** no hay inventario/GTFS vigente, GPS, beneficios activos, sistema de puntos/reportes ni autenticación configurada y probada. Tampoco se realizó prueba visual real en navegador ni despliegue. La rama `main` y la versión estable no se modificaron.
+
+
+**CI remoto:** se intentó ejecutar GitHub Actions, pero el job terminó antes de asignar runner (sin pasos ejecutados; `runner_id=0`). No se considera una prueba fallida del código ni una validación aprobada. Se retira el workflow automático para no dejar checks rojos engañosos; el comando `npm run check:frontend` queda disponible para ejecutarlo en un entorno Node. La ejecución real de ese comando todavía está pendiente.
