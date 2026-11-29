@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B1B1B">
+<title>Política de privacidad | Bondi</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+<main class="legal">
+<nav><a href="/">← Volver a Bondi</a></nav>
+<h1>Política de privacidad</h1>
+<p><strong>Versión de trabajo · 29 de noviembre de 2026</strong></p>
+<p class="notice">Este documento describe la versión actual del sitio y es un borrador informativo. Antes de una publicación general debe revisarlo la responsable adulta y, si corresponde, un profesional. No reemplaza el asesoramiento legal.</p>
+<h2>1. Responsable y contacto</h2>
+<p>Responsable informada del sitio: <strong>Mariela Lois</strong>. Contacto para consultas de privacidad y solicitudes relacionadas con datos personales: <a href="mailto:holatabora.ar@gmail.com">holatabora.ar@gmail.com</a>. Sitio: <a href="https://bondi.tabora.ar">https://bondi.tabora.ar</a>.</p>
+<p>El domicilio legal y otros datos de identificación que pudieran ser exigibles no se publican en este borrador porque no fueron proporcionados. Deben ser revisados y completados por la responsable antes del lanzamiento definitivo.</p>
+<h2>2. Qué hace esta versión</h2>
+<p>Bondi es un prototipo informativo de movilidad. En esta versión no ofrece horarios confirmados, posiciones GPS de colectivos, seguimiento de viajes, cuentas, inicio de sesión, favoritos, reportes, pagos ni promociones activas. El catálogo de paradas puede estar vacío. No uses esta versión como fuente oficial para organizar un viaje.</p>
+<h2>3. Datos y permisos</h2>
+<ul>
+<li><strong>Ubicación del dispositivo:</strong> el navegador solo la solicita si la persona toca el control de ubicación. Si se concede el permiso, la coordenada se utiliza en memoria del navegador para centrar el mapa. El código de esta versión no la envía a la API de Bondi ni la guarda en una cuenta. Al centrar el mapa, el proveedor de mapas puede recibir solicitudes de teselas correspondientes a la zona visible.</li>
+<li><strong>Búsqueda de lugares:</strong> el texto que se escribe en el buscador se envía a Photon (servicio de búsqueda geográfica de Komoot) para obtener sugerencias. No se envía al catálogo de paradas de Bondi.</li>
+<li><strong>Catálogo de paradas:</strong> el Worker dispone de un endpoint de consulta que, si se utiliza directamente, puede transmitir el término de búsqueda a Supabase en modo lectura. La interfaz actual todavía no utiliza ese endpoint desde su buscador de lugares. El catálogo actualmente no contiene paradas verificadas para el piloto.</li>
+<li><strong>Datos de cuenta:</strong> el registro e inicio de sesión no están conectados. No ingreses contraseñas, códigos ni datos personales en esos controles.</li>
+</ul>
+<h2>4. Proveedores externos</h2>
+<p>Para que el sitio funcione se realizan conexiones con servicios de terceros, que pueden recibir datos técnicos como dirección IP, fecha y hora, navegador, solicitudes y datos necesarios para responder:</p>
+<ul>
+<li><strong>Cloudflare:</strong> alojamiento, entrega de contenido y ejecución del Worker.</li>
+<li><strong>Esri:</strong> teselas cartográficas del mapa; recibe solicitudes relacionadas con la zona del mapa que se visualiza.</li>
+<li><strong>Photon / Komoot:</strong> búsqueda de lugares; recibe el texto de búsqueda y parámetros geográficos enviados por el navegador.</li>
+<li><strong>jsDelivr:</strong> distribución de la biblioteca Leaflet utilizada para mostrar el mapa.</li>
+<li><strong>Google Fonts:</strong> entrega de tipografías.</li>
+<li><strong>Supabase:</strong> infraestructura del catálogo de paradas consultado por el servidor cuando está configurado.</li>
+</ul>
+<p>Estos proveedores actúan bajo sus propios términos y políticas. Bondi no controla sus prácticas de conservación ni el tratamiento que realicen fuera de las instrucciones y solicitudes de este sitio. Conviene revisar sus políticas antes de utilizar las funciones que dependen de ellos.</p>
+<h2>5. Cookies y almacenamiento</h2>
+<p>El código propio revisado no implementa cookies, analítica, píxeles publicitarios, almacenamiento local o almacenamiento de sesión para identificar personas. Tampoco guarda la ubicación en el dispositivo mediante almacenamiento persistente. El navegador y los proveedores externos pueden utilizar mecanismos técnicos propios, caché o registros para prestar y proteger sus servicios; esta política no afirma que todos esos terceros estén libres de cookies o tecnologías similares.</p>
+<h2>6. Finalidades y conservación</h2>
+<p>Los datos técnicos y las consultas se utilizan para entregar el sitio, mostrar mapas y resultados, mantener la seguridad y responder a las solicitudes realizadas. Bondi no mantiene en esta versión un perfil de usuario ni un historial de viajes. Los plazos de conservación de registros de infraestructura dependen de los proveedores y deben confirmarse en sus condiciones y configuraciones antes del lanzamiento definitivo.</p>
+<h2>7. Derechos</h2>
+<p>Las personas pueden solicitar información sobre sus datos personales y ejercer los derechos que reconoce la normativa argentina aplicable, incluida la Ley 25.326, mediante <a href="mailto:holatabora.ar@gmail.com">holatabora.ar@gmail.com</a>. La solicitud será evaluada por la responsable. La Agencia de Acceso a la Información Pública es la autoridad de control en materia de protección de datos personales en Argentina.</p>
+<h2>8. Seguridad y cambios</h2>
+<p>Se aplican medidas técnicas razonables para proteger el sitio, pero ningún servicio conectado a Internet puede garantizar seguridad absoluta. Esta política puede actualizarse cuando cambien las funciones, los proveedores o el tratamiento de datos. La fecha de la última revisión se indicará al comienzo.</p>
+<h2>9. Contacto</h2>
+<p>Para consultas de privacidad: <a href="mailto:holatabora.ar@gmail.com">holatabora.ar@gmail.com</a>.</p>
+<p><a href="/aviso-legal.html">Aviso legal y condiciones de uso</a></p>
+</main>
+</body>
+</html>

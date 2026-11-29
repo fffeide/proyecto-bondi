@@ -167,3 +167,167 @@ Como señal de riesgo adicional, una discusión técnica de agosto de 2026 docum
 ### Decisión de producto
 
 El sistema debe funcionar aunque no exista GPS confiable: mostrar paradas verificadas y horarios programados de un feed válido, con fuente y fecha. Si no hay feed válido, no inventar ETA. Reportes comunitarios se muestran como tales, nunca mezclados con GPS oficial.
+
+
+## Actualización de canales de acceso — 2026-11-28 (segunda revisión)
+
+### API Transporte GCBA: recuperación de token confirmada
+
+Se verificó que existe un formulario oficial separado para recuperar credenciales:
+- Recuperar token: https://api-transporte.buenosaires.gob.ar/recupera-tu-token
+- Registro: https://api-transporte.buenosaires.gob.ar/registro
+- Contacto del área responsable en BA Data: apitransporte@buenosaires.gob.ar
+
+El usuario ya había completado el registro, pero no recibió el correo de credenciales. Próxima secuencia: probar la recuperación con el mismo correo usado en el alta; si no llega, escribir al contacto publicado pidiendo confirmación del estado y reenvío. No se ingresaron credenciales ni se envió ninguna solicitud desde esta sesión.
+
+**Advertencia de calidad:** la página institucional actualizada de API Transporte advierte que la versión disponible puede estar desactualizada o contener imprecisiones y que se está desarrollando API 2.0. El catálogo BA Data mantiene una advertencia de suspensión/revisión para recursos API y GTFS. Un token recibido no prueba que el feed funcione ni que incluya Vicente López; cualquier respuesta debe validarse por cobertura, timestamps, coherencia espacial y GTFS.
+
+### SIGO: precisión normativa sobre usuarios autorizables
+
+La Resolución 42/2026 aprueba SIGO como evolución del sistema RMBA. Sus artículos 3 y 4 identifican la compilación/actualización de datos y a la Dirección Nacional de Implementación y Seguimiento SUBE como administradora y aprobadora de solicitudes de información o acceso. El artículo 6 y el Anexo I enumeran usuarios posibles: prestadoras con equipamiento SUBE habilitante, organismos públicos, Nación Servicios y otros usuarios que autorice expresamente la Dirección.
+
+El Anexo I exige que las solicitudes de alta incluyan finalidad declarada y compromisos de uso, confidencialidad y seguridad de datos. Por tanto, Proyecto Bondi no debe asumir que tiene derecho automático a una cuenta SIGO. La vía razonable para el proyecto es pedir por acceso a información pública los datos no confidenciales y, en paralelo, consultar si existe un mecanismo de acceso autorizado para una iniciativa de información al pasajero.
+
+Fuentes:
+- Resolución 42/2026: https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto
+- Anexo I: https://www.argentina.gob.ar/sites/default/files/infoleg/res42-1-427529.pdf
+
+### Borrador de correo de seguimiento a API Transporte (no enviado)
+
+Para: apitransporte@buenosaires.gob.ar
+Asunto: Seguimiento de registro y recuperación de token — API Transporte
+
+Hola, equipo de API Transporte:
+
+Completé el formulario de registro para utilizar la API Transporte en un proyecto educativo de información al pasajero, pero no recibí el correo con el token de acceso.
+
+También voy a probar el formulario oficial de recuperación. Si el correo no llega, ¿podrían confirmar si existe un registro asociado a la dirección utilizada en el alta y, de corresponder, reenviar las instrucciones para recuperar el token?
+
+Proyecto: Proyecto Bondi (nombre interno), piloto de consulta de transporte público en Laprida, Villa Martelli.
+Uso previsto: consulta y análisis de datos de transporte; antes de integrar cualquier dato, validaré cobertura, vigencia y consistencia. Entiendo que la API actual puede contener imprecisiones y que se encuentra en evolución.
+
+Muchas gracias.
+Saludos.
+
+**No enviado.** Usar la dirección de correo que realmente se empleó en el formulario; no asumir que coincide con otros correos personales.
+
+
+### Seguimiento de token — estado actualizado por el usuario (2026-11-28)
+
+El usuario confirma que ya intentó el formulario oficial de recuperación y que espera el correo desde el día anterior. Por lo tanto, no volver a indicar como siguiente paso que pruebe recuperar el token: **recuperación ya intentada, correo aún no recibido**.
+
+Próximo paso recomendado: escribir al contacto publicado `apitransporte@buenosaires.gob.ar` solicitando que verifiquen si el registro está asociado al correo usado, si la credencial fue generada y si hubo un fallo de entrega. Incluir correo de registro y fecha aproximada, nunca contraseñas ni tokens. El borrador anterior sirve como base, pero debe indicar que el formulario de recuperación ya fue utilizado y no llegó el mensaje.
+
+No se envió el correo desde esta sesión.
+
+
+## Revisión complementaria de recorridos de Laprida — 2026-11-28
+
+### Fuente secundaria con paradas detalladas: Baqino
+
+Se encontró un catálogo público de recorridos y paradas del AMBA: https://baqino.com.ar/ . Las páginas de las líneas 67 y 161 publican secuencias de paradas con direcciones sobre Francisco Narciso de Laprida:
+
+- Línea 67: https://baqino.com.ar/linea/67/ — muestra direcciones sobre Laprida para ambos sentidos, incluyendo los tramos 3489–4547 hacia Villa Martelli y 4502–3452 en sentido contrario. La propia página advierte que no pudo confirmar el destino final del recorrido; tratar los datos como candidatos, no como verificación oficial.
+- Línea 161: https://baqino.com.ar/linea/161/ — publica múltiples direcciones de Laprida en los ramales 161B ida y vuelta; la página identifica como fuente un archivo del GCBA fechado 2026-09-03 y declara licencia CC-BY-2.5-AR.
+- La portada de Baqino indica que reúne 274 líneas y sus recorridos/paradas. Es una fuente secundaria que recompila datos; no sustituye el padrón municipal ni la validación en calle.
+
+**Hallazgo:** la evidencia de escritorio para 67 y 161 en el corredor Laprida queda reforzada y ahora incluye direcciones de referencia por sentido. No convertir esas direcciones automáticamente en paradas físicas, coordenadas, ni IDs internos: la fuente no prueba la existencia/ubicación actual del poste, accesibilidad, sentido real en el terreno ni vigencia del servicio.
+
+**Siguiente paso de datos:** contrastar las direcciones de 67/161 con el padrón municipal histórico y con la respuesta del Municipio; luego hacer relevamiento de calle. Mantener 110 como línea candidata no confirmada por esta fuente para Laprida. No importar nada a Supabase ni publicar paradas con estos datos secundarios.
+
+### Aclaración de vigencia del dataset BA Data «Colectivos: paradas»
+
+La página de organización de Transporte y Obras Públicas actualmente muestra el dataset «Colectivos: paradas» como referencia geográfica de paradas AMBA, con recursos XLSX/JSON/CSV/ZIP y fecha de última actualización visible 21-09-2026. Esto no elimina la advertencia sobre el alcance del archivo: el recurso/vista previa que se había podido inspeccionar exponía campos de comuna/barrio de CABA. Antes de considerarlo apto para Vicente López, hay que descargar el recurso vigente y filtrar por coordenadas/localidad; el título AMBA no alcanza como prueba de cobertura.
+
+Fuentes:
+- Catálogo oficial de datasets: https://data.buenosaires.gob.ar/organization/transporte-y-obras-publicas
+- Ficha «Colectivos: paradas»: https://data.buenosaires.gob.ar/dataset/colectivos-paradas
+- Baqino 67: https://baqino.com.ar/linea/67/
+- Baqino 161: https://baqino.com.ar/linea/161/
+
+### API Transporte GCBA — seguimiento enviado
+
+El usuario confirma que envió el correo a apitransporte@buenosaires.gob.ar solicitando verificar el registro y reenviar/confirmar la credencial. Estado actualizado: **correo enviado por el usuario; respuesta pendiente**. Ya se intentó también el formulario de recuperación; no volver a recomendar repetirlo como siguiente paso. Cuando llegue respuesta/token, verificar cobertura y frescura para Laprida antes de usarlo. No guardar el token en documentación ni repositorio; usar un secret del entorno servidor.
+
+
+## Corrección tras inspección del archivo oficial BA Data (2026-11-28)
+
+La revisión directa del endpoint CKAN `package_show?id=colectivos-paradas` confirmó que el paquete tiene metadatos modificados el 2026-11-25, pero el recurso CSV `paradas-de-colectivo.csv` conserva `last_modified` 2019-08-08 y descripción explícita de paradas de la Ciudad de Buenos Aires. Se descargó el CSV oficial desde el CDN y se inspeccionaron sus filas: 7.027 registros, extensión geográfica lon -58.5304892…-58.34234 / lat -34.7006587…-34.53648 y cero coincidencias de calle «Laprida». Los ejemplos identifican barrios porteños como San Telmo.
+
+Esto resuelve la ambigüedad: aunque el paquete general diga AMBA y sus metadatos sean recientes, el archivo vigente publicado es el recurso histórico de CABA y no cubre el corredor Laprida de Villa Martelli. No utilizarlo para el piloto. El archivo temporal descargado se eliminó al finalizar el análisis; no se incorporó al repositorio ni a Supabase.
+
+La evidencia secundaria de Baqino sí aporta direcciones de paradas por sentido para 67 y 161B sobre Laprida, pero no sustituye un padrón oficial ni el relevamiento físico. Ver el detalle en `docs/pilot-laprida.md`.
+
+
+## Auditoría descargada del padrón municipal de paradas (2026-11-28)
+
+La vista oficial «Paradas de colectivos» de Vicente López permite exportar un XLSX. Se descargó el archivo mediante el endpoint de exportación enlazado por la propia vista y se inspeccionó localmente. La ficha declara última publicación 18-12-2019 y frecuencia anual. El XLSX descargado contiene 999 registros y campos de latitud, longitud, nombre de parada, línea, ramal, sentido, estado y nombre modificado.
+
+Filtro de nombre que contiene «Laprida»: **42 registros**, distribuidos en 37 de línea 161 / ramal 161B y 5 de línea 110 / ramal 110B. No hay registros de línea 67 en ese subconjunto. Estados: 35 `Ok`, 5 `Modificacion`, 1 `ok` y 1 `Baja`. El campo `sentido` contiene 0/1, pero su significado no está documentado en la ficha; no asignar ida/vuelta por inferencia.
+
+Se generó `docs/municipal-stop-candidates-laprida-2019.csv` con las 42 filas originales y dos columnas de control agregadas (`field_verified=NO`, `internal_stop_id=PENDIENTE`). No se alteraron coordenadas ni nombres.
+
+**Clasificación:** fuente primaria municipal histórica y georreferenciada; útil para comparación y priorización de campo, insuficiente para producción por su fecha de publicación, estados pendientes y ausencia de definición de sentido. La falta de línea 67 en este archivo no prueba ausencia actual del servicio. No importar a Supabase ni publicar hasta recibir padrón actualizado y completar verificación física.
+
+Vista oficial y metadatos: https://vicentelopez.opendata.junar.com/dataviews/247620/paradas-de-colectivos/
+
+
+## Confirmación adicional de jurisdicción y antigüedad — 2026-11-29
+
+- La publicación oficial de Argentina.gob.ar sobre líneas del AMBA incluye expresamente las líneas **67 y 161** dentro de las líneas de jurisdicción nacional. Esto permite orientar la gestión de datos hacia Secretaría de Transporte/CNRT/SIGO, pero no confirma por sí mismo el recorrido actual por Laprida ni sus paradas. Fuente: https://www.argentina.gob.ar/transporte/ya-podes-pagar-el-colectivo-con-tarjetas-de-debito-credito-o-qr-desde-el-celular/amba.
+- La Resolución 42/2026 crea SIGO como evolución del sistema de gestión de flota. Establece que los datos SIGO/SUBE son oficiales; la Secretaría/CNRT compilan y actualizan información, que se remite en formato GTFS; y la Dirección Nacional de Implementación y Seguimiento del SUBE administra los accesos y aprueba solicitudes. Por lo tanto, la vía adecuada para 67/161 es solicitar los datos GTFS y, si corresponde, posiciones no confidenciales mediante el canal oficial; no asumir que existe un endpoint público irrestricto. Fuente: https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto.
+- Precisión del KML nacional: aunque la ficha general del dataset informa actualización 12-04-2023, el recurso individual «Recorrido por línea» figura con último cambio 15-06-2022 y actualización eventual. No tratarlo como recorrido vigente sin contraste. Fuente: https://datos.transporte.gob.ar/dataset/recorridos-de-servicios-de-colectivos-amba/archivo/434c8107-b3ae-46cc-919e-a98b603c1ced.
+
+**Consecuencia para el piloto:** mantener 67 y 161 como líneas objetivo de la solicitud de información a SIGO/Secretaría de Transporte; pedir para cada una GTFS vigente (routes, trips, stops, stop_times, calendar/calendar_dates, shapes y feed_info), período de validez, fecha de última actualización, jurisdicción/ramal y disponibilidad de posiciones de vehículos con timestamp. Hasta recibir y validar esa información, no publicar líneas, paradas, horarios ni ETA como vigentes.
+
+
+## Revisión de catálogo oficial y preparación de inventario — 2026-11-29
+
+### BA Data: recursos recientes, pero fuera del piloto
+
+La organización oficial de Transporte y Obras Públicas lista al 25-11-2026 los recursos «Colectivos: paradas», «Colectivos: GTFS Frequency» y «Colectivos: GTFS». El recurso de paradas se describe genéricamente como AMBA; sin embargo, la inspección directa del CSV descargable ya documentada en este archivo demostró que sus 7.027 registros son de CABA y no contienen Laprida. Los feeds GTFS de colectivos de BA Data se describen como correspondientes a CABA. La fecha reciente de actualización del catálogo no debe confundirse con la fecha del contenido del archivo ni con cobertura en Vicente López.
+
+Fuentes oficiales:
+- Organización y fechas de actualización: https://data.buenosaires.gob.ar/organization/transporte-y-obras-publicas
+- Colectivos: GTFS Frequency: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs-frequency
+- Colectivos: GTFS: https://data.buenosaires.gob.ar/dataset/colectivos-gtfs
+- Colectivos: paradas: https://data.buenosaires.gob.ar/dataset/colectivos-paradas
+
+### Auditoría reproducible del padrón municipal histórico
+
+Se agregó scripts/audit-municipal-candidates.mjs, con prueba automatizada scripts/test-municipal-candidates.mjs. El informe reproducible se guarda en docs/municipal-stop-candidates-audit-2026-11-29.json.
+
+Resultado sobre el archivo municipal publicado en 2019:
+- 42 registros históricos: 37 de línea 161B y 5 de línea 110B.
+- 38 coordenadas físicas únicas; 4 coordenadas están compartidas por registros 110B/161B.
+- Estados originales: 35 Ok, 1 ok, 5 Modificacion y 1 Baja.
+- 42/42 registros siguen sin verificación de campo y sin ID interno definitivo.
+- 0 registros de línea 67.
+- El informe queda marcado explícitamente HISTORICAL_CANDIDATES_ONLY y publishable:false.
+
+Los cuatro pares de coordenadas compartidas deben tratarse como una misma ubicación geográfica candidata con más de una línea, no como dos paradas separadas por defecto. Aun así, la ubicación física, el poste, el sentido, el estado y la vigencia necesitan verificación: compartir coordenadas no autoriza fusionar IDs operativos ni generar carteles.
+
+### Decisión
+
+No importar estos candidatos a public.stop ni dibujarlos como paradas vigentes a pasajeros. Usarlos únicamente como inventario de investigación para solicitar actualización al municipio y planificar verificación de campo. Para 67, el padrón municipal de 2019 no aporta registros sobre Laprida; la presencia de la línea se apoya por ahora en documentación de recorrido secundaria y debe confirmarse con la autoridad/operador.
+
+
+## Confirmación normativa de recorridos — 2026-11-29
+
+### Línea 161, Recorrido B por Villa Martelli
+
+Se encontró un anexo oficial de parámetros operativos de la línea 161, fechado el 17-07-2024. Define expresamente el Recorrido B «por Villa Martelli» y su itinerario de ida incluye Francisco N. de Laprida después de salir del carril del Metrobús Norte-Maipú; el regreso también incluye Francisco Narciso de Laprida antes de ingresar nuevamente al carril del Metrobús. El anexo establece una frecuencia regulatoria de referencia para horas pico del Recorrido B de entre un servicio cada 5:30 y cada 6:30 minutos, pero esto NO es un horario en parada ni una garantía de frecuencia observada hoy.
+
+Fuente primaria: https://www.argentina.gob.ar/sites/default/files/if-2024-75277725-apn-dntap_mtr.pdf
+
+Conclusión: queda confirmada documentalmente la circulación del Recorrido B de la línea 161 por Laprida en el anexo operativo de 2024. Aún faltan paradas físicas vigentes, GTFS/horarios por parada y verificación de cambios posteriores.
+
+### Línea 67
+
+La Resolución 50/2019 confirma que la cabecera del ramal A de la línea 67 se encontraba en Güemes y French, Villa Martelli, y autoriza prolongarla hacia Munro. El cuadro tarifario oficial publicado en 2023 identifica como puntos del recorrido D. French y Gral. Güemes y Av. Mitre y Av. Gral. Paz. Estas fuentes apoyan que la línea sirve el entorno de Villa Martelli, pero no reemplazan una descripción primaria vigente que certifique cada tramo de Laprida ni las paradas actuales.
+
+Fuentes primarias:
+- Resolución 50/2019: https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-50-2019-321773
+- Cuadro tarifario oficial línea 67 (valores desde enero de 2023): https://www.argentina.gob.ar/sites/default/files/cnrt/L067.pdf
+
+Conclusión: mantener línea 67 como objetivo prioritario de confirmación oficial de trazado/paradas. No transformar direcciones de páginas secundarias en coordenadas ni horarios.

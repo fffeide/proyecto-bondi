@@ -1,0 +1,704 @@
+﻿{
+  "source_status": "HISTORICAL_CANDIDATES_ONLY",
+  "publishable": false,
+  "row_count": 42,
+  "unique_coordinate_count": 38,
+  "shared_coordinate_count": 4,
+  "shared_locations": [
+    {
+      "lat": -34.55270348,
+      "lon": -58.51444355,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "source_rows": [
+        33,
+        34
+      ]
+    },
+    {
+      "lat": -34.55354332,
+      "lon": -58.51667802,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "source_rows": [
+        35,
+        36
+      ]
+    },
+    {
+      "lat": -34.55371526,
+      "lon": -58.51663735,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "source_rows": [
+        37,
+        38
+      ]
+    },
+    {
+      "lat": -34.55434601,
+      "lon": -58.51826045,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "source_rows": [
+        40,
+        41
+      ]
+    }
+  ],
+  "rows_by_line": {
+    "LINEA 110": 5,
+    "LINEA 161": 37
+  },
+  "rows_by_source_status": {
+    "Baja": 1,
+    "Modificacion": 5,
+    "Ok": 35,
+    "ok": 1
+  },
+  "unverified_field_rows": 42,
+  "pending_internal_ids": 42,
+  "line_67_rows": 0,
+  "locations": [
+    {
+      "lat": -34.53564785,
+      "lon": -58.47799255,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 1518"
+      ]
+    },
+    {
+      "lat": -34.53584301,
+      "lon": -58.47880271,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 1591"
+      ]
+    },
+    {
+      "lat": -34.53757318,
+      "lon": -58.48237372,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 1901-1999"
+      ]
+    },
+    {
+      "lat": -34.5379139,
+      "lon": -58.48272691,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Modificacion"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2002-2100"
+      ]
+    },
+    {
+      "lat": -34.53847923,
+      "lon": -58.4839208,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Modificacion"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2020"
+      ]
+    },
+    {
+      "lat": -34.53872862,
+      "lon": -58.4847749,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2079"
+      ]
+    },
+    {
+      "lat": -34.53960035,
+      "lon": -58.48626877,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2212"
+      ]
+    },
+    {
+      "lat": -34.53985245,
+      "lon": -58.48718966,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Modificacion"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2301-2399"
+      ]
+    },
+    {
+      "lat": -34.54017584,
+      "lon": -58.4874931,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2310"
+      ]
+    },
+    {
+      "lat": -34.54107125,
+      "lon": -58.48963068,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2497"
+      ]
+    },
+    {
+      "lat": -34.54137202,
+      "lon": -58.48989511,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Modificacion"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2602-2700"
+      ]
+    },
+    {
+      "lat": -34.54213851,
+      "lon": -58.49194316,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2683"
+      ]
+    },
+    {
+      "lat": -34.54243896,
+      "lon": -58.4922055,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2720"
+      ]
+    },
+    {
+      "lat": -34.5427334,
+      "lon": -58.49317138,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2795"
+      ]
+    },
+    {
+      "lat": -34.54315509,
+      "lon": -58.49370144,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Modificacion"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 2902-3000"
+      ]
+    },
+    {
+      "lat": -34.5440921,
+      "lon": -58.49598504,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3052-3100"
+      ]
+    },
+    {
+      "lat": -34.54586134,
+      "lon": -58.49982881,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3401-3449"
+      ]
+    },
+    {
+      "lat": -34.54621019,
+      "lon": -58.50020451,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3452-3456"
+      ]
+    },
+    {
+      "lat": -34.5468985,
+      "lon": -58.50203316,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3589"
+      ]
+    },
+    {
+      "lat": -34.54726523,
+      "lon": -58.5024429,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3606"
+      ]
+    },
+    {
+      "lat": -34.54824154,
+      "lon": -58.50465279,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3814"
+      ]
+    },
+    {
+      "lat": -34.54841904,
+      "lon": -58.50544963,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Baja"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3841-3899"
+      ]
+    },
+    {
+      "lat": -34.54895977,
+      "lon": -58.50661201,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 3995"
+      ]
+    },
+    {
+      "lat": -34.54922688,
+      "lon": -58.50682569,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4020"
+      ]
+    },
+    {
+      "lat": -34.54988773,
+      "lon": -58.50862978,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4125-4165"
+      ]
+    },
+    {
+      "lat": -34.55022377,
+      "lon": -58.50899208,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4218"
+      ]
+    },
+    {
+      "lat": -34.55085254,
+      "lon": -58.51077469,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4375"
+      ]
+    },
+    {
+      "lat": -34.55119665,
+      "lon": -58.51117028,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4408-4426"
+      ]
+    },
+    {
+      "lat": -34.55171843,
+      "lon": -58.51229731,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4502-4586"
+      ]
+    },
+    {
+      "lat": -34.55150428,
+      "lon": -58.51220974,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4547"
+      ]
+    },
+    {
+      "lat": -34.55243432,
+      "lon": -58.51423561,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4651-4699"
+      ]
+    },
+    {
+      "lat": -34.55270348,
+      "lon": -58.51444355,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4722"
+      ]
+    },
+    {
+      "lat": -34.55354332,
+      "lon": -58.51667802,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4901-4909"
+      ]
+    },
+    {
+      "lat": -34.55371526,
+      "lon": -58.51663735,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 4914"
+      ]
+    },
+    {
+      "lat": -34.5542442,
+      "lon": -58.51771418,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 5010-5090"
+      ]
+    },
+    {
+      "lat": -34.55434601,
+      "lon": -58.51826045,
+      "lines": [
+        "110",
+        "161"
+      ],
+      "branches": [
+        "110B",
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 5051"
+      ]
+    },
+    {
+      "lat": -34.554763,
+      "lon": -58.51872834,
+      "lines": [
+        "110"
+      ],
+      "branches": [
+        "110B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 5112"
+      ]
+    },
+    {
+      "lat": -34.55541932,
+      "lon": -58.51999344,
+      "lines": [
+        "161"
+      ],
+      "branches": [
+        "161B"
+      ],
+      "statuses": [
+        "Ok"
+      ],
+      "source_names": [
+        "Francisco Narciso de Laprida 5228"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Backlog maestro — Proyecto Bondi
 
-Última actualización: 2026-11-28
+Última actualización: 2026-11-29
 
 Este documento es el backlog vivo del proyecto. Consolida el PRD original, las decisiones posteriores, el trabajo ya aplicado en GitHub/Supabase, el relevamiento de Laprida y los bloqueos reales de infraestructura. El PRD inicial es referencia de alcance y formato; no reemplaza ni revierte decisiones posteriores.
 
@@ -13,6 +13,9 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 - No se considera implementado algo por estar documentado. No publicar ni desplegar sin autorización expresa.
 
 ## Decisiones vigentes (no reabrir salvo nueva instrucción)
+
+- Responsable adulta del sitio: **Mariela Lois** (madre del usuario; aceptación confirmada por el usuario); correo público: **holatabora.ar@gmail.com**.
+- Dominio público/canónico: **https://bondi.tabora.ar**, ya asociado al Worker `proyecto-bondi` en Cloudflare con TLS habilitado. La publicación de cambios sigue requiriendo autorización expresa.
 
 - Nombre interno: **Proyecto Bondi**. “Parada Viva” fue provisional; el nombre público sigue pendiente.
 - Es el único producto que llevará públicamente la firma **by Tábora**.
@@ -35,11 +38,11 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 | Supabase | Hecho — base inicial | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, estado saludable. Esquema inicial de 15 tablas y RLS habilitado. |
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
 | Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
-| Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario ya solicitó token de API Transporte pero el correo no llegó; recuperar/reclamar credencial y luego probar cobertura. 67/161 siguen como candidatas; GPS no verificado. |
+| Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario solicitó token de API Transporte, no recibió el correo y ya envió seguimiento a soporte; respuesta pendiente. Cuando llegue, probar cobertura y frescura. 67/161 siguen como candidatas; GPS no verificado. |
 | Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
-| Frontend | Preview Ya Viene implementada | **Hecho — preview visual.** `src/index.js` contiene la interfaz mobile-first, tabs Parada/Mapa/Info y estados vacíos honestos. No es producto operativo ni consume datos reales. Falta revisión visual externa y conexión futura a fuentes verificadas. |
-| Cloudflare | Preview rediseñada desplegada | Worker `proyecto-bondi`, URL `https://proyecto-bondi.fedeeeloiss.workers.dev/`, versión `2824febc-1326-4fa1-a181-39b78fb4809e` al 100%. No es producción ni muestra datos operativos. |
+| Frontend | Preview local fiel al ZIP de Claude | **Hecho — fidelidad visual, operativa parcial y sin datos ficticios.** HTML original intacto; CSS original preservado y extendido solo para mapa/búsqueda. Se retiraron ETAs/recorridos simulados, parada ficticia, comercios/cupones, ranking y login de mentira. Llegadas y cuenta indican claramente que no hay servicio conectado. Preview local `http://127.0.0.1:8789`; `npm test` PASS el 29-11-2026. |
+| Cloudflare | Despliegue anterior separado | El Worker `proyecto-bondi` conserva una preview anterior; no contiene ni sirve el frontend fiel de este workspace. No desplegar ni sincronizar sin autorización expresa. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
 
@@ -370,6 +373,120 @@ La sección anterior «Avance de integración del frontend nuevo» sobrestimó l
 **Cloudflare verificado por API:** el Worker `proyecto-bondi` tiene como despliegue activo la versión 33 (`7ebd135a-1b92-4cd6-9887-e3bcb307a665`, 100%). Su source map corresponde a la página anterior Ya Viene; el Worker activo no contiene los assets estáticos de la nueva rama. Por lo tanto, el frontend Bondi nuevo no está publicado. La rama `main` permanece separada y no se modificó con esta corrección.
 
 
+## Actualización de integración Claude — 2026-11-28 (prevalece sobre estados anteriores del frontend)
+
+Se creó el workspace aislado `proyecto-bondi-claude-faithful` a partir de `bondi-frontend.zip`. Este workspace es el objetivo de trabajo actual; no confundirlo con `proyecto-bondi-qa` ni con el Worker desplegado.
+
+- **Frontend fiel a Claude:** Hecho en preview local. HTML y CSS idénticos por SHA-256; JavaScript original reconstruible byte por byte al retirar únicamente el adaptador de búsqueda. Checker y typecheck pasan.
+- **Preview local:** `http://127.0.0.1:8789`; raíz HTTP 200.
+- **API pública de paradas:** endpoint conectado a Supabase y restringido por RLS a imports publicados. Hoy responde catálogo vacío porque no hay import publicado.
+- **Import remoto existente:** hay un import OpenStreetMap en estado `draft` con 21 stops, 3 routes, 6 trips y 39 stop_times. No se publica: no está validado como fuente oficial/actual del piloto.
+- **No considerar funcionales todavía:** GPS/ETA, seguimiento persistente, actividad/puntos, ranking real, autenticación, beneficios/cupones y canjes. El ZIP contiene demostraciones locales que se preservan visualmente; los servicios reales deben reemplazar la lógica por detrás cuando existan fuentes, esquema y políticas validados.
+- **Siguiente prioridad:** conseguir y verificar datos reales de paradas/GTFS para Laprida; después completar calendario/frecuencias/shapes y el servicio de horarios. GPS solo tras autorización y medición de frescura.
+- **Restricciones:** no modificar HTML/CSS ni ejemplos/textos/secciones; no publicar el import draft; no sincronizar GitHub ni desplegar Cloudflare sin autorización expresa.
+
+QA detallado: `docs/qa-claude-faithful-2026-11-28.md`.
+
+
+### Segunda pasada de integración — 2026-11-28
+
+- `GET /api/stops` ahora incluye procedencia del feed publicado (`source`, `source_version`, `published_at`) y servicios agrupados por línea/sentido/destino, con duplicados eliminados y orden natural de líneas.
+- Se reforzó el manejo de JSON inválido del proveedor y se corrigió la normalización Unicode de búsqueda.
+- Suite automatizada de Worker creada; `npm test` ejecuta tests del API, preservación visual y typecheck.
+- Resultado: PASS en tests Worker, checker de fidelidad y typecheck. Preview 8789 devuelve HTTP 200; API real correctamente informa catálogo vacío.
+- Limitación explícita: los tests de catálogo publicado usan fixture simulado; no hay una parada publicada real para E2E. No se cambió el HTML/CSS ni el comportamiento visual del ZIP. No se aplicó DDL ni se desplegó.
+
+
+## Actualización — extracción ZIP GTFS local — 2026-11-28
+
+- Implementado extractor ZIP sin dependencias: `scripts/extract-gtfs-zip.mjs`.
+- Controles: máximo 100 archivos, 20 MB por archivo, 50 MB total descomprimido, ratio máximo 200:1, solo TXT raíz, sin traversal/rutas anidadas, symlinks, cifrado, ZIP64 ni multidisco; verificación CRC32 y tamaño; limpieza de extracción parcial.
+- Tests sintéticos de ZIP válido, traversal, ZIP inválido, CRC manipulado y destino ya existente: PASS.
+- CLI Windows corregida con `fileURLToPath` en extractor y validador.
+- Suite completa `npm test`: PASS (Worker, validador GTFS, extractor ZIP, fidelidad Claude, typecheck).
+- Comandos: `npm run extract:gtfs -- <feed.zip> <carpeta-nueva>`; después `npm run validate:gtfs -- <carpeta>`.
+- Sigue sin existir importación a Supabase ni publicación. ZIP64/subdirectorios no están soportados. La cobertura de Laprida y vigencia oficial siguen sin verificarse.
+
+- Prueba adicional de CLI E2E en Windows/PowerShell: ZIP GTFS sintético comprimido con Compress-Archive → extracción mediante `extract-gtfs-zip.mjs` → validación mediante `validate-gtfs.mjs`; 6 TXT/465 bytes, cero errores, advertencia esperada sin frecuencias, cobertura marcada no verificada y publicación prohibida. PASS.
+- Revisión final de preview local: `/health` HTTP 200, Supabase configurado, auth/GPS no configurados; `/api/stops?q=Laprida` HTTP 200 con catálogo vacío. Se mantiene el fail-closed esperado.
+- Git no está instalado/disponible en PATH de la PC; no se intentó autorizar ni usar GitHub.
+
+
+## Continuación técnica — 2026-11-28 (GTFS y seguridad)
+
+- **Hecho local:** extractor ZIP GTFS seguro y validador estructural implementados; pruebas unitarias y E2E con ZIP sintético pasan. Esto no acredita cobertura real de Villa Martelli.
+- **Hecho local:** propuesta de ampliación GTFS guardada en `supabase/proposals/gtfs-schedule-support-proposal.sql`, fuera de las migraciones. Incluye servicios, calendario, excepciones, frecuencias, shapes y metadata del feed; lectura pública restringida a imports publicados y sin grants de escritura para clientes.
+- **Pendiente P0:** reconciliar migraciones originales y snapshot con el esquema remoto. No reconstruir SQL histórico por inferencia ni aplicar la propuesta todavía.
+- **Auditoría Supabase (solo lectura):** 15 tablas con RLS; siete tablas sin policies continúan sin grants públicos/autenticados, intencionalmente cerradas; protección de contraseñas filtradas desactivada; 13 índices sin uso, no eliminar sin mediciones. Revisar habilitación de leaked password protection antes de abrir autenticación a usuarios externos.
+- **Bloqueo de datos:** no hay import GTFS publicado; el único import observado es OSM en draft. No promoverlo ni mostrarlo como oficial.
+- **No realizado:** no se modificó Supabase remoto, no se publicó feed, no se tocó GitHub, no se desplegó Cloudflare.
+
+
+- 2026-11-28: refuerzo del validador GTFS con chequeos de `shapes.txt`, `route_type` y duplicados de calendario; tests específicos añadidos. `npm test` completo PASS (exit code 0). La propuesta SQL de calendario/frecuencias/shapes sigue sin aplicarse y el único import remoto observado sigue en draft.
+
+
+## Ajuste de semántica FK GTFS — 2026-11-28
+
+- La propuesta `supabase/proposals/gtfs-schedule-support-proposal.sql` usa `ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED` en las FK compuestas `trip(import_id, service_id)` → `gtfs_service` y `trip(import_id, shape_id)` → `gtfs_shape`.
+- Esto permite eliminar el conjunto completo de datos GTFS de un import dentro de una misma transacción, manteniendo la integridad referencial al finalizar; no permite borrar individualmente un servicio o shape referenciado.
+- Las FK existentes de `report` y `sign` con `ON DELETE RESTRICT` siguen pudiendo impedir el borrado físico de imports históricos. La política operativa es conservar/archivar esos imports, no prometer hard delete incondicional.
+- Cambio aplicado únicamente a la propuesta SQL local y documentación. No se creó migración, no se ejecutó DDL remoto, no se modificó Supabase, no se tocó GitHub ni se desplegó Cloudflare.
+- Verificación local: `npm test` PASS (Worker API, validador GTFS, extractor ZIP, hashes/fidelidad HTML-CSS y typecheck), exit code 0.
+
+
+## Gestión de fuentes oficiales — 2026-11-28 (continuación)
+
+- Se confirmó en el portal oficial de Datos Abiertos de Vicente López el canal de consulta **datos.abiertos@vicentelopez.gov.ar**. Se preparó un borrador específico para solicitar padrón georreferenciado actualizado de Laprida, IDs, coordenadas, líneas/ramales/sentidos, fecha de relevamiento, metodología, licencia y archivo de recorridos.
+- Se confirmó el procedimiento oficial de acceso a información pública nacional por TAD y la guía específica de CNRT. Se preparó un segundo borrador para pedir GTFS vigente, inventario de paradas y documentación/condiciones de acceso a posiciones vehiculares.
+- Borradores: [docs/solicitudes-informacion-publica-bondi-2026-11-28.md](./solicitudes-informacion-publica-bondi-2026-11-28.md).
+- **Estado: preparados, no enviados.** No se envió ningún correo ni trámite. El correo municipal se publica como canal de consultas de Datos Abiertos; no equivale por sí mismo a una presentación formal de acceso a información pública.
+- Para la solicitud nacional, TAD requiere autenticación y selección del organismo. Se recomienda que la gestione una persona adulta responsable; si no se identifica al organismo custodio, usar la opción de derivación/no identificado si está disponible.
+- El portal municipal declara que sus conjuntos deben acompañarse de metadatos de fuente, fecha, formato, licencia y actualización. Estos datos se incorporaron expresamente al pedido.
+- Fuentes oficiales: portal municipal https://vicentelopez.opendata.junar.com/home ; política https://www.vicentelopez.gov.ar/politica-datos-abiertos ; TAD https://www.argentina.gob.ar/solicitar-informacion-publica ; CNRT https://www.argentina.gob.ar/transporte/cnrt/transparencia/pedinos-informacion .
+
+
+## Segunda revisión de acceso a datos — 2026-11-28
+
+- **API Transporte GCBA:** se verificó el formulario oficial específico de recuperación de token: https://api-transporte.buenosaires.gob.ar/recupera-tu-token . Próximo paso manual: usar el mismo correo del registro. Si falla, escribir a `apitransporte@buenosaires.gob.ar`, contacto del área responsable que figura en BA Data. Se preparó un borrador de seguimiento en `docs/data-sources.md`; no se envió.
+- **SIGO:** se revisó el texto completo de la Resolución 42/2026 y el Anexo I. La Dirección Nacional de Implementación y Seguimiento SUBE administra los datos y aprueba solicitudes; pueden ser usuarios prestadoras habilitadas, organismos públicos, Nación Servicios y otros usuarios expresamente autorizados. No hay acceso automático para Proyecto Bondi. Mantener la solicitud RAIP para datos no confidenciales y preguntar por mecanismo de autorización si corresponde.
+- **Calidad API GCBA:** la página institucional advierte que la versión actual puede estar desactualizada o contener imprecisiones y que se desarrolla API 2.0. Aunque llegue el token, la API sigue siendo experimental/auxiliar hasta validar cobertura real de Laprida, timestamps y consistencia con recorridos.
+- Fuentes: https://api-transporte.buenosaires.gob.ar/recupera-tu-token ; https://data.buenosaires.gob.ar/dataset/api-transporte-publico ; https://buenosaires.gob.ar/movilidad-e-infraestructura/movilidad/api-transporte ; https://www.argentina.gob.ar/normativa/nacional/norma-427529/texto ; https://www.argentina.gob.ar/sites/default/files/infoleg/res42-1-427529.pdf .
+
+
+## Actualización de estado — contacto API y evidencia de recorridos (2026-11-28)
+
+- **API Transporte GCBA:** el usuario confirma que ya envió el correo de seguimiento a apitransporte@buenosaires.gob.ar después de no recibir el token ni el correo del formulario de recuperación. Estado: **enviado, esperando respuesta**. No volver a pedir que repita recuperación. Cuando responda el organismo, comprobar si se generó la credencial y luego medir cobertura/frescura; token no equivale a cobertura de Villa Martelli.
+- **Recorridos 67/161:** nueva evidencia secundaria en Baqino, que recompila datos y declara para la línea 161 un archivo GCBA fechado 2026-09-03 bajo CC-BY-2.5-AR. Sus páginas listan múltiples direcciones sobre Laprida por ramal/sentido para 67 y 161. Refuerza su condición de candidatas y permite preparar contraste de campo, pero no es padrón oficial municipal ni valida la ubicación actual de cada poste. No importar ni publicar automáticamente.
+- **Línea 110:** sigue como candidata a revisar; esta pasada no encontró confirmación equivalente de paradas sobre Laprida en Baqino.
+- **BA Data «Colectivos: paradas»:** catálogo oficial muestra actualización visible 21-09-2026 y lo describe como AMBA; la vista previa previamente inspeccionada parece contener campos de CABA. Cobertura de Vicente López sigue sin probarse hasta descargar y filtrar el recurso vigente.
+- Fuentes: https://baqino.com.ar/linea/67/ ; https://baqino.com.ar/linea/161/ ; https://data.buenosaires.gob.ar/organization/transporte-y-obras-publicas .
+
+
+## Validación de cobertura de fuentes — resultado 2026-11-28
+
+- **BA Data Colectivos: paradas:** inspección directa del CSV oficial: 7.027 filas, contenido de CABA, rango lon -58.5304892 a -58.34234 / lat -34.7006587 a -34.53648, cero registros con calle Laprida. El paquete recibió actualización de metadatos en 2026, pero el CSV conserva fecha de modificación 2019-08-08. **Descartado como fuente de paradas del piloto.**
+- **Baqino 67/161:** páginas secundarias publican direcciones de Laprida por sentido/ramal; 67 tiene advertencia de destino no confirmado y 161B muestra un tramo explícito. Sirve para preparar relevamiento de calle, no para importar registros definitivos.
+- **Próximo paso de campo:** convertir estas direcciones en checklist de verificación física cuando se coordine una visita; no inventar coordenadas ni cantidad de carteles a partir de los listados.
+
+
+## Preparación del relevamiento presencial — 2026-11-28
+
+- Creado `docs/field-survey-laprida.md` con checklist por direcciones candidatas 67A/161B, fichas de parada física, campos de coordenadas/precisión, lado de calle, sentido, evidencia y confianza.
+- Es una plantilla, no un inventario: ninguna casilla está marcada como verificada y no se generaron coordenadas ni IDs definitivos.
+- El relevamiento deberá realizarse acompañado por una persona adulta responsable. No instalar señalética ni fotografiar personas/datos personales.
+- Estado de gestiones: correo a API Transporte enviado por el usuario, respuesta pendiente; consulta municipal y pedido formal TAD siguen como borradores no enviados.
+
+
+## Actualización de evidencia municipal — 2026-11-28 (auditoría XLSX)
+
+**Nuevo hallazgo verificado:** se descargó e inspeccionó el XLSX enlazado por la vista oficial municipal «Paradas de colectivos». Contiene 999 registros; el filtro por Laprida devuelve 42 filas georreferenciadas: 37 de línea 161B y 5 de línea 110B. No aparecen filas de línea 67. Hay 35 estados `Ok`, 5 `Modificacion`, 1 `ok` y 1 `Baja`. La ficha municipal informa última publicación 18-12-2019 y frecuencia anual; el significado de `sentido` 0/1 no está explicado.
+
+**Artefacto local:** `docs/municipal-stop-candidates-laprida-2019.csv`, con 42 filas y campos de control `field_verified=NO` / `internal_stop_id=PENDIENTE`.
+
+**Corrección de estado:** la gestión de datos oficiales ahora tiene un padrón municipal histórico concreto para contrastar; no debe describirse como ausencia total de datos municipales. Sigue sin ser apto para producción por antigüedad y estados ambiguos. Las 42 filas son candidatas, no paradas verificadas. No se importaron a Supabase, no se generaron QR y no se desplegó nada.
+
+**Próximas tareas locales:** cruzar CSV municipal con direcciones de Baqino 67/161, detectar coincidencias y diferencias de ubicación, separar 110/161B y priorizar inspección de los registros `Modificacion`/`Baja`. Solicitar al Municipio el XLSX actualizado y el diccionario de campos, especialmente semántica de `sentido` y `estado`.
+
 ## Requisitos recuperados de Sticky Notes — 2026-11-28
 
 Se localizó una nota de Sticky Notes vinculada a **Bondi**. Se transcribieron sus pedidos al backlog; no se modificó la interfaz ni se implementaron todavía. Los puntos se ordenan por dependencias y se aclaran los aspectos que necesitan definición.
@@ -406,28 +523,137 @@ Se localizó una nota de Sticky Notes vinculada a **Bondi**. Se transcribieron s
 - El precio de Bondi+ queda como propuesta pendiente de confirmar; no crear checkout ni publicar una tarifa todavía.
 - **Restricción visual vigente:** no modificar ningún píxel del frontend fiel al ZIP de Claude (HTML/CSS, textos, fuentes, colores, íconos, espaciados, secciones ni layout) hasta que el usuario levante expresamente esa restricción o apruebe una nueva versión de diseño. Estos pedidos quedan registrados para una etapa posterior; no autorizan cambios inmediatos en la UI.
 
-## Estado verificado del frontend Bondi nuevo — 2026-11-28
 
-- El diseño entregado por el usuario vive en el repositorio separado `fffeide/bondi-frontend`. Se importó como referencia en `fffeide/proyecto-bondi`, rama `integration/bondi-frontend-v1`; la rama está 25 commits por delante de `main` y no está fusionada.
-- La primera auditoría encontró que el JavaScript servido era una copia exacta del prototipo y conservaba datos falsos (líneas/ETA, comercios, cupones, ranking, puntos, login simulado y temporizadores), pese a que la documentación decía que ya se habían quitado.
-- Corrección aplicada solo en la rama de integración: nuevo adaptador de interfaz sin simulaciones; búsqueda contra `GET /api/stops?q=...`; estados vacíos para beneficios, actividad y cuenta; mapa marcado como no disponible; sin solicitud de geolocalización; fuentes remotas eliminadas y CSP/Permissions-Policy ajustadas para no permitir geolocalización ni Google Fonts.
-- Validación estática y parseo sintáctico del JS/Worker/checker: correctos. El comando `npm run check:frontend` todavía no fue ejecutado en un entorno Node; falta prueba de navegador, responsive 375 px y flujos de extremo a extremo.
-- El Worker `proyecto-bondi` sigue sirviendo la versión anterior Ya Viene. Cloudflare informa como despliegue activo la versión 33 (`7ebd135a-1b92-4cd6-9887-e3bcb307a665`, 100%); el source map confirma el HTML anterior y el Worker no contiene los assets del frontend nuevo. No se desplegó la rama de integración.
-- Supabase y sus migraciones no se modificaron durante esta corrección.
+## Actualización de prioridades — 2026-11-29
 
-**Siguiente secuencia:** ejecutar `npm run check:frontend` en Node; levantar `wrangler dev` con la configuración de esta rama; revisar visualmente la interfaz original en móvil/desktop; verificar que no reaparezcan mocks y que los estados 503 sean claros; recién después preparar PR hacia `main`. No fusionar ni desplegar sin autorización explícita.
+- **Mapa base:** corrección local aplicada y probada con teselas Esri (HTTP 200), atribución incluida y CSP ajustada. El control de ubicación solicita permiso al tocarlo; falta prueba manual en teléfono.
+- **Geolocalización:** habilitada para el mismo origen en Permissions-Policy y conectada al control del mapa; no se guarda ni transmite la coordenada.
+- **Catálogo de paradas:** sigue vacío en Supabase (`GET /api/stops?q=Laprida` devuelve `available:false`). No dibujar paradas ni horarios hasta cargar datos verificados.
+- **GTFS/rutas:** sigue bloqueado por ausencia de feed vigente validado para Villa Martelli. El importador actual es diseño + extracción/validación estructural, no un importador productivo completo.
+- **Pruebas:** `npm test` PASS tras los cambios locales.
+- **Alcance:** cambios solo en workspace local `proyecto-bondi-claude-faithful`; sin deploy, sin cambios en Supabase remoto y sin cambios al HTML/CSS base de Claude (solo una regla CSS aislada para el botón del mapa).
+- **Siguiente P0:** obtener padrón municipal actualizado y feed de recorridos/horarios que cubra Laprida; después completar modelo GTFS e importar/publicar de forma versionada. GPS en vivo queda separado y deshabilitado hasta validación.
+
+Detalle técnico: `docs/progress-map-search-2026-11-29.md`.
 
 
-## Verificación técnica Bondi — 2026-11-28 (continuación)
+## Sprint 3 — inventario de paradas con trazabilidad (2026-11-29)
 
-- Se clonó la rama `integration/bondi-frontend-v1` en el PC Windows del usuario y se ejecutó `npm install` seguido de `npm run check:frontend`: salida correcta, código 0.
-- Se corrigió overflow horizontal del buscador móvil (390 px) con reglas flex/min-width; añadido al checker.
-- Se generó y añadió `package-lock.json` para que `npm ci` sea posible; se añadieron permisos explícitos para scripts de build de esbuild/workerd.
-- Se levantó Wrangler local en `http://127.0.0.1:8787`. Smoke test: `/` 200, `/health` 200, `/api/stops` 503 antes de conectar el catálogo. Se generó captura headless a 390×844; detectó desbordamiento horizontal que ya fue corregido en la rama. Falta regenerar captura tras la corrección.
-- Fuente oficial de paradas CABA fue descartada para el piloto de Villa Martelli: su metadata declara cobertura de Ciudad de Buenos Aires.
-- Se inspeccionó OpenStreetMap para el eje de Francisco Narciso de Laprida en Villa Martelli: 21 nodos de parada llamados «Laprida y ...» a menos de 12 m del eje; se identificaron patrones de relaciones OSM para líneas 67, 110 ramal 2 y 161 ramal M.
-- Importación creada en Supabase Proyecto Bondi `etuvrowgxkdgwqunerlk`: `659b38b1-7ba0-4473-85f6-82bc2314de5b`, estado `draft`, 21 paradas, 3 rutas, 6 patrones y 39 asociaciones parada-patrón. RLS mantiene los borradores ocultos al público; prueba con publishable key devuelve `[]`. No se alteraron políticas ni se publicó.
-- Worker de la rama ya consulta únicamente filas publicadas de Supabase mediante `GET /api/stops`; el binding usa la publishable key (no se expone secret/service role). La importación OSM no se considera GTFS oficial ni contiene horarios o GPS en vivo.
-- Documentación completa en `docs/frontend-integration.md` dentro de la rama de integración.
+- Se agregó un auditor reproducible para el CSV municipal histórico 2019, que maneja coordenadas con coma decimal y agrupa ubicaciones por coordenadas coincidentes.
+- Resultado: 42 filas; 37 de 161B, 5 de 110B; 38 ubicaciones únicas; 4 ubicaciones compartidas 110B/161B; 35 Ok, 1 ok, 5 Modificacion, 1 Baja; 0 línea 67.
+- Ninguna fila está verificada en campo ni tiene ID interno definitivo. El reporte marca publishable:false y no toca Supabase.
+- Se agregó test automatizado y se incorporó a npm test.
+- BA Data actualizó sus metadatos en noviembre, pero sus datasets de colectivos se describen como CABA; el CSV de paradas previamente inspeccionado no contiene Laprida. No confundir actualización del catálogo con cobertura del piloto.
+- Próximo P0 externo: pedir al municipio el padrón vigente y la metodología de sentido/estado; solicitar a Nación/SIGO los datos GTFS de 67/161 para Laprida. Hasta entonces no publicar los 38 puntos históricos.
 
-**Pendiente:** terminar una instalación limpia `npm ci` sobre la rama más reciente y repetir `npm run check:frontend`; validar el endpoint del Worker contra Supabase con la importación en draft (espera 200 + lista vacía o mensaje de borrador); regenerar screenshot; corregir/validar el responsive; verificar físicamente las paradas y los recorridos con fuente oficial/municipio/operadores antes de cambiar el estado de importación a `published`. No desplegar ni fusionar todavía.
+Detalle: docs/municipal-stop-candidates-audit-2026-11-29.json y docs/pilot-laprida.md.
+
+
+## Evidencia normativa incorporada — 2026-11-29
+
+- **161B:** anexo oficial de 17-07-2024 confirma recorrido B por Villa Martelli y menciona Laprida en ida y regreso. El documento da un parámetro de frecuencia en hora pico (5:30–6:30 min), no horarios exactos por parada ni frecuencia observada en tiempo real.
+- **67:** Resolución 50/2019 confirma cabecera en Güemes/French, Villa Martelli, y prolongación hacia Munro; cuadro tarifario oficial de 2023 incluye D. French/Güemes y Mitre/Gral. Paz. Aún falta un itinerario primario vigente que confirme el tramo exacto de Laprida y paradas.
+- Consecuencia: el trazado de 161B tiene evidencia primaria más fuerte; no inventar puntos de parada ni tratar parámetros normativos como ETA. 67 sigue como objetivo de confirmación específica.
+
+Fuentes y detalle en docs/data-sources.md y docs/pilot-laprida.md.
+
+
+- Se prepararon borradores de solicitud al Municipio de Vicente López y a Secretaría de Transporte/CNRT en `docs/data-request-drafts.md`. No se enviaron. Incluyen campos, fechas, licencias, paradas, ramales, GTFS y condiciones de datos GPS, sin pedir credenciales privadas.
+
+## Aclaración de topología de recorridos 67/161 — 2026-11-29
+
+El usuario aclara que las líneas 67 y 161 comparten el recorrido por Laprida, pero se separan en avenida Mitre: el 67 dobla por Mitre hacia General Paz y Balbín, mientras el 161 sigue derecho. El sistema debe tratarlo como **dos líneas, cada una con dos sentidos (ida y contramano/vuelta), con un tramo común y una divergencia**, no como dos trazados completamente independientes ni como un único recorrido combinado.
+
+Consecuencias:
+- El modelo de recorridos debe conservar línea + sentido como variantes navegables independientes.
+- El tramo compartido puede reutilizarse conceptualmente; las variantes se separan donde el 67 dobla por Mitre y el 161 continúa.
+- La geometría de ida y vuelta debe ser explícita; no inferir que la vuelta es una inversión exacta de la ida.
+- Las paradas se asignan por parada física, sentido y línea realmente servida; compartir calle/segmento no implica fusionar paradas.
+- La aclaración es conocimiento local aportado por el usuario. Usarla para orientar el diseño y las verificaciones, pero contrastar geometría completa, paradas y vigencia con fuente oficial/relevamiento antes de publicarlas como datos oficiales.
+
+Actualizar el contrato GTFS, la representación de shapes y el frontend del mapa para mostrar la rama correcta por línea y sentido. No crear coordenadas ni shapes a partir de esta descripción verbal.
+
+ 
+## Modelo GTFS de línea/sentido — avance local 2026-11-29
+
+- Se amplió `scripts/validate-gtfs.mjs`: valida `direction_id` (solo 0/1) y genera `routeTopology` con viajes por dirección y `shape_id` por ruta.
+- Se agregaron pruebas para ida/vuelta como dos direcciones y rechazo de `direction_id=2`.
+- Se documentó en `docs/gtfs-importer.md` cómo representar las líneas 67/161, el tramo común y la divergencia, sin asignar significado geográfico automático a 0/1.
+- **Pruebas completas:** `npm test` PASS (worker, validador GTFS, extractor ZIP, auditor municipal, fidelidad frontend y typecheck).
+- Esto es soporte de validación/modelado, no confirma un feed real, shapes, paradas ni horarios. No hubo cambios en Supabase remoto, no se desplegó y no se publicaron datos.
+- Siguiente: cuando se consiga el feed vigente, ejecutar el análisis de cobertura para 67/161, verificar las cuatro variantes (dos líneas × dos sentidos), comparar la superposición del tramo de Laprida y ubicar la bifurcación del 67 hacia Mitre. Si no hay feed, seguir con el relevamiento oficial/municipal y no fabricar geometrías.
+
+
+## Seguridad Supabase y paneles — revisión 2026-11-29
+
+- Auditoría del proyecto remoto `etuvrowgxkdgwqunerlk`: 15 tablas públicas, todas con RLS; permisos Data API mínimos; una cuenta Auth; cero Edge Functions.
+- Se confirmó que las tablas operativas `report`, `scan_event`, `sponsor`, `sponsorship`, `coupon`, `municipality` y `observed_headway` permanecen cerradas sin grants ni policies. Es intencional hasta implementar endpoints y paneles.
+- Se detectó `public.rls_auto_enable()` SECURITY DEFINER ejecutable por PUBLIC. Se revocó EXECUTE a PUBLIC/anon/authenticated, se conservó service_role y se ajustaron default privileges para funciones futuras. La migración remota `20261129131733_restrict_public_function_execution` quedó aplicada y el Security Advisor dejó de reportar ambas alertas de función SECURITY DEFINER.
+- Sigue una alerta WARN: leaked-password protection desactivada en Auth; requiere activación desde la configuración de Authentication.
+- Se creó `docs/panels-access-model.md` con matriz preliminar de admin/sponsor/municipality y criterios de aceptación. No se abrieron permisos de paneles todavía.
+- Se creó la migración local correspondiente en `supabase/migrations/20261129131733_restrict_public_function_execution.sql`.
+- No se desplegó Cloudflare, no se publicaron datos ni se modificó el frontend.
+
+
+### Seguimiento de seguridad — 2026-11-29
+
+- Se probó el event trigger `ensure_rls` creando y eliminando una tabla temporal: el RLS automático sigue funcionando tras restringir EXECUTE de la función.
+- La prueba inicial detectó que un default privilege limitado al schema no revoca el EXECUTE global de PostgreSQL sobre funciones nuevas. Se corrigió con la migración `20261129131945_revoke_global_default_function_execute`.
+- Se repitió el smoke test y pasó: tablas nuevas en public reciben RLS y funciones nuevas no quedan ejecutables por anon/authenticated.
+- Se preparó `supabase/proposals/admin-audit-log-proposal.sql`: registro append-only para acciones administrativas, visible solo a admins y escribible desde backend con service_role. Es propuesta local, no aplicada.
+
+
+### Logs y sincronización de migraciones — 2026-11-29
+
+- Se inspeccionaron los logs unificados de Supabase de las últimas 24 h. Hay actividad en pooler, Edge, Postgres, PostgREST, Realtime y Storage; no se concluyó “cero errores” porque varios orígenes no exponen el mismo campo de severidad.
+- Supabase Auth ya ofrece audit logs integrados para eventos de autenticación. La persistencia de esos logs en Postgres es opcional y queda pendiente decidir si conviene activarla.
+- Se documentó una propuesta local append-only para auditoría de acciones administrativas.
+- Se intentó recuperar las migraciones históricas con Supabase CLI 3.4.0; el CLI no tiene access token local. Se documentó el bloqueo en `supabase/migrations/README.md`. No ejecutar `db push` hasta recuperar las dos migraciones originales y reconciliar el historial.
+
+
+## Avance adicional — seguridad y paneles (2026-11-29)
+
+- [x] Revalidar Supabase remoto: 15 tablas con RLS, 9 políticas, 7 tablas operativas cerradas intencionalmente.
+- [x] Confirmar que `rls_auto_enable` y `set_updated_at` no son ejecutables desde anon/authenticated; `ensure_rls` continúa activo.
+- [x] Confirmar historial remoto de cinco migraciones.
+- [x] Endurecer propuesta local de auditoría: service_role solo INSERT, admins solo SELECT, sin UPDATE/DELETE; metadata sin secretos ni identificadores sensibles.
+- [x] Diseñar propuesta local de invitaciones de un solo uso con hash de token, expiración, revocación, email confirmado y rol/entidad definidos por servidor.
+- [ ] Recuperar los SQL originales de las primeras migraciones y reconciliar el historial antes de cualquier db push.
+- [ ] Activar protección de contraseñas filtradas en Supabase Auth Dashboard.
+- [ ] Implementar y probar el endpoint transaccional de aceptación de invitaciones.
+- [ ] Crear pruebas RLS de dos sponsors y dos municipios, más usuario sin membresía y admin.
+- [ ] Implementar panel admin después de cerrar autenticación, invitaciones y auditoría.
+
+No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archivos locales para revisión.
+
+
+## Auditoría de veracidad del frontend — 2026-11-29
+
+- Se inspeccionó el flujo de autenticación real: el Worker declara `authentication: not_configured`; el frontend anterior simulaba login local y mostraba un código como verificado sin enviar ni validar OTP. No existe integración actual de Supabase Auth/Resend en este workspace.
+- Se corrigió la preview local: se retiraron ETA y movimiento de colectivos ficticios, parada/ID de muestra, comercios y cupones inventados, ranking de usuarios, puntos por viaje y sesión falsa. Se eliminaron controles de notificaciones/ubicación que no tenían implementación. Bondi+ ya no muestra precio ni beneficios contratables.
+- Se preservó el HTML original de Claude y el CSS original. Los cambios funcionales se limitaron a datos/estados del JS y pruebas; no se hizo rediseño.
+- Se agregó `docs/frontend-truthfulness-audit-2026-11-29.md` con hallazgos, correcciones y dependencias.
+- `npm test` PASS tras los cambios: worker, GTFS, extractor ZIP, auditor municipal, propuestas de seguridad, verificación de fidelidad/veracidad y typecheck.
+- Supabase remoto sigue con cinco migraciones aplicadas; los dos SQL originales iniciales siguen ausentes localmente. No se reconstruyeron ni se ejecutó `db push`.
+- No se desplegó Cloudflare, no se hizo push, no se tocó Supabase remoto ni se publicaron datos de transporte.
+
+### Segunda pasada de veracidad UI — 2026-11-29
+
+- [x] Eliminar el temporizador latente que podía fabricar ETAs aleatorias si se cargaba un valor futuro.
+- [x] Evitar prometer avisos/lista de espera para comercios sin formulario ni backend.
+- [x] Quitar afirmaciones de combinaciones de transporte no verificadas y la barra visual que podía interpretarse como recorrido real.
+- [x] Corregir el texto de privacidad para no afirmar que reportes/seguimiento funcionan.
+- [x] Hacer explícito que el sistema de avisos todavía no está habilitado.
+- [x] Ampliar las pruebas frontend para bloquear regresiones de ETAs simuladas y afirmaciones no verificadas.
+- [x] Validar paquete de despliegue en modo dry-run: Wrangler 4.169.0 empaquetó los 3 assets y bindings sin publicar.
+- [x] Repetir `npm test`: todas las suites pasan (Worker, GTFS, ZIP, auditoría municipal, seguridad, frontend y typecheck).
+- [x] Smoke test local con configuración real de Supabase: `/` y `/health` responden 200; `/api/stops?q=Laprida` responde 200 con catálogo vacío y sin paradas inventadas.
+- [x] Añadir HSTS (max-age 1 año, sin includeSubDomains) y pruebas para HSTS, CSP, nosniff y Permissions-Policy.
+- [x] Crear `docs/launch-readiness.md` con los cuatro niveles de lanzamiento (preview, piloto, cuentas y GPS), prerequisitos y configuración Cloudflare.
+- [x] Registrar responsable declarada (Mariela Lois) y dominio definitivo (`bondi.tabora.ar`).
+- [x] Verificar en Cloudflare que `bondi.tabora.ar` está asociado al Worker `proyecto-bondi`, habilitado y con TLS.
+- [x] Corregir localmente `APP_ENV` para que `/health` diferencie producción y preview; pendiente deploy para reflejarlo en el dominio.
+- [x] Repetir `npm test` después del cambio `APP_ENV`: todas las suites PASS.
+- [x] `wrangler deploy --dry-run` vuelve a empaquetar el Worker con `APP_ENV=production` sin publicar.
+- [x] Smoke test de `wrangler dev --config wrangler.preview.jsonc`: `/health` devuelve `environment: preview` y `supabase_configured: false`.
+- [ ] Publicar únicamente después de revisión final y autorización explícita; el push a GitHub dispara Cloudflare automáticamente.

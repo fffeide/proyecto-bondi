@@ -106,18 +106,39 @@ h1.big{font-size:42px;letter-spacing:-.035em;margin:26px 0 22px;line-height:1}
 
 .ac .pl{display:grid;color:var(--txt)}
 
-/* Estados honestos de la preview: sin paradas, GPS ni cartografía verificada. */
-.map-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;background:var(--m0);color:var(--mute);text-align:center}
-.map-empty strong{color:var(--txt);font-size:16px}
-.map-empty span{max-width:270px;font-size:13px;line-height:1.5}
-.search .btn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
-.loc{color:var(--mute)}
-.pl.in{font:700 18px "DM Sans",system-ui,sans-serif}
+/* Bondi map and destination-search integration; original Claude styles above remain untouched. */
+.mapw{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+#map{display:block;width:100%;height:300px;background:var(--card);z-index:1}
+.leaflet-container{font-family:"DM Sans",sans-serif;background:var(--card)}
+.leaflet-control-attribution{font-size:10px!important}
+.leaflet-control-zoom a{color:#111!important}
+.search{position:relative;z-index:12}
+.suggestions{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.22);z-index:50;padding:6px}
+.suggestions.on{display:block}
+.suggestion{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:11px 12px;text-align:left;border-radius:12px}
+.suggestion+.suggestion{border-top:1px solid var(--line)}
+.suggestion b{font-size:14px;font-weight:700}
+.suggestion span{font-size:12px;color:var(--mute)}
+.suggestion:active{background:var(--soft)}
+.empty-result{color:var(--mute);font-size:13px}
 
-/* Responsive safeguards verified at 390px. */
-html,body{width:100%;overflow-x:hidden}
-#app{width:100%;overflow-x:clip}
-.screen{min-width:0}
-.search{width:100%;min-width:0}
-.search input{width:0;min-width:0}
-.search .btn{flex:0 0 auto;white-space:nowrap}
+/* Ajustes de legibilidad, navegación estable y marca Bondi+. */
+:root[data-theme="light"]{--bg:#FAFAFA;--card:#FFFFFF;--soft:#E8EDF4;--line:#C9D1DC;--txt:#17191D;--mute:#535D6B;--glass:rgba(250,250,250,.96);--blue:#245FE5;--green:#087A4B;--yellow:#F2B900}
+:root[data-theme="light"] .search{background:#fff;border-color:#C4CCD7}
+:root[data-theme="light"] .blk,:root[data-theme="light"] .card,:root[data-theme="light"] .set{border-color:#C9D1DC}
+:root[data-theme="light"] .tabs{background:rgba(255,255,255,.97);border-color:#C9D1DC;box-shadow:0 5px 24px rgba(20,30,45,.12)}
+:root[data-theme="light"] .tabs button.on{background:#E4EAF4;color:#17191D}
+.tabs{height:66px;align-items:stretch;box-sizing:border-box}
+.tabs button{flex:1 1 25%;min-width:0;height:52px;min-height:52px;justify-content:center;transform:none!important;transition:background .2s,color .2s}
+.tabs button:active{transform:none!important}
+.tabs button.on{transform:none!important}
+.tabs svg.i{flex:none}
+.wm .brand-mark{display:inline-block;min-width:.28em;text-align:center;color:var(--yellow)}
+#map{height:300px;min-height:300px}
+.suggestions{max-height:260px}
+.suggestion{padding:9px 11px}
+.suggestion b{font-size:13px;line-height:1.3}
+.suggestion span{font-size:11px}
+/* Control de ubicación del mapa: aparece dentro del mapa, sin alterar el layout original. */
+.bondi-locate{width:34px;height:34px;background:#fff;border:0;border-radius:4px;color:#2F6BFF;font-size:24px;line-height:30px;font-weight:700;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.bondi-locate:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
