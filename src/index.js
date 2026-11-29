@@ -236,8 +236,6 @@ async function adminAuth(request, env, action) {
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, message: "Revisá el correo e intentá de nuevo." }, 400);
     }
-    const ipLimit = await enforceRateLimit(env, "ADMIN_AUTH_IP_LIMITER", clientIp(request), "Demasiados intentos de acceso desde esta conexión. Esperá un minuto.");
-    if (ipLimit) return ipLimit;
     const emailLimit = await enforceRateLimit(env, "ADMIN_OTP_EMAIL_LIMITER", email, "Ya se solicitaron varios códigos para este correo. Esperá un minuto.");
     if (emailLimit) return emailLimit;
     try {
@@ -269,8 +267,6 @@ async function adminAuth(request, env, action) {
     if (action === "refresh" && (!payload.refresh_token || payload.refresh_token.length > 4096)) {
       return json({ ok: false, message: "La sesión venció. Volvé a ingresar." }, 401);
     }
-    const ipLimit = await enforceRateLimit(env, "ADMIN_AUTH_IP_LIMITER", clientIp(request), "Demasiados intentos de acceso desde esta conexión. Esperá un minuto.");
-    if (ipLimit) return ipLimit;
     if (action === "verify") {
       const emailLimit = await enforceRateLimit(env, "ADMIN_VERIFY_EMAIL_LIMITER", payload.email, "Demasiados códigos incorrectos para este correo. Esperá un minuto.");
       if (emailLimit) return emailLimit;
@@ -426,6 +422,14 @@ export default {
         data_status: "pilot_catalog",
         supabase_configured: Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY),
         authentication: "supabase_email_otp_admin",
+        rate_limiting_configured: [
+          env.ADMIN_AUTH_IP_LIMITER,
+          env.ADMIN_CATALOG_IP_LIMITER,
+          env.ADMIN_OTP_EMAIL_LIMITER,
+          env.ADMIN_VERIFY_EMAIL_LIMITER,
+          env.ADMIN_CATALOG_USER_LIMITER,
+          env.PUBLIC_STOPS_IP_LIMITER
+        ].every((binding) => Boolean(binding && typeof binding.limit === "function")),
         gps: "not_configured"
       });
     }
@@ -436,19 +440,23 @@ export default {
       }
 
       if (url.pathname === "/api/stops") {
-        if (request.method !== "GET") { return json({ ok: false, message: "Método no permitido." }, 405); }
         const rateLimited = await enforceRateLimit(env, "PUBLIC_STOPS_IP_LIMITER", clientIp(request), "Demasiadas consultas al catálogo. Esperá un minuto.");
         if (rateLimited) return rateLimited;
+        if (request.method !== "GET") { return json({ ok: false, message: "Método no permitido." }, 405); }
         return cachedStops(request, env, ctx);
       }
 
       if (url.pathname.startsWith("/api/admin/auth/")) {
+        const rateLimited = await enforceRateLimit(env, "ADMIN_AUTH_IP_LIMITER", clientIp(request), "Demasiados intentos de acceso desde esta conexión. Esperá un minuto.");
+        if (rateLimited) return rateLimited;
         if (request.method !== "POST") { return json({ ok: false, message: "Método no permitido." }, 405); }
         const action = url.pathname.split("/").pop();
         return adminAuth(request, env, action);
       }
 
       if (url.pathname === "/api/admin/catalog") {
+        const rateLimited = await enforceRateLimit(env, "ADMIN_CATALOG_IP_LIMITER", clientIp(request), "Demasiadas operaciones del panel desde esta conexión. Esperá un minuto.");
+        if (rateLimited) return rateLimited;
         if (!["GET", "POST", "PATCH"].includes(request.method)) { return json({ ok: false, message: "Método no permitido." }, 405); }
         return adminCatalog(request, env, getBearer(request));
       }

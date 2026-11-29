@@ -6,6 +6,7 @@ Configurados en wrangler.jsonc mediante Cloudflare Workers Rate Limiting API:
 | Binding | Clave | Límite |
 |---|---|---:|
 | ADMIN_AUTH_IP_LIMITER | IP de origen | 20 / 60 s |
+| ADMIN_CATALOG_IP_LIMITER | IP de origen, antes de validar sesión | 120 / 60 s |
 | ADMIN_OTP_EMAIL_LIMITER | Correo normalizado | 3 / 60 s |
 | ADMIN_VERIFY_EMAIL_LIMITER | Correo normalizado | 6 / 60 s |
 | ADMIN_CATALOG_USER_LIMITER | ID de usuario admin validado | 120 / 60 s |
@@ -22,6 +23,6 @@ Los endpoints devuelven HTTP 429 y Retry-After: 60 cuando se alcanza el límite.
 - La política de privacidad informa que Cloudflare procesa IP y ruta para aplicar límites temporales de abuso.
 
 ## Pruebas
-- Tests de Worker: 429 en OTP, verificación y catálogo público; 503 cuando falta el binding de autenticación en producción.
-- Wrangler dry-run: cinco bindings Rate Limit reconocidos con sus límites.
+- Tests de Worker: 429 en OTP, verificación, catálogo público y catálogo admin; 503 cuando falta el binding de autenticación en producción.
+- Wrangler dry-run: seis bindings Rate Limit reconocidos con sus límites.
 - Pendiente: confirmar despliegue en producción y verificar el comportamiento real de 429.

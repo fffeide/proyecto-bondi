@@ -7,6 +7,7 @@
   "preview_urls": false,
   "ratelimits": [
     { "name": "ADMIN_AUTH_IP_LIMITER", "namespace_id": "2026112901", "simple": { "limit": 20, "period": 60 } },
+    { "name": "ADMIN_CATALOG_IP_LIMITER", "namespace_id": "2026112906", "simple": { "limit": 120, "period": 60 } },
     { "name": "ADMIN_OTP_EMAIL_LIMITER", "namespace_id": "2026112902", "simple": { "limit": 3, "period": 60 } },
     { "name": "ADMIN_VERIFY_EMAIL_LIMITER", "namespace_id": "2026112903", "simple": { "limit": 6, "period": 60 } },
     { "name": "ADMIN_CATALOG_USER_LIMITER", "namespace_id": "2026112904", "simple": { "limit": 120, "period": 60 } },

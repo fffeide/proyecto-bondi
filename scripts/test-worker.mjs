@@ -8,6 +8,7 @@ const env = {
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
   ADMIN_AUTH_IP_LIMITER: allowRateLimit,
+  ADMIN_CATALOG_IP_LIMITER: allowRateLimit,
   ADMIN_OTP_EMAIL_LIMITER: allowRateLimit,
   ADMIN_VERIFY_EMAIL_LIMITER: allowRateLimit,
   ADMIN_CATALOG_USER_LIMITER: allowRateLimit,
@@ -17,7 +18,14 @@ const env = {
 
 const health = await worker.fetch(request("/health"), env);
 assert.equal(health.status, 200);
-assert.equal((await health.json()).app, "bondi");
+const healthPayload = await health.json();
+assert.equal(healthPayload.app, "bondi");
+assert.equal(healthPayload.rate_limiting_configured, true);
+const healthMissingRateLimit = await worker.fetch(request("/health"), {
+  ...env,
+  PUBLIC_STOPS_IP_LIMITER: undefined
+});
+assert.equal((await healthMissingRateLimit.json()).rate_limiting_configured, false);
 const page = await worker.fetch(request("/"), env);
 assert.equal(page.status, 200);
 assert.equal(page.headers.get("strict-transport-security"), "max-age=31536000");
@@ -77,6 +85,12 @@ const limitedStops = await worker.fetch(request("/api/stops", {
   PUBLIC_STOPS_IP_LIMITER: { limit: async () => ({ success: false }) }
 });
 assert.equal(limitedStops.status, 429);
+
+const limitedAdminCatalog = await worker.fetch(request("/api/admin/catalog?resource=stops"), {
+  ...env,
+  ADMIN_CATALOG_IP_LIMITER: { limit: async () => ({ success: false }) }
+});
+assert.equal(limitedAdminCatalog.status, 429);
 
 const originalFetch = globalThis.fetch;
 let capturedUrl, capturedHeaders;
