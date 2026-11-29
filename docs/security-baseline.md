@@ -74,7 +74,7 @@ The first two historical SQL migration files are not present locally. Supabase C
 3. Implement role provisioning/invitations and admin-only membership management.
 4. Add sponsor and municipality RLS policies only with tests for owner, non-owner and anonymous access.
 5. Keep raw `report` and `scan_event` writes server-side with validation, rate limits and abuse controls.
-6. Test real email delivery and redirect allowlisting for the admin OTP/magic-link flow; add Cloudflare rate limiting before opening the panel publicly.
+6. Test real email delivery and redirect allowlisting for the admin OTP/magic-link flow. Cloudflare Worker Rate Limiting bindings are implemented; verify the production deployment and observe 429 behavior before opening the panel publicly.
 7. Keep raw device hashes and contact data out of public client responses.
 8. Add automated RLS tests for anon, authenticated, sponsor, municipality and admin.
 9. Re-run Security, Performance and Health Advisors after each schema/security change.

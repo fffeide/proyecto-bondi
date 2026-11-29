@@ -26,6 +26,7 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 | S-14 | Faltaba security.txt | Corregido: public/.well-known/security.txt. |
 | S-15 | Falta CI | Pendiente: Actions, secret scanning, CodeQL, Dependabot y protección de rama. |
 | S-16 | Datos personales en repositorio público | Pendiente de decisión; no se alteraron datos legales ni consentimiento declarado. |
+| S-17 | Sin rate limiting propio en endpoints sensibles | Implementado con bindings Rate Limiting de Workers: auth por IP 20/min, OTP por correo 3/min, verificación por correo 6/min, catálogo por admin 120/min y paradas por IP 120/min. Son límites aproximados por colo, no un límite global estricto. |
 
 ## Cambios de seguridad adaptados
 

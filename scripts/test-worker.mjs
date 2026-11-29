@@ -2,10 +2,16 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
 const request = (path, init) => new Request("https://bondi.test" + path, init);
+const allowRateLimit = { limit: async () => ({ success: true }) };
 const env = {
   APP_ENV: "production",
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
+  ADMIN_AUTH_IP_LIMITER: allowRateLimit,
+  ADMIN_OTP_EMAIL_LIMITER: allowRateLimit,
+  ADMIN_VERIFY_EMAIL_LIMITER: allowRateLimit,
+  ADMIN_CATALOG_USER_LIMITER: allowRateLimit,
+  PUBLIC_STOPS_IP_LIMITER: allowRateLimit,
   ASSETS: { fetch: async () => new Response("frontend") }
 };
 
@@ -36,6 +42,41 @@ const badOtp = await worker.fetch(request("/api/admin/auth/otp", {
   body: JSON.stringify({ email: "not-an-email" })
 }), env);
 assert.equal(badOtp.status, 400);
+
+const validOtpRequest = () => request("/api/admin/auth/otp", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+  body: JSON.stringify({ email: "admin@example.com" })
+});
+const limitedOtp = await worker.fetch(validOtpRequest(), {
+  ...env,
+  ADMIN_OTP_EMAIL_LIMITER: { limit: async () => ({ success: false }) }
+});
+assert.equal(limitedOtp.status, 429);
+assert.equal(limitedOtp.headers.get("retry-after"), "60");
+
+const missingLimiterEnv = { ...env };
+delete missingLimiterEnv.ADMIN_AUTH_IP_LIMITER;
+const missingLimiter = await worker.fetch(validOtpRequest(), missingLimiterEnv);
+assert.equal(missingLimiter.status, 503);
+
+const limitedVerify = await worker.fetch(request("/api/admin/auth/verify", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10" },
+  body: JSON.stringify({ email: "admin@example.com", token: "123456" })
+}), {
+  ...env,
+  ADMIN_VERIFY_EMAIL_LIMITER: { limit: async () => ({ success: false }) }
+});
+assert.equal(limitedVerify.status, 429);
+
+const limitedStops = await worker.fetch(request("/api/stops", {
+  headers: { "CF-Connecting-IP": "203.0.113.10" }
+}), {
+  ...env,
+  PUBLIC_STOPS_IP_LIMITER: { limit: async () => ({ success: false }) }
+});
+assert.equal(limitedStops.status, 429);
 
 const originalFetch = globalThis.fetch;
 let capturedUrl, capturedHeaders;

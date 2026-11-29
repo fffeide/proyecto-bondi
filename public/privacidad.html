@@ -29,7 +29,7 @@
 <h2>4. Proveedores externos</h2>
 <p>Para que el sitio funcione se realizan conexiones con servicios de terceros, que pueden recibir datos técnicos como dirección IP, fecha y hora, navegador, solicitudes y datos necesarios para responder:</p>
 <ul>
-<li><strong>Cloudflare:</strong> alojamiento, entrega de contenido y ejecución del Worker.</li>
+<li><strong>Cloudflare:</strong> alojamiento, entrega de contenido y ejecución del Worker. También procesa temporalmente la IP de origen y la ruta solicitada para aplicar límites de solicitudes contra abusos en el acceso al panel y el catálogo. El Worker no persiste la IP en las tablas de Bondi.</li>
 <li><strong>Esri:</strong> teselas cartográficas del mapa; recibe solicitudes relacionadas con la zona del mapa que se visualiza.</li>
 <li><strong>Photon / Komoot:</strong> búsqueda de lugares; recibe el texto de búsqueda y parámetros geográficos enviados por el navegador.</li>
 <li><strong>jsDelivr:</strong> distribución de la biblioteca Leaflet utilizada para mostrar el mapa.</li>

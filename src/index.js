@@ -20,6 +20,31 @@ function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
+async function enforceRateLimit(env, bindingName, key, message) {
+  const limiter = env[bindingName];
+  if (!limiter || typeof limiter.limit !== "function") {
+    if (env.APP_ENV === "production") {
+      return json({ ok: false, message: "La protección contra abuso no está disponible." }, 503);
+    }
+    return null;
+  }
+  try {
+    const result = await limiter.limit({ key: String(key || "unknown") });
+    if (!result || result.success !== true) {
+      return json({ ok: false, message }, 429, { "Retry-After": "60" });
+    }
+  } catch (_) {
+    if (env.APP_ENV === "production") {
+      return json({ ok: false, message: "No se pudo comprobar el límite de solicitudes." }, 503);
+    }
+  }
+  return null;
+}
+
+function clientIp(request) {
+  return request.headers.get("CF-Connecting-IP") || "unknown";
+}
+
 function normalizeQuery(value) {
   return String(value || "")
     .normalize("NFKC")
@@ -211,6 +236,10 @@ async function adminAuth(request, env, action) {
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, message: "Revisá el correo e intentá de nuevo." }, 400);
     }
+    const ipLimit = await enforceRateLimit(env, "ADMIN_AUTH_IP_LIMITER", clientIp(request), "Demasiados intentos de acceso desde esta conexión. Esperá un minuto.");
+    if (ipLimit) return ipLimit;
+    const emailLimit = await enforceRateLimit(env, "ADMIN_OTP_EMAIL_LIMITER", email, "Ya se solicitaron varios códigos para este correo. Esperá un minuto.");
+    if (emailLimit) return emailLimit;
     try {
       const redirectTo = new URL("/admin.html", request.url).toString();
       const response = await supabaseAuthFetch(env, "/auth/v1/otp?redirect_to=" + encodeURIComponent(redirectTo), {
@@ -239,6 +268,12 @@ async function adminAuth(request, env, action) {
     }
     if (action === "refresh" && (!payload.refresh_token || payload.refresh_token.length > 4096)) {
       return json({ ok: false, message: "La sesión venció. Volvé a ingresar." }, 401);
+    }
+    const ipLimit = await enforceRateLimit(env, "ADMIN_AUTH_IP_LIMITER", clientIp(request), "Demasiados intentos de acceso desde esta conexión. Esperá un minuto.");
+    if (ipLimit) return ipLimit;
+    if (action === "verify") {
+      const emailLimit = await enforceRateLimit(env, "ADMIN_VERIFY_EMAIL_LIMITER", payload.email, "Demasiados códigos incorrectos para este correo. Esperá un minuto.");
+      if (emailLimit) return emailLimit;
     }
     try {
       const endpoint = action === "verify"
@@ -319,6 +354,8 @@ function cleanRecord(resource, value) {
 async function adminCatalog(request, env, accessToken) {
   const admin = await getAdminUser(env, accessToken);
   if (admin.error) return json({ ok: false, message: admin.error }, admin.status);
+  const rateLimited = await enforceRateLimit(env, "ADMIN_CATALOG_USER_LIMITER", admin.user.id, "El panel recibió demasiadas operaciones. Esperá un minuto.");
+  if (rateLimited) return rateLimited;
 
   const url = new URL(request.url);
   const resource = url.searchParams.get("resource") || "";
@@ -399,18 +436,20 @@ export default {
       }
 
       if (url.pathname === "/api/stops") {
-        if (request.method !== "GET") { return json({ ok: false, message: "M�todo no permitido." }, 405); }
+        if (request.method !== "GET") { return json({ ok: false, message: "Método no permitido." }, 405); }
+        const rateLimited = await enforceRateLimit(env, "PUBLIC_STOPS_IP_LIMITER", clientIp(request), "Demasiadas consultas al catálogo. Esperá un minuto.");
+        if (rateLimited) return rateLimited;
         return cachedStops(request, env, ctx);
       }
 
       if (url.pathname.startsWith("/api/admin/auth/")) {
-        if (request.method !== "POST") { return json({ ok: false, message: "M�todo no permitido." }, 405); }
+        if (request.method !== "POST") { return json({ ok: false, message: "Método no permitido." }, 405); }
         const action = url.pathname.split("/").pop();
         return adminAuth(request, env, action);
       }
 
       if (url.pathname === "/api/admin/catalog") {
-        if (!["GET", "POST", "PATCH"].includes(request.method)) { return json({ ok: false, message: "M�todo no permitido." }, 405); }
+        if (!["GET", "POST", "PATCH"].includes(request.method)) { return json({ ok: false, message: "Método no permitido." }, 405); }
         return adminCatalog(request, env, getBearer(request));
       }
 

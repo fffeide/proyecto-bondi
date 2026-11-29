@@ -693,3 +693,12 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [ ] Revisar términos de Photon/Esri y evaluar proxy.
 - [ ] Configurar rate limiting para API pública y endpoints de administración.
 - [ ] Añadir CI/CodeQL/secret scanning y protección de rama.
+
+## Rate limiting de Worker — 2026-11-29
+
+- [x] Configurar límites de autenticación por IP y correo, separados para envío OTP y verificación.
+- [x] Limitar catálogo admin por ID de administrador validado y catálogo público por IP.
+- [x] Responder 429 con Retry-After y fallar cerrado con 503 si faltan bindings en producción.
+- [x] Documentar que los contadores son aproximados por ubicación Cloudflare y que no sustituyen un límite global estricto.
+- [x] Actualizar política de privacidad: Cloudflare procesa IP/ruta para límites temporales; Bondi no persiste la IP en su base.
+- [ ] Publicar y verificar los cinco bindings en producción.
