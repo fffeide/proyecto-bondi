@@ -702,3 +702,12 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] Documentar que los contadores son aproximados por ubicación Cloudflare y que no sustituyen un límite global estricto.
 - [x] Actualizar política de privacidad: Cloudflare procesa IP/ruta para límites temporales; Bondi no persiste la IP en su base.
 - [ ] Publicar y verificar los seis bindings en producción.
+
+
+## Proveedores de mapas y geocodificación — 2026-11-29
+
+- [x] Corregir atribución de Esri según su referencia oficial.
+- [x] Reducir consultas a Photon: debounce 350 ms, mínimo 3 caracteres, throttle 500 ms, caché de 50 consultas en memoria y 8 resultados.
+- [x] Revisar términos oficiales: Photon demo sin SLA; Esri gratuito no comercial.
+- [ ] Obtener licencia comercial de Esri o elegir otro proveedor antes del lanzamiento comercial.
+- [ ] Si se elige OpenFreeMap, pedir a la persona adulta responsable que revise y acepte sus términos (integración pública requiere 18+).

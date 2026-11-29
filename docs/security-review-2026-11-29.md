@@ -16,7 +16,7 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 | S-04 | Publishable key permite consultas PostgREST directas | Pendiente: evaluar timeout, max_rows y vista/RPC limitada; no se cambió Supabase. |
 | S-05 | Tabla sign expone permit_ref e installed_at | Confirmado en el esquema remoto. Corregido con migración 20261129205932: anon/authenticated solo leen sign_id, stop_id, type y status; import_id, installed_at, permit_ref y created_at quedan bloqueados. |
 | S-06 | workers.dev y preview_urls públicos | Corregido: ambos deshabilitados en Cloudflare y declarados false en los dos archivos Wrangler; el dominio personalizado sigue activo. |
-| S-07 | Dependencias externas ven IP/zona/búsqueda | Pendiente revisar términos de Photon/Esri y evaluar proxy/proveedor contratado. |
+| S-07 | Dependencias externas ven IP/zona/búsqueda | Revisados: Photon demo fair-use/sin SLA; Esri gratuito no comercial y requiere licencia para uso comercial. Atribución corregida y búsqueda mitigada. Selección de proveedor comercial sigue pendiente. |
 | S-08 | Ajustes de Auth y MFA | Pendiente en Dashboard Supabase; no se cambió Auth. |
 | S-09 | style-src-attr unsafe-inline | Deuda aceptada mientras se preserva el CSS original. |
 | S-10 | Faltaban COOP/CORP y upgrade-insecure-requests | Adaptado en encabezados del Worker. |
