@@ -33,3 +33,11 @@
 - Smoke test HTTP completo fue exitoso tras versión 40. Después de deshabilitar aliases, la consulta HTTP desde la PC remota agotó tiempo; la asociación y estado del custom domain se verificaron por Cloudflare API. Repetir smoke test externo en la siguiente sesión.
 - Migración Supabase 20261129205932_restrict_public_sign_columns aplicada: los roles navegador solo pueden leer sign_id, stop_id, type y status de public.sign; las columnas internas quedan bloqueadas. RLS permanece activo.
 - npm test y wrangler deploy --dry-run pasan tras los cambios locales de configuración y migración.
+
+
+## Geocodificación y proveedor de mapas — 2026-11-29
+
+- Commit 68187fe177bdbf0a9db9a07c57d218b609f5b322 desplegado como Worker versión 45 al 100%.
+- Frontend: atribución Esri corregida; Photon con debounce 350 ms, mínimo 3 caracteres, throttle 500 ms, caché en memoria de 50 consultas y máximo 8 resultados.
+- Smoke test posterior: /health devuelve production y rate_limiting_configured=true; /app.js contiene los cambios de Photon y atribución; /api/stops devuelve 200 con Cache-Control public, max-age=30, s-maxage=120; security.txt devuelve 200.
+- Revisión de términos: Esri gratuito no debe asumirse válido para uso comercial; Photon demo no ofrece SLA. La selección de proveedor comercial queda pendiente antes de lanzamiento comercial.
