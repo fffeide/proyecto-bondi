@@ -43,7 +43,8 @@ function distanceMeters(lat1,lon1,lat2,lon2){
  var rad=function(value){return value*Math.PI/180};
  var dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
- return 6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+ var bounded=Math.min(1,Math.max(0,a));
+ return 6371000*2*Math.atan2(Math.sqrt(bounded),Math.sqrt(1-bounded));
 }
 async function showNearestStops(lat,lon){
  try{
@@ -75,7 +76,7 @@ function locateUser(){
  navigator.geolocation.getCurrentPosition(function(position){
   if(!mapInstance)return;
   var lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Number(position.coords.accuracy)||0;
-  mapInstance.setView([lat,lon],16,{animate:true});
+  mapInstance.setView([lat,lon],16,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});
   if(userMarker)userMarker.remove();
   if(userAccuracy)userAccuracy.remove();
   userAccuracy=L.circle([lat,lon],{radius:Math.min(Math.max(accuracy,20),1500),color:'#2F6BFF',weight:1,fillColor:'#2F6BFF',fillOpacity:.10}).addTo(mapInstance);
@@ -118,7 +119,7 @@ async function searchPlaces(query){
   }
  }
 }
-function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:true});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');toast('Destino ubicado en el mapa')}
+function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');toast('Destino ubicado en el mapa')}
 function bindPlaceSearch(){
  var input=$('q');if(!input)return;
  input.addEventListener('input',function(){
