@@ -1,0 +1,60 @@
+/* Bondi motion layer: opt-in animations, independent from the original stylesheet. */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(.32,.72,0,1);
+}
+
+.screen.on {
+  animation: bondi-screen-in 160ms var(--ease-out) both;
+}
+
+@keyframes bondi-screen-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty {
+  animation: bondi-empty-breathe 4s ease-in-out infinite;
+}
+
+@keyframes bondi-empty-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .94; }
+}
+
+button[data-a],
+.loc,
+.bell,
+.circ,
+.suggestion {
+  min-height: 44px;
+}
+
+.circ {
+  width: 44px;
+  height: 44px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role="switch"]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+#sheet:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
