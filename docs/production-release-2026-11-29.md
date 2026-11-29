@@ -50,3 +50,14 @@
 - Cloudflare Worker versión 48 publicada al 100%.
 - Smoke test posterior: /health = production y rate_limiting_configured=true; /api/stops = HTTP 200 con caché 30 s browser / 120 s edge; workers.dev = HTTP 404; el dominio bondi.tabora.ar sigue activo.
 - No se habilitó protección de rama: el push directo a main continúa siendo el flujo y Cloudflare despliega sin esperar CI.
+
+## Actualización posterior — 2026-11-29 21:37 UTC
+
+- Pull request #6 merged into `main`: `6e037a548b07b2c76d0ec131af9c166e7c964ced`.
+- GitHub Actions: CI run #8 **PASS**; CodeQL run #8 **PASS**.
+- Cloudflare Workers Builds recibió el push de `main`, compiló con `npx wrangler deploy` y terminó con `build_outcome: success`.
+- Deployment activo al 100%: `61aeb98c-e494-4e15-96b8-f29a265dbbc0`.
+- Versión Worker activa: `5c50d7d9-e063-4344-953c-5535c6832cb2` (versión 51).
+- La nueva versión conserva los seis bindings de rate limiting, `APP_ENV=production`, el binding ASSETS y la configuración de Supabase.
+- Cambios incluidos: endpoint público `/health` mínimo, capa `motion.css`, accesibilidad de la hoja inferior, cálculo local de paradas cercanas y actualización de privacidad.
+- Cloudflare confirma la versión activa al 100%. No se pudo ejecutar un smoke test HTTP desde esta sesión: el acceso web directo al dominio no estuvo disponible y el equipo remoto no respondió. Conviene abrir `https://bondi.tabora.ar/health` y probar el mapa desde un navegador real.
