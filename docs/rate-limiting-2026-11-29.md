@@ -26,3 +26,10 @@ Los endpoints devuelven HTTP 429 y Retry-After: 60 cuando se alcanza el límite.
 - Tests de Worker: 429 en OTP, verificación, catálogo público y catálogo admin; 503 cuando falta el binding de autenticación en producción.
 - Wrangler dry-run: seis bindings Rate Limit reconocidos con sus límites.
 - Pendiente: confirmar despliegue en producción y verificar el comportamiento real de 429.
+
+## Verificación en producción — 2026-11-29
+
+- Cloudflare Worker `proyecto-bondi` muestra los seis bindings activos con los límites declarados.
+- Wrangler `deploy --dry-run` reconoce los seis bindings y sus cuotas.
+- Los tests locales comprueban HTTP 429 + Retry-After y fail-closed HTTP 503 si falta un binding crítico.
+- No se hizo prueba de carga ni se forzó un 429 contra usuarios reales en producción para no bloquear el servicio.
