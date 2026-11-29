@@ -414,24 +414,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/health") {
-      return json({
-        ok: true,
-        app: "bondi",
-        environment: env.APP_ENV || "unknown",
-        frontend: "new-bondi-frontend",
-        data_status: "pilot_catalog",
-        supabase_configured: Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY),
-        authentication: "supabase_email_otp_admin",
-        rate_limiting_configured: [
-          env.ADMIN_AUTH_IP_LIMITER,
-          env.ADMIN_CATALOG_IP_LIMITER,
-          env.ADMIN_OTP_EMAIL_LIMITER,
-          env.ADMIN_VERIFY_EMAIL_LIMITER,
-          env.ADMIN_CATALOG_USER_LIMITER,
-          env.PUBLIC_STOPS_IP_LIMITER
-        ].every((binding) => Boolean(binding && typeof binding.limit === "function")),
-        gps: "not_configured"
-      });
+      return json({ ok: true, app: "bondi" });
     }
 
     if (url.pathname.startsWith("/api/")) {
