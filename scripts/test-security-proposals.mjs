@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const invitation = await readFile(new URL("../supabase/proposals/membership-invitations-proposal.sql", import.meta.url), "utf8");
 const audit = await readFile(new URL("../supabase/proposals/admin-audit-log-proposal.sql", import.meta.url), "utf8");
+const signPermissions = await readFile(new URL("../supabase/migrations/20261129205932_restrict_public_sign_columns.sql", import.meta.url), "utf8");
 
 const has = (source, pattern, message) => assert.match(source, pattern, message);
 const lacks = (source, pattern, message) => assert.doesNotMatch(source, pattern, message);
@@ -26,5 +27,10 @@ lacks(audit, /grant\s+[^;]*\b(?:update|delete|truncate)\b[^;]*on\s+public\.admin
 has(audit, /m\.role = 'admin'/i, "Audit reads must be admin-only");
 has(audit, /pg_column_size\(metadata\) <= 8192/i, "Audit metadata must be bounded");
 has(audit, /metadata must be allowlisted:[\s\S]*no tokens, passwords, raw IPs/i, "Audit metadata must exclude secrets and sensitive identifiers");
+
+// Public sign access: browser roles may read only the display-safe columns.
+has(signPermissions, /revoke select on table public\.sign from anon, authenticated/i, "Browser roles must not retain table-wide SELECT on signs");
+has(signPermissions, /grant select \(sign_id, stop_id, type, status\)[\s\S]*to anon, authenticated/i, "Only the explicit public sign columns may be readable");
+lacks(signPermissions, /grant select on table public\.sign to anon, authenticated/i, "Do not restore table-wide SELECT on signs");
 
 console.log("Security proposal tests: PASS");

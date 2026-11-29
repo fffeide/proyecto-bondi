@@ -12,10 +12,10 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 |---|---|---|
 | S-01 | CSP permitía todo jsDelivr | Adaptado: CSP limita script y CSS a las rutas exactas de Leaflet 1.9.4. |
 | S-02 | Datos dinámicos concatenados a innerHTML | Adaptado: STOP.name/ref/id y u.name se escapan con safeText; se agregó prueba de regresión. |
-| S-03 | Catálogo sin caché | Adaptado: caché Cloudflare para GET público /api/stops, por búsqueda normalizada, 30 s navegador / 120 s borde. Pendiente comprobar comportamiento real en Worker. |
+| S-03 | Catálogo sin caché | Adaptado: caché Cloudflare para GET público /api/stops, por búsqueda normalizada, 30 s navegador / 120 s borde. Header verificado en producción. |
 | S-04 | Publishable key permite consultas PostgREST directas | Pendiente: evaluar timeout, max_rows y vista/RPC limitada; no se cambió Supabase. |
-| S-05 | Tabla sign expone permit_ref e installed_at | No confirmado en el esquema remoto vigente. Se documenta como verificación pendiente; no se aplicó migración. |
-| S-06 | workers.dev y preview_urls públicos | Pendiente de inspección de configuración Cloudflare y URLs activas. |
+| S-05 | Tabla sign expone permit_ref e installed_at | Confirmado en el esquema remoto. Corregido con migración 20261129205932: anon/authenticated solo leen sign_id, stop_id, type y status; import_id, installed_at, permit_ref y created_at quedan bloqueados. |
+| S-06 | workers.dev y preview_urls públicos | Corregido: ambos deshabilitados en Cloudflare y declarados false en los dos archivos Wrangler; el dominio personalizado sigue activo. |
 | S-07 | Dependencias externas ven IP/zona/búsqueda | Pendiente revisar términos de Photon/Esri y evaluar proxy/proveedor contratado. |
 | S-08 | Ajustes de Auth y MFA | Pendiente en Dashboard Supabase; no se cambió Auth. |
 | S-09 | style-src-attr unsafe-inline | Deuda aceptada mientras se preserva el CSS original. |
@@ -41,8 +41,9 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 
 - El Worker actual consulta `pilot_stop` y relaciones `pilot_stop_line/pilot_line`; no realiza el join `stop → stop_time → trip → route` descrito en S-03. La motivación de evitar consultas repetidas sigue siendo válida, pero la evidencia concreta del informe corresponde a otra versión.
 - La autenticación administrativa OTP y las rutas `/api/admin/*` sí existen en el workspace actual; el parche original estaba basado en una versión anterior y no debía reemplazar el Worker completo.
-- La propuesta sobre `sign` no se convierte en un cambio de permisos hasta comparar el esquema remoto real y reconciliar las migraciones históricas faltantes.
-- No se alteraron Supabase, Cloudflare ni producción. No se ejecutó DDL ni se hizo deploy.
+- La propuesta sobre `sign` se verificó contra el esquema remoto y se aplicó mediante la migración `20261129205932_restrict_public_sign_columns`; no se expone ya información interna a roles de navegador.
+- Cloudflare mantiene `bondi.tabora.ar` habilitado; workers.dev y Version/Preview URLs quedaron deshabilitados.
+- Se aplicó DDL acotado en Supabase y se desplegaron cambios de configuración de Cloudflare; no se alteraron datos de transporte ni se cambiaron bindings o secretos.
 
 ## Validación local
 

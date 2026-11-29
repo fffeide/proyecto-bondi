@@ -674,3 +674,22 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [ ] CI, CodeQL, secret scanning, Dependabot y protección de rama.
 - [ ] Movimiento CSS, PWA, accesibilidad, /estado, parada cercana y compartir: planificados; no implementados.
 - [ ] No desplegado ni modificado Supabase/Cloudflare remoto en esta tanda.
+
+## Endurecimiento de URLs públicas — 2026-11-29
+
+- [x] Deshabilitar workers.dev en el Worker de producción y su URL de preview.
+- [x] Deshabilitar Version/Preview URLs públicas.
+- [x] Declarar workers_dev=false y preview_urls=false en wrangler.jsonc y wrangler.preview.jsonc para persistir la configuración en futuros deploys.
+- [ ] Verificar tras el siguiente deploy que bondi.tabora.ar continúa funcionando y los alias alternativos permanecen deshabilitados.
+
+## Revisión de seguridad Claude — cierre de hallazgos — 2026-11-29
+
+- [x] Verificar grants reales de public.sign: se confirmó exposición de import_id, installed_at, permit_ref y created_at a anon/authenticated.
+- [x] Comprobar que el Worker, frontend y panel no dependen de SELECT * sobre public.sign.
+- [x] Crear migración versionada con Supabase CLI y aplicar 20261129205932_restrict_public_sign_columns.
+- [x] Verificar privilegios por columna: roles navegador solo leen sign_id, stop_id, type y status; tabla vacía; RLS sigue activo.
+- [x] Repetir Security Advisor: persisten solo los 7 INFO intencionales y el WARN de leaked password protection.
+- [x] Deshabilitar workers.dev y Version/Preview URLs; mantener bondi.tabora.ar como dominio canónico.
+- [ ] Revisar términos de Photon/Esri y evaluar proxy.
+- [ ] Configurar rate limiting para API pública y endpoints de administración.
+- [ ] Añadir CI/CodeQL/secret scanning y protección de rama.

@@ -56,6 +56,7 @@ Seven tables have RLS enabled but no policies: `coupon`, `municipality`, `observ
 - `20261129194345_pilot_catalog_admin_model`
 - `20261129195333_pilot_catalog_verification_guards`
 - `20261129201004_pilot_stop_verified_coordinates`
+- `20261129205932_restrict_public_sign_columns`
 
 The first two historical SQL migration files are not present locally. Supabase CLI 3.4.0 was available, but `supabase migration fetch --remote=etuvrowgxkdgwqunerlk` could not run because the local CLI has no access token. See `supabase/migrations/README.md`. Do not run `supabase db push` until the original files are recovered and local/remote history is reconciled.
 
@@ -83,7 +84,7 @@ The first two historical SQL migration files are not present locally. Supabase C
 
 Consulta directa al proyecto remoto etuvrowgxkdgwqunerlk:
 
-- 20 tablas públicas; 20/20 con RLS habilitado.
+- 20 tablas públicas; 20/20 con RLS habilitado. La tabla `public.sign` conserva RLS y ya no concede SELECT de tabla completa a roles de navegador.
 - 30 políticas RLS públicas: 9 originales + 21 del catálogo piloto.
 - Las 7 tablas operativas sin políticas siguen sin grants para los roles de navegador. El Advisor las reporta como INFO intencional, no como una autorización faltante que deba abrirse.
 - Las cinco tablas pilot_* tienen RLS. Las cuatro tablas de datos permiten DML solo a authenticated con política membership admin; anon solo puede leer filas published. pilot_catalog_audit es de solo lectura para admin y se alimenta mediante triggers.
@@ -95,3 +96,18 @@ Consulta directa al proyecto remoto etuvrowgxkdgwqunerlk:
 - Migraciones remotas: 8. Los archivos de las dos migraciones iniciales siguen sin estar en el repo.
 
 Las propuestas de invitaciones sponsor/municipio siguen pendientes y no se aplicaron. No crear paneles que dependan de esos flujos hasta implementar aceptación atómica, asignación de membership del lado servidor y pruebas de aislamiento.
+
+
+## Restricción de columnas públicas de carteles — 2026-11-29
+
+La auditoría directa encontró que `anon` y `authenticated` tenían SELECT de tabla completa sobre `public.sign`. RLS estaba habilitado y la política solo mostraba señales activas de imports publicados, pero aun así se exponían columnas internas.
+
+Se aplicó la migración remota `20261129205932_restrict_public_sign_columns`:
+- Revocado SELECT de tabla a `anon` y `authenticated`.
+- Concedido SELECT únicamente sobre `sign_id`, `stop_id`, `type` y `status`.
+- Bloqueados `import_id`, `installed_at`, `permit_ref` y `created_at`.
+- RLS y la política de lectura de señales activas/publicadas permanecen intactos.
+
+Verificación posterior: `has_table_privilege(..., 'SELECT')` devuelve false para ambos roles; las cuatro columnas permitidas devuelven true y las cuatro internas false. La tabla sigue vacía (0 filas). No se encontraron referencias a `public.sign` en el Worker, frontend ni panel actuales.
+
+Security Advisor posterior: se mantienen los 7 INFO esperados de tablas operativas cerradas y el WARN de protección de contraseñas filtradas desactivada. No se abrió ninguna tabla para silenciar los avisos.

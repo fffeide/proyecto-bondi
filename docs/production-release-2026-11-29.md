@@ -24,3 +24,12 @@
 - Probar desde navegador el envío real de OTP/correo y el acceso de la cuenta administradora.
 - El catálogo piloto tiene 37 candidatas históricas y ninguna parada publicada. No se presentan como servicio vigente ni se inventan horarios, ETA o GPS.
 - Las páginas legales están publicadas como borradores y requieren revisión de Mariela y validación legal antes de una difusión amplia.
+
+## Sincronización GitHub y endurecimiento de accesos — 2026-11-29
+
+- Commit f383fc341f20797cd83608b345e68b51c83c52d1: sincronizó el workspace completo con main (panel admin, OTP, catálogo piloto, seguridad, legal y pruebas). Cloudflare publicó Worker versión 40 al 100%.
+- Commit ab0fb455fe390c840d39757f31730b228c289786: deshabilitó workers_dev y preview_urls en ambos Wrangler configs. Cloudflare publicó Worker versión 41 al 100%.
+- Cloudflare API confirma workers.dev enabled=false y previews_enabled=false; el custom domain bondi.tabora.ar continúa asociado al Worker proyecto-bondi y habilitado.
+- Smoke test HTTP completo fue exitoso tras versión 40. Después de deshabilitar aliases, la consulta HTTP desde la PC remota agotó tiempo; la asociación y estado del custom domain se verificaron por Cloudflare API. Repetir smoke test externo en la siguiente sesión.
+- Migración Supabase 20261129205932_restrict_public_sign_columns aplicada: los roles navegador solo pueden leer sign_id, stop_id, type y status de public.sign; las columnas internas quedan bloqueadas. RLS permanece activo.
+- npm test y wrangler deploy --dry-run pasan tras los cambios locales de configuración y migración.
