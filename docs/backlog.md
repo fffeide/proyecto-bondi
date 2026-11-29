@@ -30,24 +30,24 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 - No instalar carteles sin permiso del municipio o responsable del soporte.
 - No publicar/desplegar sin autorización explícita.
 
-### Propuestas de decisión pendientes de aprobación
+### Estado de las decisiones ADR
 
-No modifican las decisiones vigentes hasta que se aprueben. Detalle en [`docs/decisions/`](./decisions/README.md).
+Las propuestas futuras no reabren decisiones vigentes. Detalle y alcance en [`docs/decisions/`](./decisions/README.md).
 
-| ADR | Propuesta resumida |
+| ADR | Estado |
 |---|---|
-| 001 | CSP por ruta exacta ya; autoalojar Leaflet y fuentes en una etapa posterior |
-| 002 | Revisar términos de Photon y Esri; elegir proveedor comercial o proxy |
-| 003 | Caché de borde, rate limiting y límites PostgREST |
-| 004 | Exponer solo columnas públicas mínimas de `sign` |
-| 005 | Desactivar URLs alternativas de Worker y separar staging |
-| 006 | Movimiento y UX en archivo aparte, sin animar datos no verificados |
+| 001 | Parcial: CSP/SRI aplicados; autoalojar Leaflet/fuentes y retirar estilos inline sigue pendiente |
+| 002 | Pendiente: licencia comercial/proveedor de mapas y posible proxy |
+| 003 | Parcial: caché, rate limits y statement_timeout aplicados; max_rows remoto y RPC pendientes |
+| 004 | Aplicado: permisos por columna de `sign` verificados |
+| 005 | Aplicado: workers.dev y previews desactivados; staging separado pendiente |
+| 006 | Parcial: motion.css y foco accesible implementados; PWA y auditoría completa pendientes |
 
 ## Estado ejecutivo
 
 | Área | Estado real | Qué significa |
 |---|---|---|
-| Repositorio GitHub | **Sincronizado — main** | `fffeide/proyecto-bondi` contiene frontend público, panel admin, Worker, docs, validadores, CI, CodeQL y Dependabot. El workspace comparado coincide con los archivos de código y revisión; último commit observado `d2b4de5`. |
+| Repositorio GitHub | **Sincronizado — main** | `fffeide/proyecto-bondi` contiene frontend público, panel admin, Worker, docs, validadores, CI, CodeQL y Dependabot. El repositorio contiene el frontend, el panel admin, el Worker, la documentación y las automatizaciones de seguridad. |
 | Supabase | **Catálogo piloto aplicado** | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, PostgreSQL 17.12. 20 tablas públicas, RLS 20/20 y 9 migraciones remotas. Cinco tablas `pilot_*` para catálogo y auditoría. |
 | Privilegios API | **Endurecidos** | Grants de mínimo privilegio aplicados; `sign` solo expone `sign_id`, `stop_id`, `type` y `status` a roles de navegador. `anon` tiene `statement_timeout=3s`; `authenticated`, 8s. |
 | Políticas RLS | **Catálogo piloto protegido** | Lectura pública solo de filas publicadas; operaciones de catálogo solo para membership admin. Siete tablas operativas antiguas siguen cerradas sin grants de navegador; no abrirlas para silenciar INFO. |
