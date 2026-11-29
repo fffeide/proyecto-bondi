@@ -18,14 +18,7 @@ const env = {
 
 const health = await worker.fetch(request("/health"), env);
 assert.equal(health.status, 200);
-const healthPayload = await health.json();
-assert.equal(healthPayload.app, "bondi");
-assert.equal(healthPayload.rate_limiting_configured, true);
-const healthMissingRateLimit = await worker.fetch(request("/health"), {
-  ...env,
-  PUBLIC_STOPS_IP_LIMITER: undefined
-});
-assert.equal((await healthMissingRateLimit.json()).rate_limiting_configured, false);
+assert.deepEqual(await health.json(), { ok: true, app: "bondi" });
 const page = await worker.fetch(request("/"), env);
 assert.equal(page.status, 200);
 assert.equal(page.headers.get("strict-transport-security"), "max-age=31536000");

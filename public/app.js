@@ -1,6 +1,13 @@
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
+if(!document.querySelector('link[data-bondi-motion]')){
+ var motionLink=document.createElement('link');
+ motionLink.rel='stylesheet';
+ motionLink.href='/motion.css';
+ motionLink.dataset.bondiMotion='true';
+ document.head.appendChild(motionLink);
+}
 var IC={home:'M3 11l9-8 9 8M5 10v10h14V10',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',act:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',bell:'M6 9a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 004 0',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',chev:'M9 6l6 6-6 6',card:'M3 6h18v12H3zM3 10h18M7 15h4',store:'M4 9l2-5h12l2 5M4 9v11h16V9M4 9c0 2 2 3 4 3s4-1 4-3c0 2 2 3 4 3s4-1 4-3M10 20v-5h4v5',help:'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01',heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z',inbox:'M3 6h18v12H3zM3 7l9 6 9-6',lock:'M6 11h12v9H6zM8 11V8a4 4 0 118 0v3',tag:'M3 12l9-9h8v8l-9 9zM15 9h.01',bus:'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3'};
 var ic=function(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'};
 var norm=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
@@ -31,7 +38,57 @@ function safeText(value){return String(value==null?'':value).replace(/[&<>"']/g,
 var mapInstance=null,placeMarker=null,userMarker=null,userAccuracy=null,searchTimer=null,searchController=null,lastPlaces=[],leafletLoading=false,pendingPlace=null,placeSearchCache=new Map(),lastPhotonRequestAt=0;
 var MAP_HOME={lat:-34.5503634,lon:-58.510576},BA_BOUNDS={minLat:-34.85,maxLat:-34.30,minLon:-58.95,maxLon:-58.25};
 function initMap(){if(!$('map'))return;if(!window.L){if(leafletLoading)return;leafletLoading=true;var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='anonymous';document.head.appendChild(css);var script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';script.onload=function(){leafletLoading=false;initMap();if(pendingPlace!==null){var i=pendingPlace;pendingPlace=null;choosePlace(i)}};script.onerror=function(){leafletLoading=false;toast('No pudimos cargar el mapa. Revisá tu conexión.')};document.head.appendChild(script);return}if(mapInstance){mapInstance.invalidateSize();return}mapInstance=L.map('map',{zoomControl:false,scrollWheelZoom:false,attributionControl:false}).setView([MAP_HOME.lat,MAP_HOME.lon],15);L.control.attribution({prefix:false}).addTo(mapInstance);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Sources: Esri, DeLorme, HERE, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), MapmyIndia, Tomtom'}).addTo(mapInstance);L.control.zoom({position:'bottomright'}).addTo(mapInstance);var locateControl=L.control({position:'topleft'});locateControl.onAdd=function(){var button=L.DomUtil.create('button','leaflet-bar bondi-locate');button.type='button';button.title='Usar mi ubicación';button.setAttribute('aria-label','Usar mi ubicación');button.textContent='◎';L.DomEvent.disableClickPropagation(button);L.DomEvent.on(button,'click',locateUser);return button};locateControl.addTo(mapInstance);setTimeout(function(){if(mapInstance)mapInstance.invalidateSize()},120)}
-function locateUser(){if(!navigator.geolocation){toast('Este dispositivo no permite compartir la ubicación.');return}toast('Buscando tu ubicación…');navigator.geolocation.getCurrentPosition(function(position){if(!mapInstance)return;var lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Number(position.coords.accuracy)||0;mapInstance.setView([lat,lon],16,{animate:true});if(userMarker)userMarker.remove();if(userAccuracy)userAccuracy.remove();userAccuracy=L.circle([lat,lon],{radius:Math.min(Math.max(accuracy,20),1500),color:'#2F6BFF',weight:1,fillColor:'#2F6BFF',fillOpacity:.10}).addTo(mapInstance);userMarker=L.circleMarker([lat,lon],{radius:8,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup('Estás acá');userMarker.openPopup();toast('Ubicación encontrada. No la guardamos.')},function(error){var message=error.code===1?'No diste permiso para compartir tu ubicación.':error.code===2?'No pudimos determinar tu ubicación.':'La ubicación tardó demasiado. Probá otra vez.';toast(message)},{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
+var nearestStops=[];
+function distanceMeters(lat1,lon1,lat2,lon2){
+ var rad=function(value){return value*Math.PI/180};
+ var dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
+ var bounded=Math.min(1,Math.max(0,a));
+ return 6371000*2*Math.atan2(Math.sqrt(bounded),Math.sqrt(1-bounded));
+}
+async function showNearestStops(lat,lon){
+ try{
+  var response=await fetch(API.stops,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('catalog');
+  var payload=await response.json();
+  var stops=payload&&payload.ok===true&&payload.available===true&&Array.isArray(payload.stops)?payload.stops:[];
+  nearestStops=stops.filter(function(stop){return stop&&Number.isFinite(Number(stop.lat))&&Number.isFinite(Number(stop.lon))})
+   .map(function(stop){return{stop:stop,distance:distanceMeters(lat,lon,Number(stop.lat),Number(stop.lon))}})
+   .sort(function(a,b){return a.distance-b.distance}).slice(0,3);
+  if(!nearestStops.length){
+   sheet('<h2>Paradas cercanas</h2><div class="empty"><p style="margin:0;font-weight:700;color:var(--txt)">Todavía no hay paradas publicadas</p><p style="margin:6px 0 0">Cuando existan paradas verificadas, vamos a mostrar las tres más cercanas. Tu ubicación se calculó en este dispositivo y no se envió a Bondi.</p></div>');
+   return;
+  }
+  var html='<h2>Paradas cercanas</h2><p>Distancias aproximadas, calculadas en este dispositivo. Tu ubicación no se envió a Bondi.</p>';
+  nearestStops.forEach(function(item,index){
+   var stop=item.stop,meters=Math.round(item.distance),distance=meters<1000?meters+' m':(meters/1000).toFixed(1).replace('.',',')+' km';
+   var routes=Array.isArray(stop.routes)?stop.routes.filter(Boolean).join(' · '):'';
+   html+='<button class="ar" data-a="nearest-stop" data-i="'+index+'"><span class="pl">P</span><span class="at"><b>'+safeText(stop.name||'Parada verificada')+'</b><span>'+safeText(stop.street||stop.cross_street||'')+'</span><em class="live">'+distance+(routes?' · Líneas '+safeText(routes):'')+'</em></span>'+ic('chev')+'</button>';
+  });
+  sheet(html);
+ }catch(_){
+  sheet('<h2>Paradas cercanas</h2><div class="empty"><p style="margin:0;font-weight:700;color:var(--txt)">No pudimos consultar el catálogo</p><p style="margin:6px 0 0">La ubicación se procesó en este dispositivo. Probá de nuevo cuando tengas conexión.</p></div>');
+ }
+}
+function locateUser(){
+ if(!navigator.geolocation){toast('Este dispositivo no permite compartir la ubicación.');return}
+ toast('Buscando tu ubicación…');
+ navigator.geolocation.getCurrentPosition(function(position){
+  if(!mapInstance)return;
+  var lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Number(position.coords.accuracy)||0;
+  mapInstance.setView([lat,lon],16,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});
+  if(userMarker)userMarker.remove();
+  if(userAccuracy)userAccuracy.remove();
+  userAccuracy=L.circle([lat,lon],{radius:Math.min(Math.max(accuracy,20),1500),color:'#2F6BFF',weight:1,fillColor:'#2F6BFF',fillOpacity:.10}).addTo(mapInstance);
+  userMarker=L.circleMarker([lat,lon],{radius:8,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup('Estás acá');
+  userMarker.openPopup();
+  toast('Ubicación encontrada. No la guardamos.');
+  showNearestStops(lat,lon);
+ },function(error){
+  var message=error.code===1?'No diste permiso para compartir la ubicación.':error.code===2?'No pudimos determinar tu ubicación.':'La ubicación tardó demasiado. Probá otra vez.';
+  toast(message);
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
 function inBuenosAires(f){var c=f&&f.geometry&&f.geometry.coordinates;if(!c)return false;var lon=Number(c[0]),lat=Number(c[1]);return lat>=BA_BOUNDS.minLat&&lat<=BA_BOUNDS.maxLat&&lon>=BA_BOUNDS.minLon&&lon<=BA_BOUNDS.maxLon}
 function placeKind(p){var k=p.osm_key||'',v=p.osm_value||p.type||'';if((k==='shop'&&v!=='vacant'&&v!=='disused'&&v!=='abandoned')||k==='amenity'||k==='office'||k==='craft'||k==='tourism')return 'Comercio';if(v==='street'||p.type==='street')return 'Calle';if(v==='house'||p.type==='house')return 'Domicilio';return 'Lugar'}
 function streetLabel(p){var street=p.street||'',number=p.housenumber||'';if(!street&&p.name&&placeKind(p)==='Calle')street=p.name;if(!street)return number?'N.º '+number:'';var prefix=/^(av\.?|avenida|diag\.?|diagonal|pje\.?|pasaje|calle|ruta|autopista)\b/i.test(street)?'':'Calle ';return prefix+street+(number?' '+number:'')}
@@ -62,7 +119,7 @@ async function searchPlaces(query){
   }
  }
 }
-function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:true});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');toast('Destino ubicado en el mapa')}
+function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');toast('Destino ubicado en el mapa')}
 function bindPlaceSearch(){
  var input=$('q');if(!input)return;
  input.addEventListener('input',function(){
@@ -140,8 +197,28 @@ function acc(){var u=S.user,h='';
  $('s-acc').innerHTML=h}
 
 /* ---- sheets ---- */
-function sheet(h){$('sb').innerHTML=h;$('sheet').classList.add('on');$('scrim').classList.add('on')}
-function close(){$('sheet').classList.remove('on','drag');$('sheet').style.transform='';$('scrim').classList.remove('on')}
+var sheetReturnFocus=null;
+function focusSheet(){
+ var target=$('sheet').querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+ if(target)target.focus({preventScroll:true});
+ else{$('sheet').setAttribute('tabindex','-1');$('sheet').focus({preventScroll:true})}
+}
+function sheet(h){
+ if(!$('sheet').classList.contains('on'))sheetReturnFocus=document.activeElement;
+ $('sb').innerHTML=h;
+ $('sheet').classList.add('on');
+ $('scrim').classList.add('on');
+ focusSheet();
+}
+function close(){
+ if(!$('sheet').classList.contains('on'))return;
+ $('sheet').classList.remove('on','drag');
+ $('sheet').style.transform='';
+ $('scrim').classList.remove('on');
+ var target=sheetReturnFocus;
+ sheetReturnFocus=null;
+ if(target&&target.isConnected&&typeof target.focus==='function')target.focus({preventScroll:true});
+}
 function bus(n){var l=LINES.filter(function(x){return x.n===n})[0],t=txt(l);S.sel=n;arrivals();tick();
  sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><span class="pl">'+l.n+'</span><div><h2 style="margin:0">'+l.end+'</h2><p style="margin:0">'+l.r+'</p></div></div><b style="color:var(--mute)">'+t.t+'</b>'+
  '<div class="empty"><p style="margin:0;font-weight:700;color:var(--txt)">Recorrido pendiente de validar</p><p style="margin:6px 0 0">Todavía no hay geometría, paradas ni combinaciones verificadas para mostrar.</p></div>'+
@@ -161,6 +238,23 @@ document.addEventListener('click',function(e){if(e.target.id==='scrim'){close();
  else if(a==='map'){close();$('mapw').scrollIntoView({block:'center',behavior:'smooth'})}
  else if(a==='up'){window.scrollTo({top:0,behavior:'smooth'})}
  else if(a==='plus'){plus()}else if(a==='brandplus'){S.plus=!S.plus;close();home();toast(S.plus?'Vista Bondi+ activada':'Vista Bondi normal')}else if(a==='ben'){ben(+d.i)}else if(a==='sub'){S.sub=d.s;actv()}else if(a==='copy'){try{navigator.clipboard.writeText(d.c).then(function(){toast('Código copiado')},function(){toast('Código: '+d.c)})}catch(x){toast('Código: '+d.c)}}else if(a==='sube'){sube()}else if(a==='shop'){shop()}
+ else if(a==='nearest-stop'){
+  var item=nearestStops[Number(d.i)];
+  if(!item)return;
+  var stop=item.stop,lat=Number(stop.lat),lon=Number(stop.lon);
+  if(mapInstance&&Number.isFinite(lat)&&Number.isFinite(lon)){
+   mapInstance.setView([lat,lon],17,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});
+   if(placeMarker)placeMarker.remove();
+   placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(stop.name||'Parada verificada'));
+   placeMarker.openPopup();
+  }
+  var routes=Array.isArray(stop.routes)?stop.routes.filter(Boolean).join(' · '):'';
+  var meters=Math.round(item.distance),distance=meters<1000?meters+' m':(meters/1000).toFixed(1).replace('.',',')+' km';
+  var detail='<h2>'+safeText(stop.name||'Parada verificada')+'</h2><p>'+safeText(stop.street||stop.cross_street||'')+'</p><p>'+distance+' desde tu ubicación aproximada.</p>';
+  if(routes)detail+='<p>Líneas: '+safeText(routes)+'</p>';
+  detail+='<p>La distancia se calculó en este dispositivo; tu ubicación no se envió a Bondi.</p>';
+  sheet(detail);
+ }
  else if(a==='stop'){sheet('<h2>'+safeText(STOP.name)+'</h2><p>'+safeText(STOP.ref)+'</p><p>La ubicación y el identificador de esta parada todavía no están verificados. No hay QR operativo.</p>')}
  else if(a==='bell'){toast('Los avisos todavía no están habilitados.')}
  else if(a==='link'){window.open('https://www.argentina.gob.ar/redsube','_blank','noopener')}
@@ -177,7 +271,17 @@ var g=$('grab'),y0=0,dy=0,t0=0;
 g.addEventListener('pointerdown',function(e){g.setPointerCapture(e.pointerId);y0=e.clientY;t0=Date.now();$('sheet').classList.add('drag')});
 g.addEventListener('pointermove',function(e){if(!g.hasPointerCapture(e.pointerId))return;dy=Math.max(0,e.clientY-y0);$('sheet').style.transform='translate(-50%,'+dy+'px)'});
 g.addEventListener('pointerup',function(){var v=dy/(Date.now()-t0+1);$('sheet').classList.remove('drag');if(dy>110||v>.6)close();else $('sheet').style.transform='';dy=0});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('keydown',function(e){
+ if(!$('sheet').classList.contains('on'))return;
+ if(e.key==='Escape'){close();return}
+ if(e.key!=='Tab')return;
+ var focusable=Array.prototype.slice.call($('sheet').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getClientRects().length>0});
+ if(!focusable.length){e.preventDefault();$('sheet').focus();return}
+ var first=focusable[0],last=focusable[focusable.length-1];
+ if(!$('sheet').contains(document.activeElement)){e.preventDefault();(e.shiftKey?last:first).focus();return}
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
 /* Rotación visual de banners: no simula ETAs ni movimiento de colectivos. */
 var bi=0,quiet=0;
 setInterval(function(){

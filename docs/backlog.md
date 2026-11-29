@@ -30,21 +30,31 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 - No instalar carteles sin permiso del municipio o responsable del soporte.
 - No publicar/desplegar sin autorización explícita.
 
+### Estado de las decisiones ADR
+
+Las propuestas futuras no reabren decisiones vigentes. Detalle y alcance en [`docs/decisions/`](./decisions/README.md).
+
+| ADR | Estado |
+|---|---|
+| 001 | Parcial: CSP/SRI aplicados; autoalojar Leaflet/fuentes y retirar estilos inline sigue pendiente |
+| 002 | Pendiente: licencia comercial/proveedor de mapas y posible proxy |
+| 003 | Parcial: caché, rate limits y statement_timeout aplicados; max_rows remoto y RPC pendientes |
+| 004 | Aplicado: permisos por columna de `sign` verificados |
+| 005 | Aplicado: workers.dev y previews desactivados; staging separado pendiente |
+| 006 | Parcial: motion.css y foco accesible implementados; PWA y auditoría completa pendientes |
+
 ## Estado ejecutivo
 
 | Área | Estado real | Qué significa |
 |---|---|---|
-| Repositorio GitHub | Hecho — base pública del proyecto | `fffeide/proyecto-bondi` contiene el frontend público, Worker, documentación y validadores. El panel de administración y el catálogo propio recién implementados siguen en el workspace local y aún no se sincronizaron. |
-| Supabase | Hecho — catálogo propio aplicado | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`. 15 tablas originales + 5 tablas `pilot_*`, RLS en todas las nuevas, políticas de lectura publicada y edición solo para membership admin. Tres migraciones nuevas aplicadas. |
-| Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
-| Políticas RLS por rol | Hecho para catálogo piloto | Las tablas `pilot_*` permiten lectura pública solo de filas publicadas y escrituras a usuarios autenticados con membership admin. Las tablas sensibles originales siguen cerradas. |
-| Datos de transporte Laprida | En curso — catálogo propio iniciado | Se crearon líneas 67A y 161B en estado documental y se cargaron 37 candidatos históricos 161B del padrón municipal 2019 en `pilot_stop`, todos no publicados y sin asociaciones de sentido inferidas. GPS no configurado. Relevamiento presencial pendiente. |
-| Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
-| Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
-| Frontend | Hecho — público + panel admin local | Frontend público original preservado. Nuevo `/admin.html` con OTP/enlace, CRUD de paradas/líneas/asociaciones, selección de coordenadas, dibujo de recorridos ida/vuelta, estados y auditoría. Worker local en `http://127.0.0.1:8791`; `npm test` PASS. No se publica automáticamente. |
-| Cloudflare | Pendiente de sincronización de este sprint | Producción sigue sirviendo la versión anterior. El panel y los endpoints de administración están probados localmente, pero todavía no se subieron a GitHub ni se desplegaron en `bondi.tabora.ar`. |
-| Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
-
+| Repositorio GitHub | **Sincronizado — main** | `fffeide/proyecto-bondi` contiene frontend público, panel admin, Worker, docs, validadores, CI, CodeQL y Dependabot. El repositorio contiene el frontend, el panel admin, el Worker, la documentación y las automatizaciones de seguridad. |
+| Supabase | **Catálogo piloto aplicado** | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, PostgreSQL 17.12. 20 tablas públicas, RLS 20/20 y 9 migraciones remotas. Cinco tablas `pilot_*` para catálogo y auditoría. |
+| Privilegios API | **Endurecidos** | Grants de mínimo privilegio aplicados; `sign` solo expone `sign_id`, `stop_id`, `type` y `status` a roles de navegador. `anon` tiene `statement_timeout=3s`; `authenticated`, 8s. |
+| Políticas RLS | **Catálogo piloto protegido** | Lectura pública solo de filas publicadas; operaciones de catálogo solo para membership admin. Siete tablas operativas antiguas siguen cerradas sin grants de navegador; no abrirlas para silenciar INFO. |
+| Datos Laprida | **En curso — sin publicación** | Hay 37 candidatos históricos 161B no verificados y líneas documentales; no se publicaron paradas ni se inventaron sentidos, recorridos o ETAs. Relevamiento presencial pendiente. |
+| Frontend | **Público + panel admin desplegados** | `/admin.html` y APIs de administración están en producción. El flujo OTP todavía requiere prueba real de correo/navegador; no se declara validado end-to-end. |
+| Cloudflare | **Producción activa y protegida** | Worker `proyecto-bondi` asociado a `bondi.tabora.ar`; seis bindings de rate limit; `workers_dev=false` y `preview_urls=false`. La última versión observada está activa al 100%. |
+| Legal, mapas y permisos | **Pendiente / externo** | Revisar textos con persona adulta/profesional, permiso de señalética y licencia comercial de mapas antes de lanzar comercialmente. |
 
 ## Cierre de Sprint 1 — 2026-11-28
 
@@ -657,30 +667,38 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] `wrangler deploy --dry-run` vuelve a empaquetar el Worker con `APP_ENV=production` sin publicar.
 - [x] Smoke test de `wrangler dev --config wrangler.preview.jsonc`: `/health` devuelve `environment: preview` y `supabase_configured: false`.
 - [ ] Publicar únicamente después de revisión final y autorización explícita; el push a GitHub dispara Cloudflare automáticamente.
-## Mejoras de seguridad y UX recibidas de Claude — 2026-11-29
+## Mejoras de seguridad y UX recibidas de Claude — estado verificado 2026-11-29
 
-- [x] CSP limitada a rutas exactas de Leaflet 1.9.4; SRI añadido al CSS; SRI del JS conservado.
-- [x] Escapar STOP.name/ref/id y u.name antes de interpolarlos en HTML; prueba de regresión añadida.
-- [x] Añadir COOP/CORP y upgrade-insecure-requests sin quitar los encabezados de seguridad existentes.
-- [x] Caché pública de /api/stops por búsqueda normalizada (30 s browser / 120 s edge); pendiente verificar en Worker desplegado.
-- [x] Ignorar .dev.vars, .wrangler y .env locales.
-- [x] Publicar security.txt como asset estático.
-- [x] Registrar ADR-001 a ADR-006 y propuestas de UX/movimiento.
-- [ ] Verificar en vivo CSP, SRI, caché y carga del mapa.
-- [ ] Revisar términos de Photon/Esri y evaluar proxy/proveedor con contrato.
-- [ ] Revisar configuración workers.dev/preview_urls y staging.
-- [ ] Verificar grants de sign contra esquema remoto vigente antes de cualquier migración.
-- [ ] Rate limiting, statement_timeout y límites PostgREST: pendiente, sin cambios remotos.
-- [ ] CI, CodeQL, secret scanning, Dependabot y protección de rama.
-- [ ] Movimiento CSS, PWA, accesibilidad, /estado, parada cercana y compartir: planificados; no implementados.
-- [ ] No desplegado ni modificado Supabase/Cloudflare remoto en esta tanda.
+- [x] CSP limitada a rutas exactas de Leaflet 1.9.4; SRI en CSS y JS.
+- [x] Escape de STOP.name/ref/id y u.name con prueba de regresión.
+- [x] COOP/CORP, HSTS, nosniff, Permissions-Policy y upgrade-insecure-requests.
+- [x] Caché pública de /api/stops: 30 s navegador / 120 s borde; header verificado en producción.
+- [x] .gitignore cubre .dev.vars, .wrangler y .env locales.
+- [x] security.txt publicado como asset.
+- [x] ADR-001 a ADR-006 y propuestas de UX/movimiento registradas.
+- [x] workers_dev=false y preview_urls=false; dominio canónico sigue activo.
+- [x] Migración restrict_public_sign_columns aplicada y privilegios por columna verificados.
+- [x] statement_timeout remoto: anon 3 s; authenticated 8 s.
+- [x] Seis bindings de rate limiting confirmados en Worker de producción; tests locales cubren 429/503.
+- [x] CI, CodeQL y Dependabot presentes en main; CI/npm audit/CodeQL pasaron en el cierre de automatización.
+- [x] /health reducido en este PR a {ok, app}; tests actualizados.
+- [ ] Revisar manualmente Secret Scanning, Dependabot Alerts y Push Protection; decidir protección de rama compatible con deploy.
+- [ ] Verificar max_rows remoto: config.toml local mantiene 1000 y el valor de proyecto no se pudo leer por SQL.
+- [ ] Activar/confirmar ajustes de Auth y MFA en Dashboard; el WARN de leaked-password protection sigue visible.
+- [ ] Elegir proveedor comercial de mapa o conseguir licencia Esri antes del lanzamiento comercial; no aceptar términos en nombre de la responsable.
+- [ ] Autoalojar Leaflet/fuentes y retirar style-src-attr 'unsafe-inline' cuando se pueda levantar la restricción de preservar el CSS original.
+- [x] Movimiento inicial y foco accesible: motion.css separado, reduced-motion, 44 px y foco de la hoja inferior.
+- [x] Paradas cercanas: cálculo de distancias local; la ubicación no se envía al Worker. El catálogo actual no tiene paradas publicadas.
+- [ ] PWA/offline de páginas de parada: pendiente hasta que exista la página pública QR.
+- [ ] Página /estado y auditoría completa de contraste/lectores de pantalla: pendientes.
+- [ ] Staging separado aún no creado; producción y previews públicas alternativas están deshabilitadas.
 
 ## Endurecimiento de URLs públicas — 2026-11-29
 
 - [x] Deshabilitar workers.dev en el Worker de producción y su URL de preview.
 - [x] Deshabilitar Version/Preview URLs públicas.
 - [x] Declarar workers_dev=false y preview_urls=false en wrangler.jsonc y wrangler.preview.jsonc para persistir la configuración en futuros deploys.
-- [ ] Verificar tras el siguiente deploy que bondi.tabora.ar continúa funcionando y los alias alternativos permanecen deshabilitados.
+- [x] Verificar tras los despliegues: bondi.tabora.ar continúa funcionando y workers.dev/Version URLs alternativos responden HTTP 404.
 
 ## Revisión de seguridad Claude — cierre de hallazgos — 2026-11-29
 
@@ -701,7 +719,7 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] Responder 429 con Retry-After y fallar cerrado con 503 si faltan bindings en producción.
 - [x] Documentar que los contadores son aproximados por ubicación Cloudflare y que no sustituyen un límite global estricto.
 - [x] Actualizar política de privacidad: Cloudflare procesa IP/ruta para límites temporales; Bondi no persiste la IP en su base.
-- [ ] Publicar y verificar los seis bindings en producción.
+- [x] Publicar y verificar los seis bindings en producción; los seis aparecen en settings del Worker y Wrangler dry-run.
 
 
 ## Proveedores de mapas y geocodificación — 2026-11-29

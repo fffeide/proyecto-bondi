@@ -7,4 +7,14 @@ assert.doesNotMatch(js, raw, "Los datos de parada o cuenta no deben concatenarse
 assert.match(js, /function safeText\(/, "Debe existir el helper de escape.");
 assert.match(js, /css\.integrity\s*=/, "El CSS de Leaflet debe cargarse con SRI.");
 assert.match(js, /script\.integrity\s*=/, "El JS de Leaflet debe cargarse con SRI.");
-console.log("Escape de datos externos y SRI de Leaflet: OK.");
+assert.match(js, /motion\.css/, "La capa de movimiento debe cargarse desde un archivo separado.");
+assert.match(js, /sheetReturnFocus/, "La hoja debe restaurar el foco al cerrarse.");
+assert.match(js, /querySelectorAll\('a\[href\],button/, "La hoja debe contener el foco al navegar con teclado.");
+assert.match(js, /async function showNearestStops/, "La función de paradas cercanas debe existir.");
+assert.match(js, /distanceMeters/, "Las distancias deben calcularse en el cliente.");
+assert.match(js, /fetch\(API\.stops,\{headers:\{Accept:'application\/json'\}\}\)/, "La ubicación no debe agregarse a la solicitud del catálogo.");
+assert.match(js, /Tu ubicación no se envió a Bondi/, "La interfaz debe explicar el tratamiento local de ubicación.");
+const motion = readFileSync("public/motion.css", "utf8");
+assert.match(motion, /prefers-reduced-motion:\s*reduce/, "El movimiento debe respetar la preferencia de movimiento reducido.");
+assert.match(motion, /min-height:\s*44px/, "Los controles táctiles deben tener al menos 44 px.");
+console.log("Escape, SRI, movimiento reducido, foco accesible y paradas cercanas: OK.");

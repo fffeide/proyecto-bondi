@@ -12,8 +12,8 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 |---|---|---|
 | S-01 | CSP permitía todo jsDelivr | Adaptado: CSP limita script y CSS a las rutas exactas de Leaflet 1.9.4. |
 | S-02 | Datos dinámicos concatenados a innerHTML | Adaptado: STOP.name/ref/id y u.name se escapan con safeText; se agregó prueba de regresión. |
-| S-03 | Catálogo sin caché | Adaptado: caché Cloudflare para GET público /api/stops, por búsqueda normalizada, 30 s navegador / 120 s borde. Header verificado en producción. |
-| S-04 | Publishable key permite consultas PostgREST directas | Pendiente: evaluar timeout, max_rows y vista/RPC limitada; no se cambió Supabase. |
+| S-03 | Catálogo sin caché/rate limit | Corregido: el Worker consulta el catálogo piloto `pilot_stop` (no el join GTFS descrito en el commit base), aplica caché 30 s navegador / 120 s borde y límite por IP. Header verificado en producción. No se añadió una regla WAF redundante. |
+| S-04 | Publishable key permite consultas PostgREST directas | Parcial: roles `anon`/`authenticated` tienen `statement_timeout=3s/8s`. `supabase/config.toml` local sigue en `max_rows=1000`; el valor remoto no se pudo verificar con la conexión disponible. Vista/RPC limitada sigue como propuesta. |
 | S-05 | Tabla sign expone permit_ref e installed_at | Confirmado en el esquema remoto. Corregido con migración 20261129205932: anon/authenticated solo leen sign_id, stop_id, type y status; import_id, installed_at, permit_ref y created_at quedan bloqueados. |
 | S-06 | workers.dev y preview_urls públicos | Corregido: ambos deshabilitados en Cloudflare y declarados false en los dos archivos Wrangler; el dominio personalizado sigue activo. |
 | S-07 | Dependencias externas ven IP/zona/búsqueda | Revisados: Photon demo fair-use/sin SLA; Esri gratuito no comercial y requiere licencia para uso comercial. Atribución corregida y búsqueda mitigada. Selección de proveedor comercial sigue pendiente. |
@@ -21,12 +21,12 @@ El informe original indica que no pudo comprobar en vivo los encabezados ni el e
 | S-09 | style-src-attr unsafe-inline | Deuda aceptada mientras se preserva el CSS original. |
 | S-10 | Faltaban COOP/CORP y upgrade-insecure-requests | Adaptado en encabezados del Worker. |
 | S-11 | CSS de Leaflet sin SRI | Adaptado: SRI y crossorigin para el CSS; JS ya tenía SRI. |
-| S-12 | /health revela metadatos | Pendiente; revisar impacto antes de reducirlo porque se usa para diagnóstico. |
+| S-12 | /health revela metadatos | Corregido en este PR: ahora solo devuelve `{ok, app}`; prueba actualizada. |
 | S-13 | .gitignore no cubría secretos locales | Corregido: .dev.vars, .wrangler y archivos .env locales ignorados. |
 | S-14 | Faltaba security.txt | Corregido: public/.well-known/security.txt. |
-| S-15 | Falta CI | Pendiente: Actions, secret scanning, CodeQL, Dependabot y protección de rama. |
+| S-15 | Falta CI | Parcial: CI, CodeQL y Dependabot ya están en `main`; falta revisar manualmente Secret Scanning/Alerts/Push Protection y decidir protección de rama compatible con deploy automático. |
 | S-16 | Datos personales en repositorio público | Pendiente de decisión; no se alteraron datos legales ni consentimiento declarado. |
-| S-17 | Sin rate limiting propio en endpoints sensibles | Implementado con bindings Rate Limiting de Workers: auth por IP 20/min, OTP por correo 3/min, verificación por correo 6/min, catálogo por IP y admin 120/min cada uno, y paradas por IP 120/min. Son límites aproximados por colo, no un límite global estricto. |
+| S-17 | Sin rate limiting propio en endpoints sensibles | Corregido y verificado en Cloudflare: seis bindings activos (auth IP 20/min; OTP email 3/min; verify email 6/min; admin catálogo IP 120/min y user 120/min; paradas IP 120/min). Límites aproximados por colo, no globales. Tests locales cubren 429/503; no se hizo prueba de carga en producción. |
 
 ## Cambios de seguridad adaptados
 

@@ -1,6 +1,13 @@
 # ADR-004 · Columnas públicas de carteles
-**Estado:** Propuesta. Relacionado: SEC-06.
+**Estado:** Aplicado y verificado — 2026-11-29.
 
-Revisar si la tabla `sign` expone a `anon` campos internos como `permit_ref` e `installed_at`. Si el hallazgo se confirma contra el esquema remoto vigente, evaluar revocar SELECT de tabla y conceder solo columnas públicas o crear una vista `public_sign`.
+La tabla `public.sign` conserva RLS y la política de lectura de carteles activos asociados a imports publicados, pero ya no expone todas sus columnas a los roles de navegador.
 
-No aplicar migración hasta recuperar y reconciliar los SQL históricos faltantes y verificar la estructura real. Esta propuesta no confirma por sí sola que el hallazgo aplique al esquema actual.
+Migración remota aplicada: `20261129205932_restrict_public_sign_columns`.
+
+- Revocado SELECT de tabla a `anon` y `authenticated`.
+- Concedido SELECT por columna únicamente sobre `sign_id`, `stop_id`, `type` y `status`.
+- `import_id`, `installed_at`, `permit_ref` y `created_at` no son legibles por esos roles.
+- Verificación SQL posterior confirmó los cuatro permisos permitidos y ausencia de permisos para los cuatro campos internos.
+
+No se abrió ninguna política RLS ni se concedieron escrituras públicas.

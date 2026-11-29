@@ -39,3 +39,16 @@ Prohibido hasta tener GPS verificado: colectivos moviéndose, cuenta regresiva d
 ## 4. Medición sin invadir
 
 Propuesta: contador agregado diario sin IP ni identificadores, y medición local del tiempo de carga. No implementar hasta definir retención, agregación y aviso de privacidad.
+
+## Implementación inicial — 2026-11-29
+
+- [x] Crear `public/motion.css` separado del CSS original; carga desde `app.js`.
+- [x] Transición de pestaña 160 ms, respiración sutil en estados vacíos, foco visible y objetivos táctiles mínimos de 44 px.
+- [x] Respetar `prefers-reduced-motion` sin depender de JavaScript.
+- [x] Hoja inferior: foco inicial, contención de Tab/Shift+Tab, cierre con Escape y restauración del foco al control que la abrió.
+- [x] Paradas cercanas: tras una acción explícita de ubicación, el navegador descarga el catálogo público sin enviar latitud/longitud, calcula distancias localmente y presenta hasta tres resultados. Con catálogo vacío muestra un estado vacío honesto.
+- [ ] Esqueletos de carga: pospuestos hasta que exista una carga real de datos de llegada; no mostrar un skeleton ficticio.
+- [ ] Pulso de pin: pospuesto hasta que el pin represente una parada publicada y verificada.
+- [ ] PWA/offline de páginas de parada: bloqueado hasta que exista la página pública de parada y una estrategia que no presente datos caducos como actuales.
+- [ ] Página /estado: bloqueada hasta definir fuentes/importaciones y fechas reales de actualización.
+- [ ] Auditoría completa de contraste y lectores de pantalla: pendiente de prueba con herramientas/navegadores reales.
