@@ -2,14 +2,14 @@
 
 ## Estado ejecutivo
 
-La aplicación ya empaqueta correctamente como Cloudflare Worker + Assets. La suite local pasa y el Worker responde contra el proyecto Supabase configurado. **Todavía no está lista para anunciarse como servicio de transporte operativo**: el catálogo real está vacío, no hay autenticación ni GPS y faltan definiciones legales y de contacto.
+La aplicación empaqueta como Cloudflare Worker + Assets y la suite local pasa. El catálogo propio ya existe en Supabase con dos fichas de línea documentales y 37 candidatos históricos 161B; la API pública sigue vacía porque no hay paradas publicadas. El panel administrativo con Supabase Auth y RLS está implementado en local. **Todavía no está lista para anunciarse como servicio de transporte operativo**: falta verificación presencial, GPS y permisos.
 
 - Responsable del sitio declarada por el usuario: **Mariela Lois**.
 - Dominio público elegido: **https://bondi.tabora.ar**.
 - Verificación de solo lectura en Cloudflare (2026-11-29): hostname `bondi.tabora.ar` asociado al Worker `proyecto-bondi`, zona `tabora.ar`, `enabled=true`, entorno `production` y certificado TLS asignado.
-- Prueba HTTPS en vivo: `GET https://bondi.tabora.ar/health` respondió HTTP 200. La versión actualmente desplegada todavía reporta `environment: preview` por un valor fijo incorrecto; se corrigió localmente para distinguir producción y preview mediante `APP_ENV`, pero ese ajuste no estará en el dominio hasta el próximo deploy autorizado.
+- Prueba HTTPS en vivo: `GET https://bondi.tabora.ar/health` respondió HTTP 200 y `environment: production`. El Worker actualizado con el panel de administración todavía no está desplegado.
 
-No se hizo push, deploy ni modificación del Supabase remoto en esta revisión.
+Se aplicaron tres migraciones nuevas en Supabase y se cargaron fichas/candidatos documentales. No se hizo push a GitHub ni deploy de Cloudflare en este sprint.
 
 ## Lo que ya está preparado
 
@@ -18,10 +18,11 @@ No se hizo push, deploy ni modificación del Supabase remoto en esta revisión.
 - CSP, HSTS, nosniff, Referrer-Policy y Permissions-Policy.
 - Geolocalización solo por acción del usuario; se procesa en el navegador y no se persiste ni envía al Worker.
 - Búsqueda de lugares mediante Photon y mapa base Esri.
-- Catálogo Supabase consultado en modo lectura; si no hay paradas verificadas, la API devuelve estado vacío.
+- Catálogo propio Supabase con RLS: lectura pública solo de registros published; edición solo para membresía admin. La API pública devuelve vacío mientras todos los candidatos sigan en documentary.
 - Sin ETA, recorridos, posiciones, cupones, ranking ni sesiones ficticias.
+- Panel local `/admin.html`: login por Supabase email OTP/enlace, administración de líneas, paradas, asociaciones y trazados, historial de auditoría.
 - `npm test`: PASS en todas las suites.
-- `wrangler deploy --dry-run --config wrangler.jsonc`: PASS; empaquetó los 3 assets y bindings sin publicar.
+- `wrangler deploy --dry-run --config wrangler.jsonc`: PASS; empaquetó 9 assets y bindings sin publicar.
 - Smoke test con configuración real: `/` 200, `/health` 200, `/api/stops?q=Laprida` 200 con `available:false` y catálogo vacío.
 
 ## Lanzamiento A — Preview pública
@@ -29,29 +30,30 @@ No se hizo push, deploy ni modificación del Supabase remoto en esta revisión.
 Se puede publicar una preview limitada sin fingir que ya es un servicio de horarios. Antes de hacerlo:
 
 1. Responsable del sitio y dominio ya definidos: Mariela Lois y `bondi.tabora.ar`. Falta completar canal público de contacto y los datos de identificación/domicilio que correspondan al aviso legal; no inventarlos.
-2. Preparar aviso de privacidad que describa el tratamiento real y los terceros usados: Photon (búsqueda), Esri (mapa), Google Fonts y Cloudflare (hosting/infraestructura). No afirmar que se guardan datos que no se guardan, ni omitir las solicitudes a terceros.
-3. Incorporar páginas legales y enlaces visibles desde la app; revisar cookies/almacenamiento y documentar si no se usan cookies propias de analítica.
+2. Borradores de aviso legal y privacidad creados y enlazados desde la app. La política ya contempla el panel de administración y Supabase Auth; falta revisión de Mariela y validación legal.
+3. Auditoría del código propio: no se encontraron cookies propias, analítica, píxeles, localStorage ni sessionStorage. Confirmar de nuevo tras cada cambio de dependencias.
 4. Dominio propio ya verificado en Cloudflare: `https://bondi.tabora.ar`, asociado al Worker `proyecto-bondi` con TLS habilitado. La asociación está configurada en Cloudflare y no aparece en el `wrangler.jsonc` local.
 5. Revisar textos de preview para que nadie interprete las líneas/paradas como servicio operativo.
 6. Ejecutar nuevamente tests, dry-run y smoke test; luego pedir autorización explícita para publicar.
 
 ## Lanzamiento B — Piloto de Laprida
 
-Bloqueado hasta conseguir y verificar:
+El catálogo puede construirse sin esperar un feed oficial. La salida pública de cada parada queda bloqueada hasta:
 
-- Padrón vigente de paradas y ubicación física, lado de calle, sentido y líneas que efectivamente paran.
-- Fuente vigente de recorridos/GTFS que cubra 67 y 161 con cuatro variantes: 67 ida/vuelta y 161 ida/vuelta.
-- Verificación de tramo común de Laprida y divergencia: 67 dobla por Mitre; 161 continúa recto. No invertir automáticamente los recorridos de vuelta.
-- Fuente, fecha, licencia y responsable de los datos. El CSV municipal 2019 es histórico y no publicable como catálogo activo.
-- Relevamiento de campo para contrastar puntos y señalización antes de activar QR.
+- Verificar físicamente ubicación, lado de calle, poste/refugio, sentido y líneas que efectivamente paran.
+- Confirmar por separado las cuatro variantes: 67 ida/vuelta y 161 ida/vuelta. El tramo compartido y la divergencia (67 dobla por Mitre; 161 sigue recto) deben representarse con geometrías independientes.
+- Registrar fuente, fecha, licencia y responsable de cada dato.
+- Gestionar permisos antes de instalar QR/carteles.
+
+Los 37 candidatos municipales 2019 son insumos documentales internos, no paradas activas ni publicables.
 
 ## Lanzamiento C — Funciones de cuenta y comunidad
 
-Antes de habilitar login, favoritos, reportes, viajes, puntos o paneles:
+El panel administrativo ya integra Supabase Auth por correo y verifica la membresía admin en el Worker y en RLS. La entrega real del correo todavía no se probó desde el navegador; hacerlo antes de publicar el panel.
 
-- Integrar Supabase Auth de forma real (OTP email con proveedor SMTP, o flujo documentado); Resend es entrega de correo, no verificación de OTP por sí solo.
+Las funciones de pasajeros (favoritos, reportes, viajes, puntos y perfiles) siguen deshabilitadas. Antes de habilitarlas:
 - Probar expiración, uso único, rate limits, anti-enumeración, refresh/revocación de sesiones y recuperación.
-- Implementar endpoints de escritura del lado servidor con validación, límites de abuso y RLS.
+- Diseñar endpoints de escritura del lado servidor y políticas RLS específicas para cada rol.
 - Crear pruebas de aislamiento para anon, usuario, sponsor, municipio y admin.
 - Recuperar los dos SQL originales de migraciones iniciales antes de cualquier `db push`.
 
@@ -95,4 +97,4 @@ El repositorio está en una PC donde Git no está instalado. No se encontró un 
 - Photon recibe consultas de búsqueda; Esri recibe solicitudes de teselas de la zona visible; jsDelivr distribuye Leaflet; Google Fonts entrega tipografías; Cloudflare aloja/ejecuta el sitio; Supabase aloja el catálogo consultado por el Worker.
 - No se verificaron cookies ni retención en proveedores externos. Los borradores lo aclaran y no inventan plazos.
 - **No son documentos legales definitivos**: faltan revisión de Mariela, datos de identificación/domicilio que correspondan y validación legal. Ver `docs/legal-privacy-audit-2026-11-29.md`.
-- Cambios solo locales; sin push, deploy ni modificaciones remotas.
+- Borradores legales locales. Las nuevas tablas y el catálogo piloto sí están aplicados en Supabase; el panel/Worker actualizado sigue local, sin push ni deploy.

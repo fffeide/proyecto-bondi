@@ -30,3 +30,14 @@ Cambios solo locales. Sin push, deploy ni cambios en Supabase remoto.
 - `wrangler deploy --dry-run --config wrangler.jsonc`: PASS; empaquetó 6 assets. No publicó.
 - Preview local con configuración sin Supabase: `/`, `/aviso-legal.html`, `/privacidad.html` y `/legal.css` respondieron HTTP 200 y con CSP. `/api/stops?q=Laprida` respondió 503 porque esa configuración de preview no conecta Supabase; es el comportamiento esperado de esa configuración, no un dato de paradas.
 - La interfaz actual usa Photon para su buscador. El endpoint de catálogo Supabase está disponible en el Worker, pero el buscador de lugares no lo invoca actualmente; se aclaró así en la política.
+
+
+## Actualización del panel privado — 2026-11-29
+
+- Se creó el panel local public/admin.html con acceso por correo mediante Supabase Auth (OTP o enlace, según la plantilla).
+- El Worker verifica el usuario y su membership.role=admin antes de permitir cualquier lectura o escritura.
+- Los tokens se mantienen solo en memoria de la pestaña; no se escriben en localStorage, sessionStorage ni cookies propias. El logout solicita revocar la sesión en Supabase.
+- Supabase procesa el correo de autenticación y los eventos técnicos asociados. La política de privacidad se actualizó para describirlo y distinguir las cuentas de administración de las cuentas de pasajeros, que siguen sin existir.
+- El panel usa Leaflet desde jsDelivr y teselas Esri; estos proveedores se incluyeron en la lista.
+- No se envió un correo de prueba durante esta implementación. Hay que comprobar entrega SMTP, redirect allowlist y funcionamiento del enlace/código antes de habilitar el panel públicamente.
+- Las nuevas páginas legales y el panel siguen en el workspace local; no se hizo push ni deploy. Las tres migraciones del catálogo y los datos documentales sí están aplicados en Supabase.

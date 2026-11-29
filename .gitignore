@@ -1,12 +1,18 @@
-# Supabase local development
-.supabase/
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Supabase local state
 supabase/.temp/
+
+# Wrangler local secrets and state
+.dev.vars
+.dev.vars.*
+.wrangler/
 
 # Environment secrets
 .env
 .env.*
 !.env.example
-
-# Node
-node_modules/
-dist/

@@ -34,15 +34,15 @@ Este documento es el backlog vivo del proyecto. Consolida el PRD original, las d
 
 | Área | Estado real | Qué significa |
 |---|---|---|
-| Repositorio GitHub | Hecho | Existe `fffeide/proyecto-bondi`; contiene documentación, esquema y tipos, pero todavía no una aplicación web. |
-| Supabase | Hecho — base inicial | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`, estado saludable. Esquema inicial de 15 tablas y RLS habilitado. |
+| Repositorio GitHub | Hecho — base pública del proyecto | `fffeide/proyecto-bondi` contiene el frontend público, Worker, documentación y validadores. El panel de administración y el catálogo propio recién implementados siguen en el workspace local y aún no se sincronizaron. |
+| Supabase | Hecho — catálogo propio aplicado | Proyecto `etuvrowgxkdgwqunerlk`, región `sa-east-1`. 15 tablas originales + 5 tablas `pilot_*`, RLS en todas las nuevas, políticas de lectura publicada y edición solo para membership admin. Tres migraciones nuevas aplicadas. |
 | Privilegios API | Hecho — baseline | Migración de mínimo privilegio aplicada y verificada; escrituras públicas directas no concedidas. |
-| Políticas RLS por rol | Pendiente | No abrir tablas privadas hasta definir y probar pertenencia sponsor/municipio/admin. |
-| Datos de transporte Laprida | En curso — gestión de fuentes oficiales | Se halló padrón municipal histórico (2018/2019), SIGO (acceso restringido) y API Transporte GCBA. El usuario solicitó token de API Transporte, no recibió el correo y ya envió seguimiento a soporte; respuesta pendiente. Cuando llegue, probar cobertura y frescura. 67/161 siguen como candidatas; GPS no verificado. |
+| Políticas RLS por rol | Hecho para catálogo piloto | Las tablas `pilot_*` permiten lectura pública solo de filas publicadas y escrituras a usuarios autenticados con membership admin. Las tablas sensibles originales siguen cerradas. |
+| Datos de transporte Laprida | En curso — catálogo propio iniciado | Se crearon líneas 67A y 161B en estado documental y se cargaron 37 candidatos históricos 161B del padrón municipal 2019 en `pilot_stop`, todos no publicados y sin asociaciones de sentido inferidas. GPS no configurado. Relevamiento presencial pendiente. |
 | Datos / calidad | Validadores de feeds GTFS y GPS con cuarentena de anomalías y métricas por línea/ramal | P0 | M | 2 | **Pendiente.** Nunca confiar solo en trip_id; validar timestamp, corredor, route/trip, shape, sentido, velocidad y frescura. API Transporte GCBA solo experimental. |
 | Importador GTFS | Diseño documentado | Contrato inicial escrito; todavía no hay feed real validado ni datos importados. |
-| Frontend | Preview local fiel al ZIP de Claude | **Hecho — fidelidad visual, operativa parcial y sin datos ficticios.** HTML original intacto; CSS original preservado y extendido solo para mapa/búsqueda. Se retiraron ETAs/recorridos simulados, parada ficticia, comercios/cupones, ranking y login de mentira. Llegadas y cuenta indican claramente que no hay servicio conectado. Preview local `http://127.0.0.1:8789`; `npm test` PASS el 29-11-2026. |
-| Cloudflare | Despliegue anterior separado | El Worker `proyecto-bondi` conserva una preview anterior; no contiene ni sirve el frontend fiel de este workspace. No desplegar ni sincronizar sin autorización expresa. |
+| Frontend | Hecho — público + panel admin local | Frontend público original preservado. Nuevo `/admin.html` con OTP/enlace, CRUD de paradas/líneas/asociaciones, selección de coordenadas, dibujo de recorridos ida/vuelta, estados y auditoría. Worker local en `http://127.0.0.1:8791`; `npm test` PASS. No se publica automáticamente. |
+| Cloudflare | Pendiente de sincronización de este sprint | Producción sigue sirviendo la versión anterior. El panel y los endpoints de administración están probados localmente, pero todavía no se subieron a GitHub ni se desplegaron en `bondi.tabora.ar`. |
 | Legal y permisos | Pendiente / externo | Faltan titular legal adulto/entidad, revisión profesional y permisos de instalación. |
 
 
@@ -657,3 +657,20 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] `wrangler deploy --dry-run` vuelve a empaquetar el Worker con `APP_ENV=production` sin publicar.
 - [x] Smoke test de `wrangler dev --config wrangler.preview.jsonc`: `/health` devuelve `environment: preview` y `supabase_configured: false`.
 - [ ] Publicar únicamente después de revisión final y autorización explícita; el push a GitHub dispara Cloudflare automáticamente.
+## Mejoras de seguridad y UX recibidas de Claude — 2026-11-29
+
+- [x] CSP limitada a rutas exactas de Leaflet 1.9.4; SRI añadido al CSS; SRI del JS conservado.
+- [x] Escapar STOP.name/ref/id y u.name antes de interpolarlos en HTML; prueba de regresión añadida.
+- [x] Añadir COOP/CORP y upgrade-insecure-requests sin quitar los encabezados de seguridad existentes.
+- [x] Caché pública de /api/stops por búsqueda normalizada (30 s browser / 120 s edge); pendiente verificar en Worker desplegado.
+- [x] Ignorar .dev.vars, .wrangler y .env locales.
+- [x] Publicar security.txt como asset estático.
+- [x] Registrar ADR-001 a ADR-006 y propuestas de UX/movimiento.
+- [ ] Verificar en vivo CSP, SRI, caché y carga del mapa.
+- [ ] Revisar términos de Photon/Esri y evaluar proxy/proveedor con contrato.
+- [ ] Revisar configuración workers.dev/preview_urls y staging.
+- [ ] Verificar grants de sign contra esquema remoto vigente antes de cualquier migración.
+- [ ] Rate limiting, statement_timeout y límites PostgREST: pendiente, sin cambios remotos.
+- [ ] CI, CodeQL, secret scanning, Dependabot y protección de rama.
+- [ ] Movimiento CSS, PWA, accesibilidad, /estado, parada cercana y compartir: planificados; no implementados.
+- [ ] No desplegado ni modificado Supabase/Cloudflare remoto en esta tanda.

@@ -157,3 +157,30 @@ A partir de la aclaración local del usuario, el modelo del piloto debe represen
 Esta aclaración es conocimiento local aportado por el usuario y sirve como guía funcional para el modelo. Antes de publicar geometrías, paradas u horarios como oficiales, contrastar el trazado completo y sus sentidos con documentación vigente y relevamiento de campo.
 
 Implicancia para el modelo de datos y frontend: distinguir línea (67 o 161), sentido (ida o vuelta), tramo compartido y tramo divergente; las consultas de mapa deben dibujar la variante correcta según línea y sentido.
+
+
+## Nueva estrategia: catálogo propio y candidatos internos — 2026-11-29
+
+El proyecto decidió no bloquear el MVP por la ausencia de feeds oficiales o APIs de las empresas. Bondi mantiene un catálogo independiente que puede construirse mediante carga manual y relevamiento presencial.
+
+Para no mezclar información de calidad distinta:
+- Las tablas GTFS originales siguen representando importaciones de feeds y sus versiones.
+- Las tablas pilot_* representan el inventario curado propio: líneas, paradas físicas, asociaciones línea-parada y recorridos por sentido.
+- Un registro documental o candidato puede existir en la base sin ser visible para pasajeros.
+- Solo el estado published se expone en la API pública.
+- No se asignan códigos de sentido 0/1 a ida/vuelta sin documentación; no se crean asociaciones automáticas desde ese campo.
+
+### Carga inicial
+
+Se incorporaron dos fichas de línea en estado documentary: 67A y 161B. La ficha 67A conserva como evidencia la Resolución 50/2019; la 161B conserva el anexo oficial de 17-07-2024. Ninguna de las dos está publicada como servicio vigente.
+
+Se incorporaron 37 candidatos históricos 161B del padrón municipal 2019 a pilot_stop, todos con:
+- status=documentary
+- source_type=municipal_historical
+- coordenadas y nombre originales
+- nota que conserva el estado fuente y el código de sentido original sin interpretarlo
+- sin fecha de verificación, sin asociaciones de línea y sin QR
+
+Estos registros son una lista de trabajo para inspección en calle. No equivalen a 37 paradas actuales confirmadas y no se muestran en la web pública.
+
+El panel de administración local permite editar las paradas, ubicarlas sobre el mapa, asociar líneas y sentidos, y dibujar recorridos ida/vuelta como geometrías separadas. Ver docs/pilot-catalog.md.

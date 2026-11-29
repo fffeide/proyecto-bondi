@@ -6,17 +6,18 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "typecheck": "node --check src/index.js && node --check scripts/validate-gtfs.mjs && node --check scripts/extract-gtfs-zip.mjs && node --check scripts/audit-municipal-candidates.mjs && node --check scripts/test-municipal-candidates.mjs && node --check scripts/test-security-proposals.mjs",
+    "typecheck": "node --check src/index.js && node --check scripts/validate-gtfs.mjs && node --check scripts/extract-gtfs-zip.mjs && node --check scripts/audit-municipal-candidates.mjs && node --check scripts/test-municipal-candidates.mjs && node --check scripts/test-security-proposals.mjs && node --check public/admin.js && node --check scripts/test-pilot-catalog.mjs",
     "test:worker": "node scripts/test-worker.mjs",
     "test:gtfs": "node scripts/test-gtfs-validator.mjs",
     "test:gtfs:zip": "node scripts/test-gtfs-zip.mjs",
     "test:municipal-candidates": "node scripts/test-municipal-candidates.mjs",
     "test:security-proposals": "node scripts/test-security-proposals.mjs",
+    "test:pilot-catalog": "node scripts/test-pilot-catalog.mjs",
     "audit:municipal-candidates": "node scripts/audit-municipal-candidates.mjs",
     "extract:gtfs": "node scripts/extract-gtfs-zip.mjs",
     "validate:gtfs": "node scripts/validate-gtfs.mjs",
-    "test": "npm run test:worker && npm run test:gtfs && npm run test:gtfs:zip && npm run test:municipal-candidates && npm run test:security-proposals && npm run check:frontend && npm run typecheck",
-    "check:frontend": "node --check public/app.js && node --check src/index.js && node scripts/check-frontend.mjs"
+    "test": "npm run test:worker && npm run test:gtfs && npm run test:gtfs:zip && npm run test:municipal-candidates && npm run test:security-proposals && npm run test:pilot-catalog && npm run check:frontend && npm run typecheck",
+    "check:frontend": "node --check public/app.js && node --check src/index.js && node scripts/check-frontend.mjs && node scripts/check-escaping.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

@@ -113,3 +113,19 @@ Fuente secundaria: https://baqino.com.ar/linea/161/ . La página muestra varios 
 - El padrón municipal disponible en esta investigación es histórico (2018/2019).
 - La línea 110 permanece como candidata sin confirmación documental equivalente para este tramo.
 - El GPS vehicular en tiempo real y los horarios oficiales siguen sin verificarse.
+
+
+## Uso del catálogo propio — actualización 2026-11-29
+
+El catálogo Supabase ya contiene 37 candidatos municipales históricos de 161B en estado documentary. No son paradas vigentes confirmadas. Los códigos de sentido 0/1 del CSV se guardaron como nota y no se convirtieron a ida/vuelta.
+
+Cuando el panel privado esté publicado y el acceso por correo probado:
+1. Abrir /admin.html y entrar con la cuenta administradora.
+2. Ir a Paradas; las 37 ubicaciones candidatas aparecen en la lista y en el mapa.
+3. Editar cada candidata solo después de verla en la calle. Corregir nombre/altura, mover el punto al poste real, completar lado de calle y notas.
+4. Para marcar field_verified, cargar fecha y una nota concreta de lo observado. No completar la fecha si no se hizo el relevamiento.
+5. Crear una asociación de línea y sentido por separado cuando se observe qué servicio se detiene allí. No interpretar los códigos municipales 0/1.
+6. Dibujar recorridos ida y vuelta de forma independiente; no invertir uno para fabricar el otro.
+7. Mantener todo en documentary/field_verified hasta revisar consistencia. Publicar solo cuando ubicación, servicio y evidencia estén suficientemente confirmados.
+
+El relevamiento debe hacerse acompañado por una persona adulta responsable. No instalar QR ni señalética sin autorización.
