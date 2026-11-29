@@ -1,5 +1,5 @@
 # ADR-001 · CSP estricta y dependencias externas
-**Estado:** Propuesta. Relacionado: SEC-01, SEC-03.
+**Estado:** Parcialmente aplicado (2026-11-29). Relacionado: SEC-01, SEC-03.
 
 **Contexto:** el frontend carga Leaflet desde jsDelivr y fuentes desde Google Fonts. La CSP anterior permitía todo el host jsDelivr.
 
