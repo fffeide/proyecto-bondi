@@ -26,3 +26,13 @@ Fuentes:
 - https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository
 - https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning
 - https://docs.github.com/en/code-security/concepts/secret-security/push-protection
+
+
+## Primera ejecución
+- CI en main: PASS (npm ci, npm test, npm audit).
+- CodeQL en main antes de las fusiones Dependabot: PASS.
+- PR #4 (actions/checkout v7): CI y CodeQL PASS; fusionado.
+- PR #5 (actions/setup-node v7): CI y CodeQL PASS; fusionado.
+- CI en main tras las fusiones: PASS. CodeQL de ese commit todavía en ejecución al 29-11-2026.
+- No quedan PRs de Dependabot abiertas.
+- Cloudflare mantiene deploy automático por push; los workflows no actúan como gate.

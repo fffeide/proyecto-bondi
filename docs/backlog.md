@@ -711,3 +711,13 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] Revisar términos oficiales: Photon demo sin SLA; Esri gratuito no comercial.
 - [ ] Obtener licencia comercial de Esri o elegir otro proveedor antes del lanzamiento comercial.
 - [ ] Si se elige OpenFreeMap, pedir a la persona adulta responsable que revise y acepte sus términos (integración pública requiere 18+).
+
+
+## Cierre inicial de automatización GitHub — 2026-11-29
+
+- [x] CI ejecutó npm ci, npm test y npm audit en main.
+- [x] CodeQL pasó en main y en ambos PRs de actualización de Actions.
+- [x] Actualizar actions/checkout y actions/setup-node a v7 mediante Dependabot PRs #4 y #5; ambos fusionados tras pruebas exitosas.
+- [x] Verificar Worker versión 48, health rate_limiting_configured=true, /api/stops 200 y alias workers.dev 404.
+- [ ] Revisar manualmente Dependency Graph, Dependabot Alerts, Secret Scanning y repository-level push protection en Settings.
+- [ ] Decidir si el futuro flujo debe exigir PR y CI antes de deploy; hoy el deploy automático se dispara con push a main.

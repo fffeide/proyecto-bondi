@@ -41,3 +41,12 @@
 - Frontend: atribución Esri corregida; Photon con debounce 350 ms, mínimo 3 caracteres, throttle 500 ms, caché en memoria de 50 consultas y máximo 8 resultados.
 - Smoke test posterior: /health devuelve production y rate_limiting_configured=true; /app.js contiene los cambios de Photon y atribución; /api/stops devuelve 200 con Cache-Control public, max-age=30, s-maxage=120; security.txt devuelve 200.
 - Revisión de términos: Esri gratuito no debe asumirse válido para uso comercial; Photon demo no ofrece SLA. La selección de proveedor comercial queda pendiente antes de lanzamiento comercial.
+
+
+## Automatización GitHub y verificación de producción — 2026-11-29
+
+- Commit ecc0ff46997ba8d59017cf5e8ba455c6a34e723e: actualizó actions/setup-node y completó la actualización de actions/checkout a v7 mediante PRs de Dependabot #4 y #5.
+- Ambos PRs pasaron CI y CodeQL antes de fusionarse. CI también pasó en el commit de main posterior a las fusiones; CodeQL de ese commit sigue ejecutándose.
+- Cloudflare Worker versión 48 publicada al 100%.
+- Smoke test posterior: /health = production y rate_limiting_configured=true; /api/stops = HTTP 200 con caché 30 s browser / 120 s edge; workers.dev = HTTP 404; el dominio bondi.tabora.ar sigue activo.
+- No se habilitó protección de rama: el push directo a main continúa siendo el flujo y Cloudflare despliega sin esperar CI.
