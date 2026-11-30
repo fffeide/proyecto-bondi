@@ -1,6 +1,6 @@
 # Backlog maestro — Proyecto Bondi
 
-Última actualización: 2026-11-29
+Última actualización: 2026-11-30
 
 Este documento es el backlog vivo del proyecto. Consolida el PRD original, las decisiones posteriores, el trabajo ya aplicado en GitHub/Supabase, el relevamiento de Laprida y los bloqueos reales de infraestructura. El PRD inicial es referencia de alcance y formato; no reemplaza ni revierte decisiones posteriores.
 
@@ -208,22 +208,30 @@ La auditoría web solicitada se conserva como línea de trabajo, pero no debe co
 | Privacidad | Analítica solo con consentimiento | P0 | M | 5 | **Pendiente.** Depende de consentimiento y proveedor elegido; priorizar analítica agregada mínima. |
 | UX | Una acción primaria por página | P1 | S | 5 | **Pendiente.** Evaluar por objetivo de cada ruta, no imponerlo mecánicamente. |
 
-## Sprints propuestos
+## Estado de sprints — reconciliado al 2026-11-30
 
-Los sprints son una secuencia de trabajo orientativa de dos semanas, no fechas prometidas. Se pueden solapar tareas documentales y de investigación.
+Los sprints son ciclos orientativos. Esta tabla reemplaza la planificación inicial del 28-11, que quedó desactualizada tras la incorporación del catálogo piloto, el panel de administración y la publicación en el dominio canónico.
 
-| Sprint | Objetivo | Salida verificable |
+| Sprint | Estado | Resultado real / pendiente |
 |---|---|---|
-| 0 — Fundación (hecho) | Repo, Supabase inicial, esquema, RLS y baseline de privilegios | Base segura inicial y documentación consolidada. |
-| 1 — Datos y desbloqueos | Recuperar migraciones; validar feeds; pedir catálogo oficial de paradas; definir titular legal y permisos; resolver herramienta/flujo frontend | Fuentes y bloqueos documentados con pruebas reproducibles; sin inventar paradas ni credenciales. |
-| 2 — Modelo y frontend base | Completar modelo GTFS; iniciar PWA desde PRD; definir arquitectura Cloudflare/preview | Aplicación ejecutable en preview, todavía sin despliegue público. |
-| 3 — Página de parada | Importador GTFS inicial; consulta pública por parada; procedencia/frescura; QR de prueba | Página funcional con datos de una fuente validada y QR de test. |
-| 4 — Reportes y telemetría | Ingesta segura de reportes y escaneos; límites; responsive; pipeline de preview | Flujo anónimo de reporte/escaneo probado sin escrituras directas. |
-| 5 — Seguridad y legal | RLS por rol, tests, privacidad, términos, consentimiento y moderación | Pruebas automatizadas y documentos revisados antes de cualquier piloto. |
-| 6 — Sponsors | Slot discreto, panel básico y métricas agregadas | Sponsor de prueba ve solo sus paradas y estadísticas. |
-| 7 — Validación operativa | Inspección física, permisos, pruebas de QR, validación con comercios | Lote piloto definido por evidencia y permisos. |
-| 8 — Municipio y expansión | Panel municipal, reportes agregados y propuesta institucional | Propuesta basada en datos reales del piloto. |
-| 9+ — Después | NFC, cupones avanzados, app nativa, alertas y rutas guardadas | Solo avanzar si métricas y adopción justifican el costo. |
+| 0 — Fundación | **Completado** | Repositorio, Supabase, esquema inicial, RLS, privilegios mínimos y documentación base. |
+| 1 — Datos y desbloqueos | **Parcial / bloqueado externamente** | Fuentes y candidatos de Laprida investigados; no hay padrón vigente, GTFS confirmado ni GPS medido. El titular adulto del sitio está definido, pero permisos de señalética y revisión legal siguen pendientes. La cadena local de las dos primeras migraciones aún requiere reconciliación. |
+| 2 — Plataforma, catálogo y experiencia | **Parcial, con entregas en producción** | 20 tablas, RLS 20/20, 9 migraciones remotas, catálogo piloto y auditoría, panel admin y frontend desplegados. PR #9 restauró las secciones «Paradas cercanas» y «Cómo llegar» y reemplazó «Avisos» por el indicador de puntos. El catálogo público sigue vacío. El indicador de puntos es solo UI: no existe todavía cuenta de pasajero ni saldo persistente. |
+| 3 — Datos reales de Laprida | **Siguiente prioridad P0** | Obtener padrón municipal vigente y feed GTFS que cubra Villa Martelli; verificar paradas físicas, coordenadas, sentidos y líneas; importar a staging, validar y publicar solo registros con evidencia. Sin esos datos no se habilitan llegadas, distancias ni ETA. |
+| 4 — Cuenta de pasajero y puntos | **Pendiente; reglas de producto abiertas** | Definir cómo se ganan, descuentan y vencen puntos; luego implementar autenticación de pasajeros, perfil, ledger inmutable, historial y endpoints server-side. No reutilizar la autenticación exclusiva del panel admin como si fuera login de pasajeros. |
+| 5 — Reportes y telemetría | **Pendiente** | Ingesta server-side de reportes y escaneos, rate limit, deduplicación, moderación y retención mínima; sin IP ni ubicación continua. |
+| 6 — Seguridad, legal y operación | **Parcial / pendiente** | Catálogo con RLS y pruebas transaccionales; falta protección de contraseñas filtradas en Auth, prueba real del OTP admin, pruebas RLS ampliadas, revisión legal y permisos de instalación. Auditar además dependencias externas y CSP antes del lanzamiento. |
+| 7 — Sponsors y beneficios | **Pendiente** | Onboarding, contratos, campañas reales, canjes y métricas agregadas; no mostrar comercios ni cupones ficticios. |
+| 8 — Validación operativa y municipio | **Pendiente** | Relevamiento presencial, autorización de carteles, pruebas QR, operación piloto y propuesta institucional. |
+| 9+ — Después del MVP | **Fuera de alcance inmediato** | NFC, app nativa, alertas y funciones avanzadas solo si el uso real lo justifica. |
+
+### Próximas tareas concretas
+
+1. Conseguir el padrón georreferenciado vigente de Vicente López y confirmar GTFS/recorridos que incluyan Villa Martelli.
+2. No cargar ni publicar los 37 candidatos históricos como paradas verificadas.
+3. Probar el flujo OTP del panel admin con correo externo y validar expiración, refresh, logout y respuestas 401/429.
+4. Auditar CSP y dependencias externas (Leaflet, cartografía, geocodificación y fuentes); no retirar permisos sin comprobar que el mapa siga funcionando.
+5. Definir las reglas de puntos antes de diseñar tablas o conceder permisos para pasajeros.
 
 ## Dependencias externas / decisiones pendientes
 
@@ -739,3 +747,6 @@ No se aplicó DDL adicional al Supabase remoto. Las nuevas propuestas son archiv
 - [x] Verificar Worker versión 48, health rate_limiting_configured=true, /api/stops 200 y alias workers.dev 404.
 - [ ] Revisar manualmente Dependency Graph, Dependabot Alerts, Secret Scanning y repository-level push protection en Settings.
 - [ ] Decidir si el futuro flujo debe exigir PR y CI antes de deploy; hoy el deploy automático se dispara con push a main.
+
+
+- 2026-11-30: reconciliación de sprints tras PR #9 y comprobación de producción. La home responde 200, /health 200, /admin.html 200 y /api/stops devuelve catálogo vacío (available=false). El indicador de puntos reemplaza visualmente «Avisos», pero el estado inicial de la app mantiene user=null y pts=0; no hay autenticación ni ledger de puntos de pasajeros. Se prioriza conseguir y validar datos reales de Laprida antes de activar llegadas o distancias. Se registra auditoría pendiente de CSP/dependencias externas y prueba E2E del OTP admin.
