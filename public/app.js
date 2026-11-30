@@ -13,7 +13,7 @@ var ic=function(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"
 var norm=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
 
 /* ---- datos ---- */
-var STOP={id:'PENDIENTE',name:'Parada sin validar',ref:'Ubicación, código y líneas pendientes de verificación'};
+var STOP={id:null,name:'Encontrá paradas cerca tuyo',ref:'Compartí tu ubicación para ver paradas verificadas.'};
 var LINES=[
  {n:'67',end:'Destino no verificado',ram:'Recorrido pendiente',r:'Recorrido pendiente de validar',eta:null,src:'none',sub:null,path:[]},
  {n:'161',end:'Destino no verificado',ram:'Recorrido pendiente',r:'Recorrido pendiente de validar',eta:null,src:'none',sub:null,path:[]}];
@@ -35,60 +35,12 @@ async function findPublishedStop(query){
 function safeText(value){return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
 
 
-var mapInstance=null,placeMarker=null,userMarker=null,userAccuracy=null,searchTimer=null,searchController=null,lastPlaces=[],leafletLoading=false,pendingPlace=null,placeSearchCache=new Map(),lastPhotonRequestAt=0;
+var mapInstance=null,placeMarker=null,userMarker=null,userAccuracy=null,userCoords=null,nearbyStops=[],searchTimer=null,searchController=null,lastPlaces=[],leafletLoading=false,pendingPlace=null,placeSearchCache=new Map(),lastPhotonRequestAt=,searchTimer=null,searchController=null,lastPlaces=[],leafletLoading=false,pendingPlace=null,placeSearchCache=new Map(),lastPhotonRequestAt=0;
 var MAP_HOME={lat:-34.5503634,lon:-58.510576},BA_BOUNDS={minLat:-34.85,maxLat:-34.30,minLon:-58.95,maxLon:-58.25};
 function initMap(){if(!$('map'))return;if(!window.L){if(leafletLoading)return;leafletLoading=true;var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='anonymous';document.head.appendChild(css);var script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';script.onload=function(){leafletLoading=false;initMap();if(pendingPlace!==null){var i=pendingPlace;pendingPlace=null;choosePlace(i)}};script.onerror=function(){leafletLoading=false;toast('No pudimos cargar el mapa. Revisá tu conexión.')};document.head.appendChild(script);return}if(mapInstance){mapInstance.invalidateSize();return}mapInstance=L.map('map',{zoomControl:false,scrollWheelZoom:false,attributionControl:false}).setView([MAP_HOME.lat,MAP_HOME.lon],15);L.control.attribution({prefix:false}).addTo(mapInstance);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Sources: Esri, DeLorme, HERE, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), MapmyIndia, Tomtom'}).addTo(mapInstance);L.control.zoom({position:'bottomright'}).addTo(mapInstance);var locateControl=L.control({position:'topleft'});locateControl.onAdd=function(){var button=L.DomUtil.create('button','leaflet-bar bondi-locate');button.type='button';button.title='Usar mi ubicación';button.setAttribute('aria-label','Usar mi ubicación');button.textContent='◎';L.DomEvent.disableClickPropagation(button);L.DomEvent.on(button,'click',locateUser);return button};locateControl.addTo(mapInstance);setTimeout(function(){if(mapInstance)mapInstance.invalidateSize()},120)}
-var nearestStops=[];
-function distanceMeters(lat1,lon1,lat2,lon2){
- var rad=function(value){return value*Math.PI/180};
- var dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
- var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
- var bounded=Math.min(1,Math.max(0,a));
- return 6371000*2*Math.atan2(Math.sqrt(bounded),Math.sqrt(1-bounded));
-}
-async function showNearestStops(lat,lon){
- try{
-  var response=await fetch(API.stops,{headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error('catalog');
-  var payload=await response.json();
-  var stops=payload&&payload.ok===true&&payload.available===true&&Array.isArray(payload.stops)?payload.stops:[];
-  nearestStops=stops.filter(function(stop){return stop&&Number.isFinite(Number(stop.lat))&&Number.isFinite(Number(stop.lon))})
-   .map(function(stop){return{stop:stop,distance:distanceMeters(lat,lon,Number(stop.lat),Number(stop.lon))}})
-   .sort(function(a,b){return a.distance-b.distance}).slice(0,3);
-  if(!nearestStops.length){
-   sheet('<h2>Paradas cercanas</h2><div class="empty"><p style="margin:0;font-weight:700;color:var(--txt)">Todavía no hay paradas publicadas</p><p style="margin:6px 0 0">Cuando existan paradas verificadas, vamos a mostrar las tres más cercanas. Tu ubicación se calculó en este dispositivo y no se envió a Bondi.</p></div>');
-   return;
-  }
-  var html='<h2>Paradas cercanas</h2><p>Distancias aproximadas, calculadas en este dispositivo. Tu ubicación no se envió a Bondi.</p>';
-  nearestStops.forEach(function(item,index){
-   var stop=item.stop,meters=Math.round(item.distance),distance=meters<1000?meters+' m':(meters/1000).toFixed(1).replace('.',',')+' km';
-   var routes=Array.isArray(stop.routes)?stop.routes.filter(Boolean).join(' · '):'';
-   html+='<button class="ar" data-a="nearest-stop" data-i="'+index+'"><span class="pl">P</span><span class="at"><b>'+safeText(stop.name||'Parada verificada')+'</b><span>'+safeText(stop.street||stop.cross_street||'')+'</span><em class="live">'+distance+(routes?' · Líneas '+safeText(routes):'')+'</em></span>'+ic('chev')+'</button>';
-  });
-  sheet(html);
- }catch(_){
-  sheet('<h2>Paradas cercanas</h2><div class="empty"><p style="margin:0;font-weight:700;color:var(--txt)">No pudimos consultar el catálogo</p><p style="margin:6px 0 0">La ubicación se procesó en este dispositivo. Probá de nuevo cuando tengas conexión.</p></div>');
- }
-}
-function locateUser(){
- if(!navigator.geolocation){toast('Este dispositivo no permite compartir la ubicación.');return}
- toast('Buscando tu ubicación…');
- navigator.geolocation.getCurrentPosition(function(position){
-  if(!mapInstance)return;
-  var lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Number(position.coords.accuracy)||0;
-  mapInstance.setView([lat,lon],16,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});
-  if(userMarker)userMarker.remove();
-  if(userAccuracy)userAccuracy.remove();
-  userAccuracy=L.circle([lat,lon],{radius:Math.min(Math.max(accuracy,20),1500),color:'#2F6BFF',weight:1,fillColor:'#2F6BFF',fillOpacity:.10}).addTo(mapInstance);
-  userMarker=L.circleMarker([lat,lon],{radius:8,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup('Estás acá');
-  userMarker.openPopup();
-  toast('Ubicación encontrada. No la guardamos.');
-  showNearestStops(lat,lon);
- },function(error){
-  var message=error.code===1?'No diste permiso para compartir la ubicación.':error.code===2?'No pudimos determinar tu ubicación.':'La ubicación tardó demasiado. Probá otra vez.';
-  toast(message);
- },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
-}
+function renderNearby(){var box=$('nearby');if(!box)return;if(!userCoords){box.innerHTML='<div class="nearby-empty"><b>Encontrá paradas cerca tuyo</b><p>Compartí tu ubicación para ver las paradas verificadas más próximas.</p><button class="btn y" data-a="locate">Usar mi ubicación</button></div>';return}if(!nearbyStops.length){box.innerHTML='<div class="nearby-empty"><b>No hay paradas publicadas cerca</b><p>El catálogo del piloto todavía no tiene paradas verificadas disponibles. No vamos a mostrar ubicaciones aproximadas como si fueran reales.</p></div>';return}box.innerHTML=nearbyStops.map(function(stop){var lines=(stop.routes||[]).map(function(route){return '<span class="route-pill">Línea '+safeText(route)+'</span>'}).join('');return '<article class="nearby-stop"><div class="nearby-stop-head"><span class="stop-pin">●</span><div><b>'+safeText(stop.name||'Parada')+'</b><small>'+safeText(stop.reference||stop.street||'Ubicación verificada')+'</small></div><strong>'+stop.distance.toFixed(0)+' m</strong></div><div class="nearby-lines">'+(lines||'<span class="route-pill">Líneas sin informar</span>')+'</div><p class="arrival-unavailable">Sin horarios ni llegada en vivo disponibles.</p></article>'}).join('')}
+async function loadNearbyStops(){var box=$('nearby');if(box)box.innerHTML='<div class="nearby-empty"><b>Buscando paradas verificadas…</b><p>Tu ubicación se procesa en este dispositivo y no se envía a Bondi.</p></div>';try{var response=await fetch(API.stops,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('catalog');var payload=await response.json();if(!payload||payload.ok!==true||!Array.isArray(payload.stops))throw new Error('catalog');var lat0=userCoords.lat,lon0=userCoords.lon;function distance(stop){var rad=Math.PI/180,dLat=(Number(stop.lat)-lat0)*rad,dLon=(Number(stop.lon)-lon0)*rad,a=Math.sin(dLat/2)**2+Math.cos(lat0*rad)*Math.cos(Number(stop.lat)*rad)*Math.sin(dLon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}nearbyStops=payload.stops.filter(function(stop){return stop&&stop.lat!==null&&stop.lon!==null&&stop.lat!==undefined&&stop.lon!==undefined&&Number.isFinite(Number(stop.lat))&&Number.isFinite(Number(stop.lon))&&stop.stop_id}).map(function(stop){return Object.assign({},stop,{distance:distance(stop)})}).filter(function(stop){return stop.distance<=5000}).sort(function(a,b){return a.distance-b.distance}).slice(0,3);renderNearby()}catch(_){nearbyStops=[];if(box)box.innerHTML='<div class="nearby-empty"><b>No pudimos cargar las paradas</b><p>Probá de nuevo más tarde. No mostramos datos sin verificar.</p><button class="btn l" data-a="locate">Volver a intentar</button></div>'}}
+function locateUser(){var box=$('nearby');if(!navigator.geolocation){if(box)box.innerHTML='<div class="nearby-empty"><b>Tu dispositivo no permite compartir ubicación</b><p>Podés seguir buscando lugares y explorar el mapa sin activar este permiso.</p></div>';toast('Este dispositivo no permite compartir la ubicación.');return}if(box)box.innerHTML='<div class="nearby-empty"><b>Buscando tu ubicación…</b><p>Solo la usamos en este dispositivo para encontrar paradas cercanas.</p></div>';toast('Buscando tu ubicación…');navigator.geolocation.getCurrentPosition(function(position){var lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Number(position.coords.accuracy)||0;userCoords={lat:lat,lon:lon};if(mapInstance){mapInstance.setView([lat,lon],16,{animate:true});if(userMarker)userMarker.remove();if(userAccuracy)userAccuracy.remove();userAccuracy=L.circle([lat,lon],{radius:Math.min(Math.max(accuracy,20),1500),color:'#2F6BFF',weight:1,fillColor:'#2F6BFF',fillOpacity:.10}).addTo(mapInstance);userMarker=L.circleMarker([lat,lon],{radius:8,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup('Estás acá');userMarker.openPopup()}loadNearbyStops();toast('Ubicación encontrada. No la guardamos.')},function(error){var message=error.code===1?'No diste permiso para compartir tu ubicación.':error.code===2?'No pudimos determinar tu ubicación.':'La ubicación tardó demasiado. Probá otra vez.';if(box)box.innerHTML='<div class="nearby-empty"><b>'+safeText(message)+'</b><p>No hace falta compartirla para buscar un destino o mirar el mapa. Si cambiás de idea, podés volver a intentarlo.</p><button class="btn l" data-a="locate">Intentar de nuevo</button></div>';toast(message)},{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
 function inBuenosAires(f){var c=f&&f.geometry&&f.geometry.coordinates;if(!c)return false;var lon=Number(c[0]),lat=Number(c[1]);return lat>=BA_BOUNDS.minLat&&lat<=BA_BOUNDS.maxLat&&lon>=BA_BOUNDS.minLon&&lon<=BA_BOUNDS.maxLon}
 function placeKind(p){var k=p.osm_key||'',v=p.osm_value||p.type||'';if((k==='shop'&&v!=='vacant'&&v!=='disused'&&v!=='abandoned')||k==='amenity'||k==='office'||k==='craft'||k==='tourism')return 'Comercio';if(v==='street'||p.type==='street')return 'Calle';if(v==='house'||p.type==='house')return 'Domicilio';return 'Lugar'}
 function streetLabel(p){var street=p.street||'',number=p.housenumber||'';if(!street&&p.name&&placeKind(p)==='Calle')street=p.name;if(!street)return number?'N.º '+number:'';var prefix=/^(av\.?|avenida|diag\.?|diagonal|pje\.?|pasaje|calle|ruta|autopista)\b/i.test(street)?'':'Calle ';return prefix+street+(number?' '+number:'')}
@@ -119,7 +71,7 @@ async function searchPlaces(query){
   }
  }
 }
-function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');toast('Destino ubicado en el mapa')}
+function choosePlace(index){var f=lastPlaces[index];if(!f)return;if(!mapInstance){pendingPlace=index;return}var coords=f.geometry.coordinates,lon=Number(coords[0]),lat=Number(coords[1]),label=placeLabel(f.properties||{})||'Destino';if(!Number.isFinite(lat)||!Number.isFinite(lon))return;mapInstance.setView([lat,lon],17,{animate:true});if(placeMarker)placeMarker.remove();placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(label));placeMarker.openPopup();var input=$('q');if(input)input.value=label;$('suggestions').classList.remove('on');var plan=$('routePlan');if(plan){plan.innerHTML='<div class="route-note"><b>Destino: '+safeText(label)+'</b><p>Encontramos el lugar y lo marcamos en el mapa. Todavía no hay suficientes recorridos y paradas verificadas para indicarte qué colectivo tomar, dónde subir o dónde bajar.</p><p>Las llegadas en tiempo real tampoco están disponibles.</p></div>'}toast('Destino ubicado. Planificación pendiente de datos verificados.')}
 function bindPlaceSearch(){
  var input=$('q');if(!input)return;
  input.addEventListener('input',function(){
@@ -167,18 +119,13 @@ function tick(){if(!$('mapw'))return;LINES.forEach(function(l){var g=$('bm'+l.n)
  var r=$('rt'+l.n);if(r){var s=S.sel===l.n;r.setAttribute('stroke',s?'#4C8DFF':'var(--txt)');r.setAttribute('stroke-opacity',s?1:.28);r.setAttribute('stroke-width',s?6:4)}})}
 function promos(){return '<button class="pm" data-a="link"><em>Descuento</em><span class="c">'+ic('card')+'</span>Red SUBE</button>'+BEN.slice(0,3).map(function(b,i){return '<button class="pm" data-a="ben" data-i="'+i+'"><em>'+b.b+'</em><span class="c in">'+b.n.charAt(0)+'</span>'+b.n+'</button>'}).join('')}
 function home(){
- $('s-home').innerHTML='<div class="top"><button class="loc" data-a="stop"><i></i>'+safeText(STOP.name)+ic('chev')+'</button><button class="bell" data-a="bell">'+ic('bell')+'Avisos</button></div>'+
- '<div class="wm">bondi<b class="brand-mark">'+(S.plus?'+':'.')+'</b></div>'+
- '<div class="search">'+ic('search')+'<input id="q" placeholder="¿A dónde vas?" aria-label="Destino" autocomplete="off"><div id="suggestions" class="suggestions" role="listbox" aria-label="Lugares sugeridos"></div></div>'+
- '<section class="card" id="arr" aria-label="Colectivos de tu parada"></section>'+
- '<div class="bn" id="bn" aria-label="Novedades"><div class="sl y"><div><h3>Bondi+: funciones en preparación</h3><button class="btn" data-a="plus">Conocer más</button></div>'+ill('plus')+'</div>'+
- '<div class="sl b"><div><h3>Colectivo + subte, pagá menos</h3><button class="btn" data-a="link">Ver Red SUBE</button></div>'+ill('card')+'</div>'+
- '<div class="sl g"><div><h3>¿Tenés un comercio cerca?</h3><button class="btn" data-a="shop">Sumalo a la parada</button></div>'+ill('store')+'</div></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>'+
- '<div class="h">Para vos <button class="circ" data-a="tab" data-t="serv" aria-label="Ver todos">'+ic('chev')+'</button></div>'+
- '<div class="rail">'+promos()+'</div>'+
- '<div class="h">Tu parada</div><div class="mapw" id="mapw"><div id="map" role="application" aria-label="Mapa interactivo de Villa Martelli"></div></div>';
- arrivals();initMap();bindPlaceSearch();
- var bn=$('bn'),dots=$('dots').children;bn.addEventListener('scroll',function(){var i=Math.round(bn.scrollLeft/bn.clientWidth);for(var k=0;k<3;k++)dots[k].className=k===i?'on':''})
+ $('s-home').innerHTML='<div class="home-top"><div class="wm">bondi<span>.</span></div><div class="home-actions"><button class="home-action" data-a="locate" aria-label="Encontrar paradas cerca de mí">⌖ <span>Mi ubicación</span></button><button class="theme-action" data-a="theme" aria-label="Cambiar tema" title="Cambiar tema">'+(document.documentElement.dataset.theme==='light'?'☾':'☀')+'</button></div></div>'+
+ '<section class="welcome"><span class="eyebrow">TRANSPORTE, MÁS SIMPLE</span><h1>¿A dónde<br>vamos hoy?</h1><p>Encontrá paradas y organizá tu viaje.</p></section>'+
+ '<div class="search">'+ic('search')+'<input id="q" placeholder="Buscá un destino o lugar" aria-label="Destino" autocomplete="off"><div id="suggestions" class="suggestions" role="listbox" aria-label="Lugares sugeridos"></div></div>'+
+ '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">CERCA TUYO</span><h2>Paradas cercanas</h2></div><button class="text-action" data-a="locate">Actualizar</button></div><div id="nearby" class="nearby-card"><div class="nearby-empty"><b>Encontrá paradas cerca tuyo</b><p>Compartí tu ubicación para ver las paradas verificadas más próximas.</p><button class="btn y" data-a="locate">Usar mi ubicación</button></div></div></section>'+
+ '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">TU VIAJE</span><h2>Cómo llegar</h2></div></div><div id="routePlan" class="route-plan"><p>Buscá un destino para empezar. Para recomendarte colectivos necesitamos tu ubicación y recorridos verificados.</p></div></section>'+
+ '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">EXPLORÁ</span><h2>Mapa</h2></div></div><div class="mapw"><div id="map" role="application" aria-label="Mapa de paradas y ubicación"></div><div class="map-caption">Las paradas se muestran cuando están verificadas.</div></div></section>';
+ initMap();bindPlaceSearch();
 }
 /* ---- Beneficios / Actividad / Cuenta ---- */
 function serv(){var h='<h1 class="big">Beneficios</h1><div class="h" style="margin-top:0">Para tus viajes</div><button class="blk" data-a="link" style="margin-top:0"><div><b>Red SUBE</b><span>Consultá combinaciones, descuentos y condiciones en el sitio oficial.</span></div>'+ic('chev')+'</button><div class="h">Comercios cerca de tu parada</div><div class="card">';
