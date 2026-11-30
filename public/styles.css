@@ -142,3 +142,46 @@ h1.big{font-size:42px;letter-spacing:-.035em;margin:26px 0 22px;line-height:1}
 /* Control de ubicación del mapa: aparece dentro del mapa, sin alterar el layout original. */
 .bondi-locate{width:34px;height:34px;background:#fff;border:0;border-radius:4px;color:#2F6BFF;font-size:24px;line-height:30px;font-weight:700;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .bondi-locate:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+
+/* Rediseño de inicio orientado a movilidad */
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}
+.home-top .wm{margin:0;text-align:left;font-size:34px;letter-spacing:-.06em}
+.home-actions{display:flex;align-items:center;gap:8px}
+.home-action,.theme-action{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;font-size:13px;font-weight:700}
+.theme-action{width:42px;padding:0;font-size:20px}
+.welcome{margin:8px 0 18px}
+.welcome .eyebrow,.section-heading .eyebrow{display:block;color:var(--mute);font-size:10px;letter-spacing:.14em;font-weight:700;margin:0 0 7px}
+.welcome h1{font-size:clamp(36px,10vw,52px);line-height:.98;letter-spacing:-.055em;margin:0 0 10px}
+.welcome>p:last-child{color:var(--mute);margin:0;font-size:15px}
+.mobility-section{margin:24px 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-heading h2{font-size:22px;letter-spacing:-.035em;line-height:1.1;margin:0}
+.text-action{font-size:13px;font-weight:700;color:var(--blue);padding:8px 0}
+.nearby-card,.route-plan{border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;padding:17px}
+.nearby-empty{display:grid;gap:10px}
+.nearby-empty p,.route-plan p{color:var(--mute);font-size:13px;line-height:1.5;margin:0}
+.nearby-empty .btn{justify-self:start;min-height:42px}
+.nearby-icon{font-size:25px;color:var(--blue)}
+.nearby-stop{padding:14px 0;border-top:1px solid var(--line)}
+.nearby-stop:first-child{border-top:0}
+.nearby-stop-head{display:flex;align-items:center;gap:10px}
+.nearby-stop-head>div{flex:1;min-width:0}
+.nearby-stop-head b,.nearby-stop-head small{display:block}
+.nearby-stop-head b{font-size:14px}
+.nearby-stop-head small{font-size:12px;color:var(--mute);margin-top:3px}
+.nearby-stop-head strong{font-size:13px;white-space:nowrap}
+.stop-pin{font-size:15px;color:#16865B}
+.nearby-lines{display:flex;gap:6px;margin:10px 0 7px}
+.route-pill{background:var(--soft);border-radius:8px;padding:4px 9px;font-weight:800;font-size:13px}
+.arrival-unavailable{margin:0;color:var(--mute);font-size:11px}
+.route-note b{font-size:14px}.route-note p{margin:5px 0 12px}
+.mapw{border:0;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.13)}
+#map{height:340px}
+.leaflet-control-zoom{border:0!important;box-shadow:0 4px 16px rgba(0,0,0,.18)!important}
+.leaflet-control-zoom a{border:0!important;color:#18202a!important}
+.leaflet-control-attribution{background:rgba(255,255,255,.82)!important;border-radius:6px 0 0 0;font-size:9px!important}
+.map-caption{padding:10px 13px;background:var(--card);color:var(--mute);font-size:11px}
+.theme-choice{border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;background:var(--soft)}
+@media(min-width:700px){#s-home{max-width:720px;margin:0 auto}.welcome h1{font-size:56px}#map{height:390px}}
+
+[executed on device: fede (4c1fa2c6-a69c-4044-a875-ef126c4b04b6)]
