@@ -18,7 +18,7 @@ assert.match(js, /no se envía a Bondi/, "La interfaz debe explicar el tratamien
 assert.match(js, /navigator\.geolocation\.getCurrentPosition/, "La ubicación solo se solicita por acción del usuario.");
 assert.match(js, /data-a="locate"/, "La pantalla debe ofrecer un control visible de ubicación.");
 assert.match(js, /data-a="theme"/, "La pantalla debe ofrecer un control visible de tema.");
-assert.match(js, /No hay suficientes recorridos y paradas verificadas/, "La planificación no debe inventar recorridos ni paradas.");
+assert.match(js, /no hay suficientes recorridos y paradas verificadas/i, "La planificación no debe inventar recorridos ni paradas.");
 assert.doesNotMatch(js, /fetch\(API\.stops[^)]*(lat|lon)/, "Las coordenadas de ubicación no deben enviarse al catálogo.");
 const motion = readFileSync("public/motion.css", "utf8");
 assert.match(motion, /prefers-reduced-motion:\s*reduce/, "El movimiento debe respetar la preferencia de movimiento reducido.");
