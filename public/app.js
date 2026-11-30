@@ -8,7 +8,7 @@ if(!document.querySelector('link[data-bondi-motion]')){
  motionLink.dataset.bondiMotion='true';
  document.head.appendChild(motionLink);
 }
-var IC={home:'M3 11l9-8 9 8M5 10v10h14V10',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',act:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',bell:'M6 9a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 004 0',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',chev:'M9 6l6 6-6 6',card:'M3 6h18v12H3zM3 10h18M7 15h4',store:'M4 9l2-5h12l2 5M4 9v11h16V9M4 9c0 2 2 3 4 3s4-1 4-3c0 2 2 3 4 3s4-1 4-3M10 20v-5h4v5',help:'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01',heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z',inbox:'M3 6h18v12H3zM3 7l9 6 9-6',lock:'M6 11h12v9H6zM8 11V8a4 4 0 118 0v3',tag:'M3 12l9-9h8v8l-9 9zM15 9h.01',bus:'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3'};
+var IC={pin:'M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12zM12 9a2 2 0 100 4 2 2 0 000-4z',home:'M3 11l9-8 9 8M5 10v10h14V10',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',act:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',bell:'M6 9a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 004 0',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',chev:'M9 6l6 6-6 6',card:'M3 6h18v12H3zM3 10h18M7 15h4',store:'M4 9l2-5h12l2 5M4 9v11h16V9M4 9c0 2 2 3 4 3s4-1 4-3c0 2 2 3 4 3s4-1 4-3M10 20v-5h4v5',help:'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01',heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z',inbox:'M3 6h18v12H3zM3 7l9 6 9-6',lock:'M6 11h12v9H6zM8 11V8a4 4 0 118 0v3',tag:'M3 12l9-9h8v8l-9 9zM15 9h.01',bus:'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3'};
 var ic=function(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'};
 var norm=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
 
@@ -119,13 +119,18 @@ function tick(){if(!$('mapw'))return;LINES.forEach(function(l){var g=$('bm'+l.n)
  var r=$('rt'+l.n);if(r){var s=S.sel===l.n;r.setAttribute('stroke',s?'#4C8DFF':'var(--txt)');r.setAttribute('stroke-opacity',s?1:.28);r.setAttribute('stroke-width',s?6:4)}})}
 function promos(){return '<button class="pm" data-a="link"><em>Descuento</em><span class="c">'+ic('card')+'</span>Red SUBE</button>'+BEN.slice(0,3).map(function(b,i){return '<button class="pm" data-a="ben" data-i="'+i+'"><em>'+b.b+'</em><span class="c in">'+b.n.charAt(0)+'</span>'+b.n+'</button>'}).join('')}
 function home(){
- $('s-home').innerHTML='<div class="home-top"><div class="wm">bondi<span>.</span></div><div class="home-actions"><button class="home-action" data-a="locate" aria-label="Encontrar paradas cerca de mí">⌖ <span>Mi ubicación</span></button><button class="theme-action" data-a="theme" aria-label="Cambiar tema" title="Cambiar tema">'+(document.documentElement.dataset.theme==='light'?'☾':'☀')+'</button></div></div>'+
- '<section class="welcome"><span class="eyebrow">TRANSPORTE, MÁS SIMPLE</span><h1>¿A dónde<br>vamos hoy?</h1><p>Encontrá paradas y organizá tu viaje.</p></section>'+
- '<div class="search">'+ic('search')+'<input id="q" placeholder="Buscá un destino o lugar" aria-label="Destino" autocomplete="off"><div id="suggestions" class="suggestions" role="listbox" aria-label="Lugares sugeridos"></div></div>'+
- '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">CERCA TUYO</span><h2>Paradas cercanas</h2></div><button class="text-action" data-a="locate">Actualizar</button></div><div id="nearby" class="nearby-card"><div class="nearby-empty"><b>Encontrá paradas cerca tuyo</b><p>Compartí tu ubicación para ver las paradas verificadas más próximas.</p><button class="btn y" data-a="locate">Usar mi ubicación</button></div></div></section>'+
- '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">TU VIAJE</span><h2>Cómo llegar</h2></div></div><div id="routePlan" class="route-plan"><p>Buscá un destino para empezar. Para recomendarte colectivos necesitamos tu ubicación y recorridos verificados.</p></div></section>'+
- '<section class="mobility-section"><div class="section-heading"><div><span class="eyebrow">EXPLORÁ</span><h2>Mapa</h2></div></div><div class="mapw"><div id="map" role="application" aria-label="Mapa de paradas y ubicación"></div><div class="map-caption">Las paradas se muestran cuando están verificadas.</div></div></section>';
- initMap();bindPlaceSearch();
+ $('s-home').innerHTML='<div class="top"><button class="locate-home" data-a="locate" aria-label="Usar mi ubicación" title="Usar mi ubicación">'+ic('pin')+'</button><button class="bell" data-a="bell">'+ic('bell')+'Avisos</button></div>'+
+ '<div class="wm">bondi<b class="brand-mark">'+(S.plus?'+':'.')+'</b></div>'+
+ '<div class="search">'+ic('search')+'<input id="q" placeholder="¿A dónde vas?" aria-label="Destino" autocomplete="off"><div id="suggestions" class="suggestions" role="listbox" aria-label="Lugares sugeridos"></div></div>'+
+ '<section class="card" id="arr" aria-label="Colectivos de tu parada"></section>'+
+ '<div class="bn" id="bn" aria-label="Novedades"><div class="sl y"><div><h3>Bondi+: funciones en preparación</h3><button class="btn" data-a="plus">Conocer más</button></div>'+ill('plus')+'</div>'+
+ '<div class="sl b"><div><h3>Colectivo + subte, pagá menos</h3><button class="btn" data-a="link">Ver Red SUBE</button></div>'+ill('card')+'</div>'+
+ '<div class="sl g"><div><h3>¿Tenés un comercio cerca?</h3><button class="btn" data-a="shop">Sumalo a la parada</button></div>'+ill('store')+'</div></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>'+
+ '<div class="h">Para vos <button class="circ" data-a="tab" data-t="serv" aria-label="Ver todos">'+ic('chev')+'</button></div>'+
+ '<div class="rail">'+promos()+'</div>'+
+ '<div class="h">Tu parada</div><div class="mapw" id="mapw"><div id="map" role="application" aria-label="Mapa interactivo de Villa Martelli"></div></div>';
+ arrivals();initMap();bindPlaceSearch();
+ var bn=$('bn'),dots=$('dots').children;bn.addEventListener('scroll',function(){var i=Math.round(bn.scrollLeft/bn.clientWidth);for(var k=0;k<3;k++)dots[k].className=k===i?'on':''})
 }
 /* ---- Beneficios / Actividad / Cuenta ---- */
 function serv(){var h='<h1 class="big">Beneficios</h1><div class="h" style="margin-top:0">Para tus viajes</div><button class="blk" data-a="link" style="margin-top:0"><div><b>Red SUBE</b><span>Consultá combinaciones, descuentos y condiciones en el sitio oficial.</span></div>'+ic('chev')+'</button><div class="h">Comercios cerca de tu parada</div><div class="card">';

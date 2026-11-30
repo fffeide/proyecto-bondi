@@ -185,3 +185,7 @@ h1.big{font-size:42px;letter-spacing:-.035em;margin:26px 0 22px;line-height:1}
 @media(min-width:700px){#s-home{max-width:720px;margin:0 auto}.welcome h1{font-size:56px}#map{height:390px}}
 
 [executed on device: fede (4c1fa2c6-a69c-4044-a875-ef126c4b04b6)]
+/* Acceso discreto a la ubicación en la barra original. */
+.locate-home{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--txt);}
+.locate-home svg{width:21px;height:21px;color:var(--blue)}
+.locate-home:active{transform:scale(.96)}
