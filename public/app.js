@@ -182,26 +182,9 @@ function tabs(){$('tabs').innerHTML=[['home','home','Inicio'],['serv','tag','Ben
 document.addEventListener('click',function(e){if(e.target.id==='scrim'){close();return}var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,d=b.dataset;
  if(a==='place'){choosePlace(+d.i)}else if(a==='tab'){close();go(d.t)}else if(a==='bus'){bus(d.n)}
  else if(a==='follow'){close();toast('Seguimiento no disponible: falta conectar una fuente GPS verificada.')}
- else if(a==='map'){close();$('mapw').scrollIntoView({block:'center',behavior:'smooth'})}
+ else if(a==='map'){close();$('map').scrollIntoView({block:'center',behavior:'smooth'})}else if(a==='locate'){locateUser()}else if(a==='theme'){var root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';b.textContent=root.dataset.theme==='light'?'☾':'☀';b.setAttribute('aria-label',root.dataset.theme==='light'?'Cambiar a modo oscuro':'Cambiar a modo claro');b.title=b.getAttribute('aria-label');toast(root.dataset.theme==='light'?'Modo claro':'Modo oscuro')}
  else if(a==='up'){window.scrollTo({top:0,behavior:'smooth'})}
  else if(a==='plus'){plus()}else if(a==='brandplus'){S.plus=!S.plus;close();home();toast(S.plus?'Vista Bondi+ activada':'Vista Bondi normal')}else if(a==='ben'){ben(+d.i)}else if(a==='sub'){S.sub=d.s;actv()}else if(a==='copy'){try{navigator.clipboard.writeText(d.c).then(function(){toast('Código copiado')},function(){toast('Código: '+d.c)})}catch(x){toast('Código: '+d.c)}}else if(a==='sube'){sube()}else if(a==='shop'){shop()}
- else if(a==='nearest-stop'){
-  var item=nearestStops[Number(d.i)];
-  if(!item)return;
-  var stop=item.stop,lat=Number(stop.lat),lon=Number(stop.lon);
-  if(mapInstance&&Number.isFinite(lat)&&Number.isFinite(lon)){
-   mapInstance.setView([lat,lon],17,{animate:!window.matchMedia('(prefers-reduced-motion:reduce)').matches});
-   if(placeMarker)placeMarker.remove();
-   placeMarker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#2F6BFF',fillOpacity:1}).addTo(mapInstance).bindPopup(safeText(stop.name||'Parada verificada'));
-   placeMarker.openPopup();
-  }
-  var routes=Array.isArray(stop.routes)?stop.routes.filter(Boolean).join(' · '):'';
-  var meters=Math.round(item.distance),distance=meters<1000?meters+' m':(meters/1000).toFixed(1).replace('.',',')+' km';
-  var detail='<h2>'+safeText(stop.name||'Parada verificada')+'</h2><p>'+safeText(stop.street||stop.cross_street||'')+'</p><p>'+distance+' desde tu ubicación aproximada.</p>';
-  if(routes)detail+='<p>Líneas: '+safeText(routes)+'</p>';
-  detail+='<p>La distancia se calculó en este dispositivo; tu ubicación no se envió a Bondi.</p>';
-  sheet(detail);
- }
  else if(a==='stop'){sheet('<h2>'+safeText(STOP.name)+'</h2><p>'+safeText(STOP.ref)+'</p><p>La ubicación y el identificador de esta parada todavía no están verificados. No hay QR operativo.</p>')}
  else if(a==='bell'){toast('Los avisos todavía no están habilitados.')}
  else if(a==='link'){window.open('https://www.argentina.gob.ar/redsube','_blank','noopener')}
