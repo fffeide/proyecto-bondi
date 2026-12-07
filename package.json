@@ -20,7 +20,7 @@
     "check:frontend": "node --check public/app.js && node --check src/index.js && node scripts/check-frontend.mjs && node scripts/check-escaping.mjs"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.171.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
